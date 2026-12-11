@@ -191,35 +191,81 @@ def renderBuffer (c : Console) (buffer : Array Segment) : String := Id.run do
         if !(notTerminal && seg.isControl) then out := out ++ seg.text
   return out
 
-/-- Write buffered segments if not inside a buffer context (rich `_check_buffer`). -/
-def checkBuffer (c : Console) : IO Unit := do
-  -- take the buffer atomically, so writes from other threads (e.g. a Live refresh) are not lost
-  let (quiet, taken) ← c.state.modifyGet fun s =>
-    if s.quiet then ((true, none), { s with buffer := #[] })
-    else if s.bufferIndex == 0 then
-      ((false, some s.buffer),
-        { s with buffer := #[], recordBuffer := if c.record then s.recordBuffer ++ s.buffer else s.recordBuffer })
-    else ((false, none), s)
-  if quiet then return
-  if let some buffer := taken then
-    let text := c.renderBuffer buffer
-    if !text.isEmpty then
-      c.file.putStr text
-    c.file.flush
+private def threadBuffer (s : ConsoleState) (tid : UInt64) : ConsoleBufferState :=
+  s.threadBuffers.getD tid {}
 
-def enterBuffer (c : Console) : IO Unit := c.state.modify fun s => { s with bufferIndex := s.bufferIndex + 1 }
+/-- Drop idle entries so consoles do not retain state for finished threads. -/
+private def setThreadBuffer (s : ConsoleState) (tid : UInt64) (buffer : ConsoleBufferState) : ConsoleState :=
+  { s with threadBuffers :=
+    if buffer.buffer.isEmpty && buffer.bufferIndex == 0 then s.threadBuffers.erase tid
+    else s.threadBuffers.insert tid buffer }
+
+/-- Take the current thread's buffered segments, leaving its buffer context depth unchanged. -/
+def takeBuffer (c : Console) : IO (Array Segment) := do
+  let tid ← IO.getTID
+  c.state.modifyGet fun s =>
+    let b := threadBuffer s tid
+    (b.buffer, setThreadBuffer s tid { b with buffer := #[] })
+
+/-- Render segments to the console's file and flush it. -/
+private def writeOut (c : Console) (buffer : Array Segment) : IO Unit := do
+  let text := c.renderBuffer buffer
+  if !text.isEmpty then
+    c.file.putStr text
+  c.file.flush
+
+/-- Write this thread's buffered segments if not inside a buffer context (rich `_check_buffer`). -/
+def checkBuffer (c : Console) : IO Unit := do
+  let tid ← IO.getTID
+  -- Detach only this thread's buffer; recording is shared and updated atomically.
+  let taken ← c.state.modifyGet fun s =>
+    let b := threadBuffer s tid
+    if s.quiet then (none, setThreadBuffer s tid { b with buffer := #[] })
+    else if b.bufferIndex == 0 then
+      (some b.buffer,
+        { setThreadBuffer s tid { b with buffer := #[] } with
+          recordBuffer := if c.record then s.recordBuffer ++ b.buffer else s.recordBuffer })
+    else (none, s)
+  if let some buffer := taken then c.writeOut buffer
+
+def enterBuffer (c : Console) : IO Unit := do
+  let tid ← IO.getTID
+  c.state.modify fun s =>
+    let b := threadBuffer s tid
+    setThreadBuffer s tid { b with bufferIndex := b.bufferIndex + 1 }
 def exitBuffer (c : Console) : IO Unit := do
-  c.state.modify fun s => { s with bufferIndex := s.bufferIndex - 1 }
+  let tid ← IO.getTID
+  c.state.modify fun s =>
+    let b := threadBuffer s tid
+    setThreadBuffer s tid { b with bufferIndex := b.bufferIndex - 1 }
   c.checkBuffer
 
-/-- Run an action with output buffered, writing it all at the end (rich `with console:`). -/
+/-- Run an action with this thread's output buffered, writing it all at the end
+(rich `with console:`). Other threads keep their own buffer contexts. -/
 def withBuffer (c : Console) (act : IO α) : IO α := do
   c.enterBuffer
   try act finally c.exitBuffer
 
-/-- Append segments to the output buffer and flush if not buffering. -/
+/-- Append segments to this thread's output buffer and flush if not buffering. -/
 def writeSegments (c : Console) (segs : Array Segment) : IO Unit := do
-  c.state.modify fun s => { s with buffer := s.buffer ++ segs }
+  -- Only a thread adds or removes its own entry, so an empty table means this thread is not
+  -- buffering: the usual unbuffered print then needs no thread id (a system call) and no
+  -- table update.
+  let (buffered, out) ← c.state.modifyGet fun s =>
+    if !s.threadBuffers.isEmpty then ((true, none), s)
+    else if s.quiet then ((false, none), s)
+    else ((false, some segs),
+      if c.record then { s with recordBuffer := s.recordBuffer ++ segs } else s)
+  if let some segs := out then c.writeOut segs
+  if !buffered then return
+  let tid ← IO.getTID
+  -- `HashMap.modify` keeps the entry unshared, so `++` appends in place and a long capture
+  -- stays linear (a `getD` copy would duplicate the whole buffer on every write).
+  c.state.modify fun s =>
+    { s with threadBuffers :=
+      if s.threadBuffers.contains tid then
+        s.threadBuffers.modify tid fun b => { b with buffer := b.buffer ++ segs }
+      else s.threadBuffers.insert tid { buffer := segs } }
   c.checkBuffer
 
 /-- Gather print arguments into renderables (rich `_collect_renderables`). -/
@@ -357,18 +403,16 @@ def useTheme (c : Console) (theme : Theme) (act : IO α) (inherit := true) : IO 
   c.pushTheme theme inherit
   try act finally c.popTheme
 
-/-- Capture output of an action as a string instead of writing it (rich `Console.capture`). -/
+/-- Capture this thread's output as a string instead of writing it (rich `Console.capture`). -/
 def capture (c : Console) (act : IO Unit) : IO String := do
   c.enterBuffer
-  try act
+  try
+    act
+    return c.renderBuffer (← c.takeBuffer)
   catch e =>
-    c.state.modify fun s => { s with buffer := #[], bufferIndex := s.bufferIndex - 1 }
+    discard c.takeBuffer
     throw e
-  let st ← c.state.get
-  let text := c.renderBuffer st.buffer
-  c.state.modify fun s => { s with buffer := #[] }
-  c.exitBuffer
-  return text
+  finally c.exitBuffer
 
 def pushRenderHook (c : Console) (hook : RenderHook) : IO Unit :=
   c.state.modify fun s => { s with renderHooks := s.renderHooks.push hook }
@@ -404,7 +448,7 @@ def recordBuffer (c : Console) (clear := false) : IO (Array Segment) := do
   return st.recordBuffer
 
 /-- Print a prompt and read a line of input (rich `Console.input`). With `password` the
-input is not echoed (uses `stty`). -/
+input is not echoed (uses `stty`). End of input raises an error; an empty line returns `""`. -/
 def input (c : Console) (prompt : String := "") (markup := true) (emoji := true) (password := false) : IO String := do
   if !prompt.isEmpty then c.print prompt (markup := some markup) (emoji := some emoji) (end_ := "")
   let stdin ← IO.getStdin
@@ -420,6 +464,7 @@ def input (c : Console) (prompt : String := "") (markup := true) (emoji := true)
         let _ ← IO.Process.output { cmd := "stty", args := #["echo"], stdin := .inherit }
         (← IO.getStdout).putStrLn ""
       catch _ => pure ()
+  if line.isEmpty then throw (IO.userError "EOFError: EOF when reading a line")
   let line := if line.endsWith "\n" then (line.dropEnd 1).toString else line
   let line := if line.endsWith "\r" then (line.dropEnd 1).toString else line
   return line
@@ -447,12 +492,13 @@ piped to `$PAGER` (or `less -r`). Styles are stripped unless `styles`. -/
 def withPager (c : Console) (act : IO Unit) (styles := false) (links := false) : IO Unit := do
   c.enterBuffer
   try act catch e =>
-    c.state.modify fun s => { s with buffer := #[], bufferIndex := s.bufferIndex - 1 }
+    discard c.takeBuffer
+    c.exitBuffer
     throw e
-  let st ← c.state.get
-  let segs := if !styles then Segment.stripStyles st.buffer else if !links then Segment.stripLinks st.buffer else st.buffer
+  let buffer ← c.takeBuffer
+  let segs := if !styles then Segment.stripStyles buffer else if !links then Segment.stripLinks buffer else buffer
   let content := c.renderBuffer segs
-  c.state.modify fun s => { s with buffer := #[], bufferIndex := s.bufferIndex - 1 }
+  c.exitBuffer
   let pager := (← IO.getEnv "PAGER").getD "less -r"
   let parts := (pager.splitOn " ").filter (!·.isEmpty)
   match parts with

@@ -18,6 +18,8 @@ nice lake build Rich.Json >/dev/null
 nice lake env lean --run tests/unit/JsonSortRegressionTest.lean
 nice lake env lean --run tests/unit/PyReprTest.lean tests/unit/strs.tsv
 nice lake env lean --run tests/unit/DateTimeTest.lean tests/unit/datetime.tsv
+nice lake build Rich.Pager Rich.Prompt >/dev/null
+nice lake env lean --run tests/unit/ConsoleRegressionTest.lean
 nice lake env lean --run tests/regex/RegexTest.lean
 nice lake build Rich.Text >/dev/null
 nice lake env lean --run tests/unit/RegexTextRegressionTest.lean
