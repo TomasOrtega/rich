@@ -1,9 +1,10 @@
 # Builds the API reference with doc-gen4, kept out of the main package so that users of
-# `rich` don't download doc-gen4: `cd docbuild && lake build Rich:docs`.
+# `rich` don't download doc-gen4: `cd docbuild && lake build Rich:docs`. doc-gen4 and its
+# dependencies live in docbuild/.lake/packages, so the docs workflow's cache of docbuild/.lake
+# keeps their build too.
 name = "docbuild"
 reservoir = false
 version = "0.1.0"
-packagesDir = "../.lake/packages"
 
 [[require]]
 name = "rich"

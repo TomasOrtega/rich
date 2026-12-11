@@ -9,7 +9,10 @@ cd "$(dirname "$0")/.."
 lake build rich-docs-screens
 lake exe rich-docs-screens docs/_static/screens
 if [ "${SKIP_API:-0}" != 1 ]; then
-  (cd docbuild && lake build Rich:docs)
+  # doc-gen4 runs one process per module, as many at once as there are cores, and a full
+  # rebuild can exhaust a CI runner's memory. Lake keeps what finished, so retry the rest one
+  # at a time.
+  (cd docbuild && { lake build Rich:docs || LEAN_NUM_THREADS=1 lake build Rich:docs; })
 fi
 uv run --frozen --group docs sphinx-build -W --keep-going -b html docs docs/_build/html
 if [ "${SKIP_API:-0}" != 1 ]; then
