@@ -333,24 +333,36 @@ def floatStr (f : Float) (allowNan : Bool) : Except String String := do
   if !allowNan then throw s!"Out of range float values are not JSON compliant: {PyFloat.pyRepr f}"
   return text
 
+/-- Compare an arbitrary integer with a binary64 value without rounding the integer.
+`none` means unordered (NaN), for which both strict comparisons are false. -/
+private def compareIntFloat (i : Int) (f : Float) : Option Ordering :=
+  match PyFloat.classify f with
+  | .nan => none
+  | .inf neg => some (if neg then .gt else .lt)
+  | .zero _ => some (compare i 0)
+  | .finite b =>
+    let m : Int := if b.neg then -(b.m : Int) else b.m
+    if b.e ≥ 0 then some (compare i (m * (2 : Int) ^ b.e.toNat))
+    else some (compare (i * (2 : Int) ^ (-b.e).toNat) m)
+
 /-- Python `<` between dict keys, for `sort_keys`. -/
 private def keyLt (a b : PyValue) : Except String Bool :=
-  let num : PyValue → Option Float := fun
-    | .int i => some (Float.ofInt i)
-    | .bool x => some (if x then 1 else 0)
-    | .float f => some f
-    | _ => Option.none
   match a, b with
   | .str x, .str y => return decide (x < y)
   | .int x, .int y => return decide (x < y)
   | .int x, .bool y => return decide (x < (if y then 1 else 0))
   | .bool x, .int y => return decide ((if x then 1 else 0) < y)
   | .bool x, .bool y => return (!x && y)
-  | _, _ => match num a, num b with
-    | some x, some y => return x < y
-    | _, _ => throw s!"'<' not supported between instances of '{a.typeName}' and '{b.typeName}'"
+  | .int x, .float y => return compareIntFloat x y == some .lt
+  | .float x, .int y => return compareIntFloat y x == some .gt
+  | .bool x, .float y => return compareIntFloat (if x then 1 else 0) y == some .lt
+  | .float x, .bool y => return compareIntFloat (if y then 1 else 0) x == some .gt
+  | .float x, .float y => return x < y
+  | _, _ => throw s!"'<' not supported between instances of '{a.typeName}' and '{b.typeName}'"
 
 private def sortItems (items : Array (PyValue × PyValue)) : Except String (Array (PyValue × PyValue)) := do
+  -- A singleton never needs a key comparison; None and skipped keys must reach the encoder.
+  if items.size < 2 then return items
   -- Python raises if any two keys can't be compared. Timsort starts by comparing each item
   -- with its predecessor (`a[i] < a[i-1]`), so check in that order to report the same pair.
   for i in [1:items.size] do

@@ -12,6 +12,8 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 nice lake build Rich.PyFloat Rich.PyNumber Rich.PyRepr Rich.DateTime Rich.Regex >/dev/null
 nice lake env lean --run tests/unit/PyFloatTest.lean tests/unit/floats.tsv
 nice lake env lean --run tests/unit/FastFloatTest.lean 4000
+nice lake build Rich.Json >/dev/null
+nice lake env lean --run tests/unit/JsonSortRegressionTest.lean
 nice lake env lean --run tests/unit/PyReprTest.lean tests/unit/strs.tsv
 nice lake env lean --run tests/unit/DateTimeTest.lean tests/unit/datetime.tsv
 nice lake env lean --run tests/regex/RegexTest.lean
