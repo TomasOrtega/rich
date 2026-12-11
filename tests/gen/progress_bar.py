@@ -45,13 +45,28 @@ def _(c):
 
 @case("progress_bar_styles", width=40)
 def _(c):
-    kw = dict(style="blue", complete_style="bold yellow", finished_style="green on white", pulse_style="red")
+    kw = dict(
+        style="blue",
+        complete_style="bold yellow",
+        finished_style="green on white",
+        pulse_style="red",
+    )
     c.print(ProgressBar(total=100, completed=30, width=20, **kw))
     c.print(ProgressBar(total=100, completed=100, width=20, **kw))
     c.print(ProgressBar(total=100, completed=30, width=20, pulse=True, animation_time=0.0, **kw))
-    c.print(ProgressBar(total=100, completed=30, width=20, style=Style(color="cyan"), complete_style=Style(bold=True)))
+    c.print(
+        ProgressBar(
+            total=100,
+            completed=30,
+            width=20,
+            style=Style(color="cyan"),
+            complete_style=Style(bold=True),
+        )
+    )
     c.print(ProgressBar(total=None, width=20, style="none", pulse_style="none", animation_time=0.0))
-    c.print(ProgressBar(total=None, width=20, style="on red", pulse_style="#00ff00", animation_time=0.0))
+    c.print(
+        ProgressBar(total=None, width=20, style="on red", pulse_style="#00ff00", animation_time=0.0)
+    )
 
 
 @case("progress_bar_pulse", width=50)

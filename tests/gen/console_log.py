@@ -17,13 +17,20 @@ def _(c):
 def _(c):
     run(c, "c.log('styled', style='bold red')")
     run(c, "c.log('right', justify='right')")
-    run(c, "c.log('A long message that wraps around the narrow console width because it goes on and on')")
+    run(
+        c,
+        "c.log('A long message that wraps around the narrow console width because it goes on and on')",
+    )
     run(c, "c.log('[not markup]', markup=False)")
 
 
 @case("console_log_locals", width=70)
 def _(c):
-    run(c, "c.log('With locals', log_locals=True)", {"x": 1, "name": "rich", "items": [1, 2, 3], "__hidden": 0})
+    run(
+        c,
+        "c.log('With locals', log_locals=True)",
+        {"x": 1, "name": "rich", "items": [1, 2, 3], "__hidden": 0},
+    )
 
 
 @case("console_log_settings", width=60)

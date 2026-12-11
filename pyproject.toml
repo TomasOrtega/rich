@@ -1,0 +1,41 @@
+# Python tooling for rich (Lean 4): golden files, data tables, benchmarks and the docs site.
+# The Lean package itself has no Python dependency.
+[project]
+name = "rich-lean-tools"
+version = "0.1.0"
+description = "Python reference tooling for the Lean 4 port of rich"
+requires-python = ">=3.14"
+# The reference implementation that golden files, data tables and benchmarks come from.
+dependencies = [
+  "rich==15.0.0",
+  "pygments==2.21.0",
+  "markdown-it-py==4.3.0",
+  "mdurl==0.1.2",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+docs = ["sphinx", "sphinx-rtd-theme", "myst-parser", "sphinx-copybutton"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# Inputs whose exact text the tests and benchmarks depend on.
+extend-exclude = [
+  "bench/data",
+  "tests/markdown/data",
+  "tests/syntax_samples",
+  "tests/traceback_samples",
+]
+
+[tool.ruff.format]
+# Leave the Python snippets in the Markdown docs as written.
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B"]
+# The formatter owns line length; the remaining long lines are test data strings.
+ignore = ["E501"]

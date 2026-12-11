@@ -3,7 +3,7 @@
 
 Usage (from the repository root, with the rich-bench venv):
 
-    python -I scripts/gen_markdown_data.py
+    uv run python -I scripts/gen_markdown_data.py
 
 Writes:
 
@@ -15,6 +15,7 @@ Writes:
   (`isPunctChar`), and the per-character mapping `c.lower().upper()` used by
   `normalizeReference`.
 """
+
 import importlib.metadata
 import os
 import sys
@@ -41,7 +42,7 @@ def lean_str(s: str) -> str:
         elif ch == "\t":
             out.append("\\t")
         elif o < 0x20 or o == 0x7F:
-            out.append("\\x%02x" % o)
+            out.append(f"\\x{o:02x}")
         elif 0xD800 <= o <= 0xDFFF:
             raise ValueError("surrogate")
         else:

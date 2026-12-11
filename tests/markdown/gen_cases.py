@@ -3,9 +3,9 @@
 
 Usage (from the repository root):
 
-    /scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python -I tests/markdown/gen_cases.py
+    uv run python -I tests/markdown/gen_cases.py
     # extra, larger random runs (not part of the default corpus):
-    .../python -I tests/markdown/gen_cases.py --fuzz N SEED OUT.jsonl
+    uv run python -I tests/markdown/gen_cases.py --fuzz N SEED OUT.jsonl
 
 Then (after `nice lake build Rich.MarkdownIt`):
 
@@ -39,6 +39,7 @@ Inputs:
 The parser configuration is the one `rich.markdown` uses:
 `MarkdownIt().enable("strikethrough").enable("table")`.
 """
+
 import json
 import os
 import random
@@ -242,8 +243,8 @@ HANDWRITTEN = [
     "<?php echo 1; ?>",
     "<!DOCTYPE html>",
     "<![CDATA[\nx\n]]>",
-    "<a href=\"x\">\n*b*",
-    "<a href=\"x\"> text",
+    '<a href="x">\n*b*',
+    '<a href="x"> text',
     "</div>",
     "<DIV>\nx",
     "<custom-tag>\nx\n\ny",
@@ -259,13 +260,13 @@ HANDWRITTEN = [
     "<\u017fcript>\nx",
     "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>",
     # references
-    "[foo]: /url \"title\"\n\n[foo]",
+    '[foo]: /url "title"\n\n[foo]',
     "[foo]: /url\n[bar]: /other\n\n[foo] [bar]",
     "[Foo Bar]: /url\n\n[foo bar]",
     "[foo]:\n/url\n\n[foo]",
     "[foo]: /url 'title\nline2'\n\n[foo]",
-    "[foo]: /url \"title\" ok\n\n[foo]",
-    "[foo]: /url\n\"title\" ok\n\n[foo]",
+    '[foo]: /url "title" ok\n\n[foo]',
+    '[foo]: /url\n"title" ok\n\n[foo]',
     "[foo]: <bar>(baz)\n\n[foo]",
     "[foo]: <>\n\n[foo]",
     "[foo]\n\n[foo]: /url",
@@ -314,9 +315,9 @@ HANDWRITTEN = [
     "*αβγ*",
     "_é_",
     "日本*語*",
-    "a*\"b\"*c",
+    'a*"b"*c',
     "*$*alpha.",
-    "**\"foo\"**bar",
+    '**"foo"**bar',
     # strikethrough
     "~~strike~~",
     "~single~",
@@ -349,12 +350,12 @@ HANDWRITTEN = [
     "` `` `",
     # links
     "[link](/url)",
-    "[link](/url \"title\")",
+    '[link](/url "title")',
     "[link](/url 'title')",
     "[link](/url (title))",
-    "[link](<a b> \"t\")",
+    '[link](<a b> "t")',
     "[link]( /url )",
-    "[link](/url\n\"title\")",
+    '[link](/url\n"title")',
     "[link]()",
     "[link](<>)",
     "[a](b c)",
@@ -387,10 +388,10 @@ HANDWRITTEN = [
     "[](/empty)",
     "[a]",
     "[a][b]",
-    "[a](/u \"t\" x)",
-    "[a](/u\"t\")",
+    '[a](/u "t" x)',
+    '[a](/u"t")',
     "[a](</u\nx>)",
-    "[link](/url \"ti\\\"tle\")",
+    '[link](/url "ti\\"tle")',
     "[link](/url &quot;t&quot;)",
     "[a](/&amp;&copy;&#65;&#x42;&bogus;)",
     "[a](/\\*)",
@@ -427,7 +428,7 @@ HANDWRITTEN = [
     "[a](\u00a0)",
     # images
     "![alt](/img.png)",
-    "![alt](/img.png \"title\")",
+    '![alt](/img.png "title")',
     "![](/img.png)",
     "![a *b* c](/i)",
     "![a ![b](/x) c](/i)",
@@ -491,14 +492,14 @@ HANDWRITTEN = [
     "a <33> b",
     "a <a/b> c",
     "a <a  =x> c",
-    "a <a b=\"c\nd\"> e",
+    'a <a b="c\nd"> e',
     "<a",
     "a <!-- unterminated",
     "a <? unterminated",
     "a <![CDATA[ unterminated",
     "a <!x",
     "a </",
-    "<a href=\"\u00e9\">",
+    '<a href="\u00e9">',
     # entities
     "&amp; &lt; &gt; &quot; &copy;",
     "&#35; &#1234; &#992; &#0;",
@@ -662,15 +663,102 @@ def fixture_inputs(path):
 
 
 FRAGMENTS = [
-    "a", "foo", "bar baz", " ", "  ", "   ", "    ", "\t", "\n", "\n", "\n\n", "\n  ", "\n    ",
-    "*", "**", "***", "_", "__", "~", "~~", "~~~", "`", "``", "```", "~~~\n",
-    "[", "]", "](", "(", ")", "![", "[a]", "[a]: /u", "[a]: /u 't'\n", "[b]:\n<x>\n",
-    "<", ">", "> ", "<http://x.y>", "<a@b.c>", "<span>", "</span>", "<div>", "</div>", "<!--",
-    "-->", "<?", "?>", "<![CDATA[", "]]>", "<!X", "<a href='x'>",
-    "\\", "\\*", "\\\n", "&amp;", "&#123;", "&#x1F600;", "&bogus;", "&",
-    "#", "# ", "## ", "######", "-", "- ", "+ ", "* ", "1. ", "2) ", "10. ", "=", "===", "---",
-    "|", "| a ", "|---", "|:-:", "-|-", ":", "\"", "'", "(t)", "\"t\"",
-    "é", "日本", "\u00a0", "😀", "\u3000", ".", ",", "!", "?", "/u", "http://e.com", "<x",
+    "a",
+    "foo",
+    "bar baz",
+    " ",
+    "  ",
+    "   ",
+    "    ",
+    "\t",
+    "\n",
+    "\n",
+    "\n\n",
+    "\n  ",
+    "\n    ",
+    "*",
+    "**",
+    "***",
+    "_",
+    "__",
+    "~",
+    "~~",
+    "~~~",
+    "`",
+    "``",
+    "```",
+    "~~~\n",
+    "[",
+    "]",
+    "](",
+    "(",
+    ")",
+    "![",
+    "[a]",
+    "[a]: /u",
+    "[a]: /u 't'\n",
+    "[b]:\n<x>\n",
+    "<",
+    ">",
+    "> ",
+    "<http://x.y>",
+    "<a@b.c>",
+    "<span>",
+    "</span>",
+    "<div>",
+    "</div>",
+    "<!--",
+    "-->",
+    "<?",
+    "?>",
+    "<![CDATA[",
+    "]]>",
+    "<!X",
+    "<a href='x'>",
+    "\\",
+    "\\*",
+    "\\\n",
+    "&amp;",
+    "&#123;",
+    "&#x1F600;",
+    "&bogus;",
+    "&",
+    "#",
+    "# ",
+    "## ",
+    "######",
+    "-",
+    "- ",
+    "+ ",
+    "* ",
+    "1. ",
+    "2) ",
+    "10. ",
+    "=",
+    "===",
+    "---",
+    "|",
+    "| a ",
+    "|---",
+    "|:-:",
+    "-|-",
+    ":",
+    '"',
+    "'",
+    "(t)",
+    '"t"',
+    "é",
+    "日本",
+    "\u00a0",
+    "😀",
+    "\u3000",
+    ".",
+    ",",
+    "!",
+    "?",
+    "/u",
+    "http://e.com",
+    "<x",
 ]
 
 
@@ -684,16 +772,92 @@ def fuzz_cases(n, seed):
 
 
 LINE_STARTS = [
-    "", "", "", " ", "  ", "   ", "    ", "\t", "> ", ">", "> > ", "- ", "* ", "+ ", "1. ", "2) ",
-    "  - ", "    - ", "# ", "## ", "### ", "```", "~~~", "```py", "| ", "|", "<div>", "<!--",
-    "[x]: ", "[y]: <", "    ", "\t- ", "> - ", "- > ", "1. > ", "-", "#", ">\t",
+    "",
+    "",
+    "",
+    " ",
+    "  ",
+    "   ",
+    "    ",
+    "\t",
+    "> ",
+    ">",
+    "> > ",
+    "- ",
+    "* ",
+    "+ ",
+    "1. ",
+    "2) ",
+    "  - ",
+    "    - ",
+    "# ",
+    "## ",
+    "### ",
+    "```",
+    "~~~",
+    "```py",
+    "| ",
+    "|",
+    "<div>",
+    "<!--",
+    "[x]: ",
+    "[y]: <",
+    "    ",
+    "\t- ",
+    "> - ",
+    "- > ",
+    "1. > ",
+    "-",
+    "#",
+    ">\t",
 ]
 LINE_BODIES = [
-    "", "text", "more text here", "*em*", "**strong**", "_u_", "__uu__", "~~s~~", "`c`",
-    "[l](/u)", "[l][x]", "[x]", "![i](/i)", "<http://a.b>", "<a@b.c>", "<b>raw</b>", "&amp;",
-    "&#65;", "\\*", "a | b | c", "---|---", ":-:|-:", "| x |", "===", "---", "***", "- - -",
-    "/url 'title'", "/url", "\"t\"", "-->", "</div>", "```", "日本 *語*", "é **ü**", "a  ",
-    "a\\", "<span", "x_y_z", "*a **b** c*", "~~~", "<!-- c -->", "(", ")", "]", "[",
+    "",
+    "text",
+    "more text here",
+    "*em*",
+    "**strong**",
+    "_u_",
+    "__uu__",
+    "~~s~~",
+    "`c`",
+    "[l](/u)",
+    "[l][x]",
+    "[x]",
+    "![i](/i)",
+    "<http://a.b>",
+    "<a@b.c>",
+    "<b>raw</b>",
+    "&amp;",
+    "&#65;",
+    "\\*",
+    "a | b | c",
+    "---|---",
+    ":-:|-:",
+    "| x |",
+    "===",
+    "---",
+    "***",
+    "- - -",
+    "/url 'title'",
+    "/url",
+    '"t"',
+    "-->",
+    "</div>",
+    "```",
+    "日本 *語*",
+    "é **ü**",
+    "a  ",
+    "a\\",
+    "<span",
+    "x_y_z",
+    "*a **b** c*",
+    "~~~",
+    "<!-- c -->",
+    "(",
+    ")",
+    "]",
+    "[",
 ]
 
 
@@ -703,7 +867,10 @@ def structured_fuzz(n, seed):
     for _ in range(n):
         lines = []
         for _ in range(rnd.randint(1, 10)):
-            body = "".join(rnd.choice(LINE_BODIES) + rnd.choice(["", " ", "  "]) for _ in range(rnd.randint(0, 3)))
+            body = "".join(
+                rnd.choice(LINE_BODIES) + rnd.choice(["", " ", "  "])
+                for _ in range(rnd.randint(0, 3))
+            )
             lines.append(rnd.choice(LINE_STARTS) + body)
         out.append("\n".join(lines) + rnd.choice(["", "\n", "\n\n", " ", "\t"]))
     return out
@@ -721,46 +888,153 @@ def unicode_cases():
     for i in range(0, len(names), 60):
         chunk = names[i : i + 60]
         out.append(("ent_text_", " ".join(f"&{n};" for n in chunk)))
-        out.append(("ent_link_", "[x](/" + "".join(f"&{n};" for n in chunk) + ' "' + "".join(f"&{n};" for n in chunk) + '")'))
+        out.append(
+            (
+                "ent_link_",
+                "[x](/"
+                + "".join(f"&{n};" for n in chunk)
+                + ' "'
+                + "".join(f"&{n};" for n in chunk)
+                + '")',
+            )
+        )
     # emphasis flanking around punctuation/symbol/whitespace boundaries
     cps = set()
     start = None
     for cp in range(0x110000):
-        ok = cp < 0x110000 and not (0xD800 <= cp <= 0xDFFF) and unicodedata.category(chr(cp))[0] in "PS"
+        ok = (
+            cp < 0x110000
+            and not (0xD800 <= cp <= 0xDFFF)
+            and unicodedata.category(chr(cp))[0] in "PS"
+        )
         if ok and start is None:
             start = cp
         elif not ok and start is not None:
             cps.update({start - 1, start, cp - 1, cp})
             start = None
-    cps.update([0x09, 0x0B, 0x0C, 0x20, 0x85, 0xA0, 0x1680, 0x180E, 0x200B, 0x2028, 0x2029, 0x202F,
-                0x205F, 0x3000, 0xFEFF, 0x1C, 0x1D, 0x1E, 0x1F] + list(range(0x2000, 0x200C)))
+    cps.update(
+        [
+            0x09,
+            0x0B,
+            0x0C,
+            0x20,
+            0x85,
+            0xA0,
+            0x1680,
+            0x180E,
+            0x200B,
+            0x2028,
+            0x2029,
+            0x202F,
+            0x205F,
+            0x3000,
+            0xFEFF,
+            0x1C,
+            0x1D,
+            0x1E,
+            0x1F,
+        ]
+        + list(range(0x2000, 0x200C))
+    )
     rnd = random.Random(99)
     cps.update(rnd.randrange(0x80, 0x30000) for _ in range(100))
-    cps = sorted(c for c in cps if 0x20 < c < 0x110000 and not (0xD800 <= c <= 0xDFFF) and c != 0x7F)
+    cps = sorted(
+        c for c in cps if 0x20 < c < 0x110000 and not (0xD800 <= c <= 0xDFFF) and c != 0x7F
+    )
     for i in range(0, len(cps), 40):
         chunk = [chr(c) for c in cps[i : i + 40]]
         out.append(("uni_emph_", "\n\n".join(f"*{c}a* a*{c}* a_{c}_b" for c in chunk)))
     # whitespace-like characters: mdTrim / normalizeReference / isspace
-    ws = [chr(c) for c in range(0x3400) if chr(c).isspace() or unicodedata.category(chr(c))[0] in "ZC"]
-    ws = [c for c in ws if c not in "\n\r" and not (0xD800 <= ord(c) <= 0xDFFF)] + ["\u3000", "\ufeff"]
+    ws = [
+        chr(c) for c in range(0x3400) if chr(c).isspace() or unicodedata.category(chr(c))[0] in "ZC"
+    ]
+    ws = [c for c in ws if c not in "\n\r" and not (0xD800 <= ord(c) <= 0xDFFF)] + [
+        "\u3000",
+        "\ufeff",
+    ]
     for i in range(0, len(ws), 40):
         chunk = ws[i : i + 40]
         out.append(("uni_trim_", "\n\n".join(f"[{c}x{c}y]: /u\n\n[x y] [x{c}y]" for c in chunk)))
     # reference label folding (str.lower().upper())
-    fold = [chr(c) for c in range(0x110000) if not (0xD800 <= c <= 0xDFFF) and chr(c).lower().upper() != chr(c)]
+    fold = [
+        chr(c)
+        for c in range(0x110000)
+        if not (0xD800 <= c <= 0xDFFF) and chr(c).lower().upper() != chr(c)
+    ]
     for i in range(0, len(fold), 40):
         chunk = fold[i : i + 40]
         defs = "\n".join(f"[a{c}b]: /u{j}" for j, c in enumerate(chunk))
         refs = "\n\n".join(f"[A{c.lower()}B]" for c in chunk)
         out.append(("ref_fold_", defs + "\n\n" + refs))
     # URLs: normalizeLink / normalizeLinkText / punycode / mdurl
-    schemes = ["", "http:", "https:", "HTTP:", "mailto:", "ftp:", "file:", "javascript:", "skype:", "x-y.z+1:", "ſ:", "K:"]
-    hosts = ["example.com", "EXAMPLE.COM", "例え.テスト", "xn--r8jz45g.xn--zckzah", "xn--zz", "xn--", "xn--a-ecp.ru",
-             "münchen.de", "ü.ü。ü．ü｡ü", "[::1]", "[2001:db8::1]:8080", "a_b.c-d", "a b", "a%20b", "a.b.c." + "x" * 64,
-             "x" * 260, "host:", "host:99", "host:9a", "user@host", "u:p@host", "@host", "a@b@c", "日本", "ÀÉÎ.com",
-             "xn--Kelvin", "xn--\u212a", "XN--R8JZ45G", "Ⅷ.com", "ſtraße.de", "a.b", "", "-", "a..b"]
-    paths = ["", "/", "/path", "/pä th", "/%41%zz%", "/%e2%82%ac", "/%C3%28", "/%F0%9F%98%80", "/%ED%A0%80",
-             "/a?b=c&d", "/#frag", "/?q=日本#片", "/\\back", "/'quote'", "/(paren)", "/%2f%2F%3a"]
+    schemes = [
+        "",
+        "http:",
+        "https:",
+        "HTTP:",
+        "mailto:",
+        "ftp:",
+        "file:",
+        "javascript:",
+        "skype:",
+        "x-y.z+1:",
+        "ſ:",
+        "K:",
+    ]
+    hosts = [
+        "example.com",
+        "EXAMPLE.COM",
+        "例え.テスト",
+        "xn--r8jz45g.xn--zckzah",
+        "xn--zz",
+        "xn--",
+        "xn--a-ecp.ru",
+        "münchen.de",
+        "ü.ü。ü．ü｡ü",
+        "[::1]",
+        "[2001:db8::1]:8080",
+        "a_b.c-d",
+        "a b",
+        "a%20b",
+        "a.b.c." + "x" * 64,
+        "x" * 260,
+        "host:",
+        "host:99",
+        "host:9a",
+        "user@host",
+        "u:p@host",
+        "@host",
+        "a@b@c",
+        "日本",
+        "ÀÉÎ.com",
+        "xn--Kelvin",
+        "xn--\u212a",
+        "XN--R8JZ45G",
+        "Ⅷ.com",
+        "ſtraße.de",
+        "a.b",
+        "",
+        "-",
+        "a..b",
+    ]
+    paths = [
+        "",
+        "/",
+        "/path",
+        "/pä th",
+        "/%41%zz%",
+        "/%e2%82%ac",
+        "/%C3%28",
+        "/%F0%9F%98%80",
+        "/%ED%A0%80",
+        "/a?b=c&d",
+        "/#frag",
+        "/?q=日本#片",
+        "/\\back",
+        "/'quote'",
+        "/(paren)",
+        "/%2f%2F%3a",
+    ]
     urls = []
     for sc in schemes:
         for h in hosts:
@@ -773,7 +1047,14 @@ def unicode_cases():
     return out
 
 
-CHARS = list("\r\x00\t \n\n*_`[]()<>!\\&#;|-:~a1.\"'=+/@xX") + ["é", "\u00a0", "😀", "\u3000", "&amp;", "    "]
+CHARS = list("\r\x00\t \n\n*_`[]()<>!\\&#;|-:~a1.\"'=+/@xX") + [
+    "é",
+    "\u00a0",
+    "😀",
+    "\u3000",
+    "&amp;",
+    "    ",
+]
 
 
 def char_fuzz(n, seed):

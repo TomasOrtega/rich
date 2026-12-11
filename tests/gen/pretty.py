@@ -1,4 +1,5 @@
 """Parity cases for rich.pretty / rich.repr (Lean: tests/Parity/Pretty.lean)."""
+
 import types
 from array import array
 from collections import Counter, defaultdict, deque, namedtuple
@@ -83,10 +84,39 @@ class Custom:
         return self.r
 
 
-SCALARS = [None, True, False, 0, -5, 2**200, -(2**70), 1.5, float("inf"), float("-inf"), float("nan"),
-           -0.0, 1e16, 1e15, 0.1 + 0.2, 1e-7, 123456789.123, 5e-324, 1.7976931348623157e308,
-           "hello", "it's", 'say "hi"', "both ' and \"", "tab\tnew\nline\\", "\x00\x1b\x7f\x85​",
-           "café 中文 😀", "", b"", b"bytes", b"\x00'\"\x7f\xff\\", b"it's"]
+SCALARS = [
+    None,
+    True,
+    False,
+    0,
+    -5,
+    2**200,
+    -(2**70),
+    1.5,
+    float("inf"),
+    float("-inf"),
+    float("nan"),
+    -0.0,
+    1e16,
+    1e15,
+    0.1 + 0.2,
+    1e-7,
+    123456789.123,
+    5e-324,
+    1.7976931348623157e308,
+    "hello",
+    "it's",
+    'say "hi"',
+    "both ' and \"",
+    "tab\tnew\nline\\",
+    "\x00\x1b\x7f\x85​",
+    "café 中文 😀",
+    "",
+    b"",
+    b"bytes",
+    b"\x00'\"\x7f\xff\\",
+    b"it's",
+]
 
 NESTED = {
     "name": "rich",
@@ -153,9 +183,19 @@ def _(c):
 
 @case("pretty_max_depth", width=60)
 def _(c):
-    deep = {"a": [1, [2, [3, [4, {"b": (5, (6,))}]]]], "e": [], "s": set(), "f": frozenset(),
-            "pt": Point(1, 2), "pair": Pair(1, 2), "bird": Bird("x", []), "egg": Egg(3),
-            "bare": Bare(), "nothing": Nothing(), "empty": Empty()}
+    deep = {
+        "a": [1, [2, [3, [4, {"b": (5, (6,))}]]]],
+        "e": [],
+        "s": set(),
+        "f": frozenset(),
+        "pt": Point(1, 2),
+        "pair": Pair(1, 2),
+        "bird": Bird("x", []),
+        "egg": Egg(3),
+        "bare": Bare(),
+        "nothing": Nothing(),
+        "empty": Empty(),
+    }
     for d in range(5):
         p(c, deep, max_depth=d)
 
@@ -205,11 +245,16 @@ def _(c):
 
     rp._has_attrs = True
     rp._attr_module = types.SimpleNamespace(
-        has=lambda cls: hasattr(cls, "__attrs_attrs__"), fields=lambda cls: cls.__attrs_attrs__)
+        has=lambda cls: hasattr(cls, "__attrs_attrs__"), fields=lambda cls: cls.__attrs_attrs__
+    )
 
     class Thing:
-        __attrs_attrs__ = (FakeAttribute("a"), FakeAttribute("b"), FakeAttribute("secret", repr=False),
-                           FakeAttribute("c", repr=lambda v: f"<{v}>"))
+        __attrs_attrs__ = (
+            FakeAttribute("a"),
+            FakeAttribute("b"),
+            FakeAttribute("secret", repr=False),
+            FakeAttribute("c", repr=lambda v: f"<{v}>"),
+        )
 
         def __init__(self, a, b, secret, c):
             self.a, self.b, self.secret, self.c = a, b, secret, c
@@ -235,8 +280,19 @@ def _(c):
 
 @case("pretty_keys", width=40)
 def _(c):
-    p(c, {1: "int", 2.5: "float", None: "none", False: "bool", (1, 2): "tuple", b"k": "bytes",
-          "s": "str", -0.0: "negzero"})
+    p(
+        c,
+        {
+            1: "int",
+            2.5: "float",
+            None: "none",
+            False: "bool",
+            (1, 2): "tuple",
+            b"k": "bytes",
+            "s": "str",
+            -0.0: "negzero",  # noqa: F601 (collides with 0 on purpose, as in Python)
+        },
+    )
     p(c, {(1, ("a", 2.5)): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]})
 
 
@@ -335,21 +391,37 @@ class Box:
 
 def ctor(name, *args, **kwargs):
     """An object printed like a Lean constructor derived with `deriving ToPretty`."""
+
     def __rich_repr__(self):
         yield from args
         yield from kwargs.items()
+
     return type(name, (), {"__rich_repr__": __rich_repr__})()
 
 
 @case("pretty_derived", width=40)
 def _(c):
     empty = Custom("Shape.empty")
-    p(c, [ctor("Shape.circle", center=Point(0, 0), radius=1.5), ctor("Shape.poly", [Point(1, 2)]), empty,
-          ctor("Shape.group", children=[empty, ctor("Shape.nested", empty)])])
+    p(
+        c,
+        [
+            ctor("Shape.circle", center=Point(0, 0), radius=1.5),
+            ctor("Shape.poly", [Point(1, 2)]),
+            empty,
+            ctor("Shape.group", children=[empty, ctor("Shape.nested", empty)]),
+        ],
+    )
     p(c, Point3(1, 2, 3.0))
     p(c, Box([1, 2, 3], "nums"))
-    p(c, ctor("Tree.node", l=Custom("Tree.leaf"), v=1,
-              r=ctor("Tree.node", l=Custom("Tree.leaf"), v=2, r=Custom("Tree.leaf"))))
+    p(
+        c,
+        ctor(
+            "Tree.node",
+            l=Custom("Tree.leaf"),
+            v=1,
+            r=ctor("Tree.node", l=Custom("Tree.leaf"), v=2, r=Custom("Tree.leaf")),
+        ),
+    )
     p(c, {"origin": Point(0, 0), "pts": [Point(i, -i) for i in range(3)]}, max_depth=2)
 
 
