@@ -1,7 +1,7 @@
 import Rich
 import Rich.ReprDerive
 
-/-! `lake exe rich-tour`: the snippets from the README, runnable. -/
+/-! `lake exe rich-tour`: the tour from `docs/guide.md`, runnable. -/
 
 open Rich
 

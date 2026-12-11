@@ -39,6 +39,6 @@ lean_exe «rich-bench» where
 lean_exe «rich-hello» where
   root := `bench.Hello
 
-/-- The README tour: `lake exe rich-tour`. -/
+/-- The tour from docs/guide.md: `lake exe rich-tour`. -/
 lean_exe «rich-tour» where
   root := `examples.Tour
