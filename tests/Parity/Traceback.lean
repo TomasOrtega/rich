@@ -151,13 +151,12 @@ def cases : Array Case := #[
       c.print (← Traceback.new (tr [stk "ExceptionGroup" "outer (2 sub-exceptions)" (isGroup := true)
         (exceptions := #[inner, one "ValueError" ""]), stk "RuntimeError" "before"])) },
   { name := "traceback_suppress", width := 100, run := fun c => do
-      let root := (← IO.currentDir).toString
-      let helpers ← Traceback.abspath (S ++ "lib/helpers.py")
+      -- A suppressed frame shows its path but no code. /etc/hosts is an absolute path that
+      -- exists everywhere, so the output doesn't depend on where the repo is checked out.
       let trace := one "AttributeError" "'int' object has no attribute 'missing'" #[
-        mainFrame (some #[("x", i 1)]), frame helpers 2 "helper" (some #[("x", i 1)])]
-      let tb ← Traceback.new trace (suppress := [S ++ "lib"]) (showLocals := true)
-      let out ← c.capture (c.print tb)
-      c.file.putStr (out.replace root "<ROOT>") },
+        mainFrame (some #[("x", i 1)]), frame "/etc/hosts" 2 "helper" (some #[("x", i 1)])]
+      let tb ← Traceback.new trace (suppress := ["/etc"]) (showLocals := true)
+      c.print tb },
   { name := "traceback_wrap_main", width := 100, run := fun c => do
       let code ← Traceback.wrapMain (do throw (IO.userError "boom")) (console := some c)
       c.print s!"exit code {code}"

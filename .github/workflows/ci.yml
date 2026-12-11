@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the toolchain from lean-toolchain, caches .lake, runs `lake build` and
+      # `lake test` (every parity case against the Python goldens).
+      - uses: leanprover/lean-action@v1
+      - uses: astral-sh/setup-uv@v7
+      - name: Unit suites (regex, floats, repr, strftime)
+        run: tests/unit/run.sh
+      - name: Markdown parser against markdown-it-py
+        run: |
+          uv run --frozen python -I tests/markdown/gen_cases.py
+          lake env lean --run tests/markdown/MdTest.lean
+      - name: Examples build
+        run: lake build rich-demo rich-tour rich-docs-screens rich-bench
+
+  python:
+    name: Python lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .

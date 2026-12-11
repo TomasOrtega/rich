@@ -97,4 +97,5 @@ def main : IO Unit := do
 * **Input:** `Prompt.ask`, `IntPrompt`, `FloatPrompt` and `Confirm`.
 * **Screens and paging:** `console.withScreen` and `console.withPager`.
 
-Each module's docstring lists its API and the Python names it corresponds to.
+The [gallery](gallery.md) shows each feature with its output, and the
+[API reference](reference.md) lists every declaration.

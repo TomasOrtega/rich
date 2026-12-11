@@ -12,7 +12,13 @@
 #SBATCH --output=bench/results/all-%j.out
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
-PYTHON=${PYTHON:-/scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python}
+# Python: the uv project's environment (pyproject.toml / uv.lock), unless PYTHON is set.
+# The interpreter is called directly so uv's own startup is not timed.
+if [ -z "${PYTHON:-}" ]; then
+  uv sync --frozen --quiet
+  PYTHON=.venv/bin/python
+fi
+export PYTHON
 TOOLCHAIN=$(sed 's|leanprover/lean4:|leanprover--lean4---|' lean-toolchain)
 command -v lake >/dev/null || export PATH=$HOME/.elan/toolchains/$TOOLCHAIN/bin:$PATH
 export LEAN_NUM_THREADS=1
