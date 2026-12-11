@@ -1,0 +1,32 @@
+[31m╭─[0m[31m──────────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m───────────────────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mdeep.py[0m:4 in recurse                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   │   [0m[94mraise[0m [96mRecursionError[0m([33m"[0m[33mmaximum recursion depth exceeded[0m[33m"[0m)                             [31m│[0m
+[31m│[0m [31m❱ [0m4 [2m│   [0m[94mreturn[0m recurse(n - [94m1[0m)                                                                    [31m│[0m
+[31m│[0m   [2m5 [0m                                                                                             [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mdeep.py[0m:4 in recurse                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   │   [0m[94mraise[0m [96mRecursionError[0m([33m"[0m[33mmaximum recursion depth exceeded[0m[33m"[0m)                             [31m│[0m
+[31m│[0m [31m❱ [0m4 [2m│   [0m[94mreturn[0m recurse(n - [94m1[0m)                                                                    [31m│[0m
+[31m│[0m   [2m5 [0m                                                                                             [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mdeep.py[0m:4 in recurse                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   │   [0m[94mraise[0m [96mRecursionError[0m([33m"[0m[33mmaximum recursion depth exceeded[0m[33m"[0m)                             [31m│[0m
+[31m│[0m [31m❱ [0m4 [2m│   [0m[94mreturn[0m recurse(n - [94m1[0m)                                                                    [31m│[0m
+[31m│[0m   [2m5 [0m                                                                                             [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mdeep.py[0m:4 in recurse                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   │   [0m[94mraise[0m [96mRecursionError[0m([33m"[0m[33mmaximum recursion depth exceeded[0m[33m"[0m)                             [31m│[0m
+[31m│[0m [31m❱ [0m4 [2m│   [0m[94mreturn[0m recurse(n - [94m1[0m)                                                                    [31m│[0m
+[31m│[0m   [2m5 [0m                                                                                             [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mdeep.py[0m:4 in recurse                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   │   [0m[94mraise[0m [96mRecursionError[0m([33m"[0m[33mmaximum recursion depth exceeded[0m[33m"[0m)                             [31m│[0m
+[31m│[0m [31m❱ [0m4 [2m│   [0m[94mreturn[0m recurse(n - [94m1[0m)                                                                    [31m│[0m
+[31m│[0m   [2m5 [0m                                                                                             [31m│[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[1;91mRecursionError: [0mdeep

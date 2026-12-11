@@ -1,0 +1,4 @@
+[2;36m[03:04:05][0m[2;36m [0mHello [1mworld[0m [1;36m42[0m                           [2m<test>:1[0m
+[2;36m          [0m[2;36m [0mRepeated time is omitted                 [2m<test>:1[0m
+[2;36m           [0m[1m{[0m[32m'a'[0m: [1;36m1[0m[1m}[0m                                 [2m        [0m
+[2;36m          [0m[2;36m [0m                                         [2m<test>:1[0m

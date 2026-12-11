@@ -1,0 +1,4 @@
+| startup + one print | Python rich | Lean rich |
+|---|---:|---:|
+| wall time (best of 10) | 0.07 s | 0.01 s |
+| peak RSS | 16 MiB | 14 MiB |

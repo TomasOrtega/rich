@@ -1,0 +1,2 @@
+[2;36m[01/02/26 03:04:05][0m[2;36m [0mNOTICE   custom level                                                 ]8;id=6364676;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364677;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m                   [0m[2;36m [0mLevel 33 unnamed level                                                ]8;id=6364682;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364683;file:///srv/app/main.py#42\[2m42[0m]8;;\

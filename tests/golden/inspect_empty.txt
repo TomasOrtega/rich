@@ -1,0 +1,78 @@
+[34m╭─[0m[34m───────────────[0m[34m [0m[1;34m<[0m[1;95mclass[0m[39m [0m[32m'__main__.Empty'[0m[1;34m>[0m[34m [0m[34m───────────────[0m[34m─╮[0m
+[34m│[0m [32m╭──────────────────────────────────────────────────────╮[0m [34m│[0m
+[34m│[0m [32m│[0m [1;35mEmpty[0m[1m([0m[1m)[0m                                              [32m│[0m [34m│[0m
+[34m│[0m [32m╰──────────────────────────────────────────────────────╯[0m [34m│[0m
+[34m│[0m                                                          [34m│[0m
+[34m│[0m [1;36m28[0m[3m attribute(s) not shown.[0m Run [1;35minspect[0m[1m([0minspect[1m)[0m for      [34m│[0m
+[34m│[0m options.                                                 [34m│[0m
+[34m╰──────────────────────────────────────────────────────────╯[0m
+[34m╭─[0m[34m───────────────[0m[34m [0m[1;34m<[0m[1;95mclass[0m[39m [0m[32m'__main__.Empty'[0m[1;34m>[0m[34m [0m[34m───────────────[0m[34m─╮[0m
+[34m│[0m [32m╭──────────────────────────────────────────────────────╮[0m [34m│[0m
+[34m│[0m [32m│[0m [1;35mEmpty[0m[1m([0m[1m)[0m                                              [32m│[0m [34m│[0m
+[34m│[0m [32m╰──────────────────────────────────────────────────────╯[0m [34m│[0m
+[34m│[0m                                                          [34m│[0m
+[34m│[0m               [2;3;33m__doc__[0m = [3;35mNone[0m                             [34m│[0m
+[34m│[0m       [2;3;33m__firstlineno__[0m = [1;36m92[0m                               [34m│[0m
+[34m│[0m            [2;3;33m__module__[0m = [32m'__main__'[0m                       [34m│[0m
+[34m│[0m             [2;3;33m__slots__[0m = [1m([0m[1m)[0m                               [34m│[0m
+[34m│[0m [2;3;33m__static_attributes__[0m = [1m([0m[1m)[0m                               [34m│[0m
+[34m│[0m             [2;3;33m__class__[0m = [3;96mclass [0m[1;31m__class__[0m[1m([0m[1m)[0m:               [34m│[0m
+[34m│[0m           [2;3;33m__delattr__[0m = [3;96mdef [0m[1;31m__delattr__[0m[1m([0mname, [35m/[0m[1m)[0m:        [34m│[0m
+[34m│[0m                         [2mImplement [0m[1;2;35mdelattr[0m[1;2m([0m[2mself, name[0m[1;2m)[0m[2m.[0m   [34m│[0m
+[34m│[0m               [2;3;33m__dir__[0m = [3;96mdef [0m[1;31m__dir__[0m[1m([0m[1m)[0m: [2mDefault [0m[1;2;35mdir[0m[1;2m([0m[1;2m)[0m[2m [0m    [34m│[0m
+[34m│[0m                         [2mimplementation.[0m                  [34m│[0m
+[34m│[0m                [2;3;33m__eq__[0m = [3;96mdef [0m[1;31m__eq__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2;33mself[0m[2m==value.[0m                     [34m│[0m
+[34m│[0m            [2;3;33m__format__[0m = [3;96mdef [0m[1;31m__format__[0m[1m([0mformat_spec, [35m/[0m[1m)[0m:  [34m│[0m
+[34m│[0m                         [2mDefault object formatter.[0m        [34m│[0m
+[34m│[0m                [2;3;33m__ge__[0m = [3;96mdef [0m[1;31m__ge__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2mself>=value.[0m                     [34m│[0m
+[34m│[0m      [2;3;33m__getattribute__[0m = [3;96mdef [0m[1;31m__getattribute__[0m[1m([0mname, [35m/[0m[1m)[0m:   [34m│[0m
+[34m│[0m                         [2mReturn [0m[1;2;35mgetattr[0m[1;2m([0m[2mself, name[0m[1;2m)[0m[2m.[0m      [34m│[0m
+[34m│[0m          [2;3;33m__getstate__[0m = [3;96mdef [0m[1;31m__getstate__[0m[1m([0m[1m)[0m: [2mHelper for [0m  [34m│[0m
+[34m│[0m                         [2mpickle.[0m                          [34m│[0m
+[34m│[0m                [2;3;33m__gt__[0m = [3;96mdef [0m[1;31m__gt__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2mself>value.[0m                      [34m│[0m
+[34m│[0m              [2;3;33m__hash__[0m = [3;96mdef [0m[1;31m__hash__[0m[1m([0m[1m)[0m: [2mReturn [0m          [34m│[0m
+[34m│[0m                         [1;2;35mhash[0m[1;2m([0m[2mself[0m[1;2m)[0m[2m.[0m                      [34m│[0m
+[34m│[0m              [2;3;33m__init__[0m = [3;96mdef [0m[1;31m__init__[0m[1m([0m*args, **kwargs[1m)[0m:   [34m│[0m
+[34m│[0m                         [2mInitialize self.  See [0m           [34m│[0m
+[34m│[0m                         [1;2;35mhelp[0m[1;2m([0m[1;2;35mtype[0m[1;2m([0m[2mself[0m[1;2m)[0m[1;2m)[0m[2m for accurate [0m   [34m│[0m
+[34m│[0m                         [2msignature.[0m                       [34m│[0m
+[34m│[0m     [2;3;33m__init_subclass__[0m = [3;96mdef [0m[1;31m__init_subclass__[0m[1m([0m[1m)[0m: [2mThis [0m   [34m│[0m
+[34m│[0m                         [2mmethod is called when a class is[0m [34m│[0m
+[34m│[0m                         [2msubclassed.[0m                      [34m│[0m
+[34m│[0m                [2;3;33m__le__[0m = [3;96mdef [0m[1;31m__le__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2mself<=value.[0m                     [34m│[0m
+[34m│[0m                [2;3;33m__lt__[0m = [3;96mdef [0m[1;31m__lt__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2mself<value.[0m                      [34m│[0m
+[34m│[0m                [2;3;33m__ne__[0m = [3;96mdef [0m[1;31m__ne__[0m[1m([0mvalue, [35m/[0m[1m)[0m: [2mReturn [0m    [34m│[0m
+[34m│[0m                         [2mself!=value.[0m                     [34m│[0m
+[34m│[0m               [2;3;33m__new__[0m = [3;96mdef [0m[1;31m__new__[0m[1m([0m*args, **kwargs[1m)[0m:    [34m│[0m
+[34m│[0m                         [2mCreate and return a new object. [0m [34m│[0m
+[34m│[0m                         [2mSee [0m[1;2;35mhelp[0m[1;2m([0m[2mtype[0m[1;2m)[0m[2m for accurate [0m     [34m│[0m
+[34m│[0m                         [2msignature.[0m                       [34m│[0m
+[34m│[0m            [2;3;33m__reduce__[0m = [3;96mdef [0m[1;31m__reduce__[0m[1m([0m[1m)[0m: [2mHelper for [0m    [34m│[0m
+[34m│[0m                         [2mpickle.[0m                          [34m│[0m
+[34m│[0m         [2;3;33m__reduce_ex__[0m = [3;96mdef [0m[1;31m__reduce_ex__[0m[1m([0mprotocol, [35m/[0m[1m)[0m:  [34m│[0m
+[34m│[0m                         [2mHelper for pickle.[0m               [34m│[0m
+[34m│[0m              [2;3;33m__repr__[0m = [3;96mdef [0m[1;31m__repr__[0m[1m([0m[1m)[0m: [2mReturn [0m          [34m│[0m
+[34m│[0m                         [1;2;35mrepr[0m[1;2m([0m[2mself[0m[1;2m)[0m[2m.[0m                      [34m│[0m
+[34m│[0m           [2;3;33m__setattr__[0m = [3;96mdef [0m[1;31m__setattr__[0m[1m([0mname, value, [35m/[0m[1m)[0m: [34m│[0m
+[34m│[0m                         [2mImplement [0m[1;2;35msetattr[0m[1;2m([0m[2mself, name, [0m   [34m│[0m
+[34m│[0m                         [2mvalue[0m[1;2m)[0m[2m.[0m                          [34m│[0m
+[34m│[0m            [2;3;33m__sizeof__[0m = [3;96mdef [0m[1;31m__sizeof__[0m[1m([0m[1m)[0m: [2mSize of object[0m [34m│[0m
+[34m│[0m                         [2min memory, in bytes.[0m             [34m│[0m
+[34m│[0m               [2;3;33m__str__[0m = [3;96mdef [0m[1;31m__str__[0m[1m([0m[1m)[0m: [2mReturn [0m[1;2;35mstr[0m[1;2m([0m[2mself[0m[1;2m)[0m[2m.[0m [34m│[0m
+[34m│[0m      [2;3;33m__subclasshook__[0m = [3;96mdef [0m[1;31m__subclasshook__[0m[1m([0mobject, [35m/[0m[1m)[0m: [34m│[0m
+[34m│[0m                         [2mAbstract classes can override [0m   [34m│[0m
+[34m│[0m                         [2mthis to customize [0m[1;2;35missubclass[0m[1;2m([0m[1;2m)[0m[2m.[0m  [34m│[0m
+[34m╰──────────────────────────────────────────────────────────╯[0m
+[34m╭─[0m[34m──────────────────[0m[34m [0m[1;34m<[0m[1;95mclass[0m[39m [0m[32m'NoneType'[0m[1;34m>[0m[34m [0m[34m──────────────────[0m[34m─╮[0m
+[34m│[0m [32m╭──────────────────────────────────────────────────────╮[0m [34m│[0m
+[34m│[0m [32m│[0m [3;35mNone[0m                                                 [32m│[0m [34m│[0m
+[34m│[0m [32m╰──────────────────────────────────────────────────────╯[0m [34m│[0m
+[34m│[0m                                                          [34m│[0m
+[34m│[0m [1;36m25[0m[3m attribute(s) not shown.[0m Run [1;35minspect[0m[1m([0minspect[1m)[0m for      [34m│[0m
+[34m│[0m options.                                                 [34m│[0m
+[34m╰──────────────────────────────────────────────────────────╯[0m

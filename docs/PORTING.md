@@ -17,15 +17,12 @@ nice lake build Rich.Panel     # build only your own modules
 * Python reference: `/scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python` (3.14, rich 15.0.0,
   pygments, markdown-it-py). Sources:
   `/scratch/gpfs/CSES/to1717/.venvs/rich-bench/lib/python3.14/site-packages/rich/`.
-  Stripped-down sources (no docstrings) are easier to read:
-  `python -I /tmp/claude-388051/s/403481326086/scratchpad/tools/strip.py file.py`.
 * Run builds and tests with `nice` and single-threaded. Keep each run short. Don't run
   `lake build` with no target, and don't build other agents' modules.
 * **Do not edit** core modules, `lakefile.lean`, `Rich.lean`, or anything outside the files you
   are assigned. Several agents work at the same time, and Lake has no build lock, so changing
   a shared module causes concurrent rebuild races. If you need a core change, work around it in
   your module and describe it in your final report.
-* Do not commit.
 
 ## Core API (already written)
 
@@ -109,6 +106,12 @@ end Rich.Console
 
 Context managers (`with console.status(...)`, `with Live(...)`) become `withXxx` functions
 that take an `IO α` action and clean up with `try … finally`, plus explicit `start`/`stop`.
+
+Render hooks (`console.push_render_hook`, used by `Live`) have the type
+`RenderHook := ConsoleOptions → Array (Array Segment) → IO (Array (Array Segment))`. A hook
+receives each printed renderable already rendered with the print's options and returns the
+groups to output; the print's `style` is applied per group afterwards. (`Renderable` contains
+`Console`, so a hook over renderables would make the types circular.)
 
 ### Lean v4.33 pitfalls
 

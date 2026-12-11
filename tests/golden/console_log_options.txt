@@ -1,0 +1,6 @@
+[2;36m[03:04:05][0m[2;36m [0m[1;31mstyled                                  [0m [2m<test>:1[0m
+[2;36m          [0m[2;36m [0m                                   right [2m<test>:1[0m
+[2;36m          [0m[2;36m [0mA long message that wraps around the     [2m<test>:1[0m
+[2;36m           [0mnarrow console width because it goes on  [2m        [0m
+[2;36m           [0mand on                                   [2m        [0m
+[2;36m          [0m[2;36m [0m[not markup]                             [2m<test>:1[0m

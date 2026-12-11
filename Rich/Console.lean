@@ -73,6 +73,7 @@ def new (colorSystem : Option String := some "auto") (forceTerminal : Option Boo
     (emojiVariant : Option EmojiVariant := none) (highlight := true) (logTime := true) (logPath := true)
     (logTimeFormat := "[%X]") (highlighter : Option Highlighter := some ReprHighlighter)
     (legacyWindows : Option Bool := none) (safeBox := true)
+    (getTime : Option (IO Float) := none) (getDatetime : Option (IO DateTime) := none)
     (environ : Option (List (String × String)) := none) : IO Console := do
   let env := envLookup environ
   let legacyWindows := legacyWindows.getD false
@@ -131,6 +132,8 @@ def new (colorSystem : Option String := some "auto") (forceTerminal : Option Boo
     tabSize, record, markup, emoji, emojiVariant, highlight,
     highlighter := highlighter.getD NullHighlighter, safeBox, style, noColor, stderr,
     logTime, logPath, logTimeFormat, environ, styles := th.styles, state }
+  let c := match getTime with | some f => { c with getTime := f } | none => c
+  let c := match getDatetime with | some f => { c with getDatetime := f } | none => c
   let size ← c.getSize
   return { c with size }
 
@@ -190,14 +193,16 @@ def renderBuffer (c : Console) (buffer : Array Segment) : String := Id.run do
 
 /-- Write buffered segments if not inside a buffer context (rich `_check_buffer`). -/
 def checkBuffer (c : Console) : IO Unit := do
-  let st ← c.state.get
-  if st.quiet then
-    c.state.modify fun s => { s with buffer := #[] }
-    return
-  if st.bufferIndex == 0 then
-    if c.record then c.state.modify fun s => { s with recordBuffer := s.recordBuffer ++ s.buffer }
-    let text := c.renderBuffer st.buffer
-    c.state.modify fun s => { s with buffer := #[] }
+  -- take the buffer atomically, so writes from other threads (e.g. a Live refresh) are not lost
+  let (quiet, taken) ← c.state.modifyGet fun s =>
+    if s.quiet then ((true, none), { s with buffer := #[] })
+    else if s.bufferIndex == 0 then
+      ((false, some s.buffer),
+        { s with buffer := #[], recordBuffer := if c.record then s.recordBuffer ++ s.buffer else s.recordBuffer })
+    else ((false, none), s)
+  if quiet then return
+  if let some buffer := taken then
+    let text := c.renderBuffer buffer
     if !text.isEmpty then
       c.file.putStr text
     c.file.flush
@@ -268,20 +273,21 @@ def printAll (c : Console) (objects : Array Renderable) (sep := " ") (end_ := "\
   o := { o with justify, overflow, noWrap, markup, highlight }
   if let some w := width then o := o.updateWidth (min w c.width)
   o := o.update (height := some height)
+  let mut groups : Array (Array Segment) := renderables.map (c.render · (some o))
+  for hook in (← c.state.get).renderHooks do
+    groups ← hook o groups
   let mut segs : Array Segment := #[]
   match style with
-  | none => for r in renderables do segs := segs ++ c.render r (some o)
+  | none => for g in groups do segs := segs ++ g
   | some st =>
     let rs := c.getStyle st
-    for r in renderables do
-      for (line, nl) in Segment.splitLinesTerminator (c.render r (some o)) do
+    for g in groups do
+      for (line, nl) in Segment.splitLinesTerminator g do
         segs := segs ++ Segment.applyStyle line (some rs)
         if nl then segs := segs.push Segment.line
   if newLineStart then
     let joined := String.join (segs.toList.map (·.text))
     if (splitLines joined).length > 1 then segs := #[Segment.line] ++ segs
-  for hook in (← c.state.get).renderHooks do
-    segs ← hook segs
   if crop then
     let lines := Segment.splitAndCropLines segs c.width (pad := false)
     c.writeSegments lines.flatten

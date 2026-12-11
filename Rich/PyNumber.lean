@@ -50,9 +50,21 @@ def ratToFloat (neg : Bool) (num den : Nat) : Float := Id.run do
     e2 := e2 + 1
   return assemble neg m e2
 
+/-- `10^i` as doubles for `i ≤ 22`; each is exact. -/
+private def pow10F : Array Float := Id.run do
+  let mut a : Array Float := #[1.0]
+  for _ in [0:22] do a := a.push (a.back! * 10.0)
+  return a
+
 /-- The double nearest to `±digits × 10^exp10`. -/
 def decimalToFloat (neg : Bool) (digits : Nat) (exp10 : Int) : Float :=
   if digits == 0 then assemble neg 0 0 else
+  -- Clinger's fast path: both factors are exact doubles, so one IEEE operation rounds once.
+  if digits < 9007199254740992 && exp10.natAbs ≤ 22 then
+    let m := digits.toUInt64.toFloat
+    let v := if exp10 ≥ 0 then m * pow10F[exp10.toNat]! else m / pow10F[exp10.natAbs]!
+    if neg then -v else v
+  else
   let nd : Int := (toString digits).length
   if nd + exp10 ≤ -324 then assemble neg 0 0
   else if nd + exp10 - 1 ≥ 309 then assemble neg (2 ^ 52) 1024

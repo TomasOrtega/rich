@@ -1,0 +1,18 @@
+[31m╭─[0m[31m──────────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m───────────────────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mapp.py[0m:21 in main                                                        [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m18 [0m[2m│   [0mconfig = {[33m"[0m[33mname[0m[33m"[0m: [33m"[0m[33mdemo[0m[33m"[0m, [33m"[0m[33mvalues[0m[33m"[0m: [[94m1[0m, [94m2[0m, [94m3[0m], [33m"[0m[33mverbose[0m[33m"[0m: [94mTrue[0m}                         [31m│[0m
+[31m│[0m   [2m19 [0m[2m│   [0mresult = compute(config[[33m"[0m[33mvalues[0m[33m"[0m])                                                      [31m│[0m
+[31m│[0m   [2m20 [0m[2m│   [0m[94mif[0m result > [94m3[0m:                                                                          [31m│[0m
+[31m│[0m [31m❱ [0m21 [2m│   │   [0m[94mraise[0m [96mValueError[0m([33mf[0m[33m"[0m[33mresult too large: [0m[33m{[0mresult[33m}[0m[33m"[0m)                                     [31m│[0m
+[31m│[0m   [2m22 [0m[2m│   [0m[94mreturn[0m load_config(argv[[94m1[0m])                                                             [31m│[0m
+[31m│[0m   [2m23 [0m                                                                                            [31m│[0m
+[31m│[0m   [2m24 [0m                                                                                            [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [34m╭─[0m[34m locals [0m[34m─╮[0m                                                                                     [31m│[0m
+[31m│[0m [34m│[0m [3;33mx[0m[31m =[0m [1;36m1[0m    [34m│[0m                                                                                     [31m│[0m
+[31m│[0m [34m╰──────────╯[0m                                                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2m<ROOT>/tests/traceback_samples/lib/[0m[1mhelpers.py[0m:2 in helper                [31m│[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[1;91mAttributeError: [0m[32m'int'[0m object has no attribute [32m'missing'[0m

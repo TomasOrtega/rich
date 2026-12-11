@@ -1,0 +1,8 @@
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[1mINFO[0m   level as str                 [2ma.py[0m
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[33mWARN  [0m level as Text                [2ma.py[0m
+[2;36m03:04[0m[2;36m [0m       time format override time format override time 
+[2;36m      [0m       format override                                
+[3mmarkup string[0m                                               
+[1;2;35m2026/01/02[0m[2;36m [0mDEBUG callable time                              
+[2;36m          [0m[2;36m [0mDEBUG callable time again                        
+[2;36m          [0m[2;36m [0mX empty format falls back                        

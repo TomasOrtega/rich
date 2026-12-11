@@ -1,0 +1,30 @@
+[31m╭─[0m[31m───────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mwide.py[0m:2 in greet                         [31m│[0m
+[31m│[0m                                                                    [31m│[0m
+[31m│[0m   [2m1 [0m[94mdef[0m[90m [0m[92mgreet[0m(name):                                               [31m│[0m
+[31m│[0m [31m❱ [0m2 [2m│   [0mmessage = [1;4;33m"[0m[1;4;33mこんにちは, [0m[1;4;33m"[0m[1;4m + name + [0m[1;4;33m"[0m[1;4;33m![0m                       [31m│[0m
+[31m│[0m     [1;4;33mThis is a rather long line that will [0m                          [31m│[0m
+[31m│[0m     [1;4;33mneed wr[0m[33mapping when the code width is [0m                          [31m│[0m
+[31m│[0m     [33msmall[0m[33m"[0m                                                         [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   [0m[94mreturn[0m message.upper()                                     [31m│[0m
+[31m│[0m   [2m4 [0m                                                               [31m│[0m
+[31m╰────────────────────────────────────────────────────────────────────╯[0m
+[1;91mTypeError: [0mcan only concatenate str
+[31m╭─[0m[31m───────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mwide.py[0m:2 in greet                         [31m│[0m
+[31m│[0m                                                                    [31m│[0m
+[31m│[0m   [2m1 [0m[94mdef[0m[90m [0m[92mgreet[0m(name):                                               [31m│[0m
+[31m│[0m [31m❱ [0m2 [2m│   [0mmessage = [1;4;33m"[0m[1;4;33mこんにちは, [0m[1;4;33m"[0m[1;4m + name + [0m[1;4;33m"[0m[1;4;33m![0m                       [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   [0m[94mreturn[0m message.upper()                                     [31m│[0m
+[31m│[0m   [2m4 [0m                                                               [31m│[0m
+[31m╰────────────────────────────────────────────────────────────────────╯[0m
+[1;91mTypeError: [0mcan only concatenate str
+[31m╭─[0m[31m───────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mwide.py[0m:2 in greet                         [31m│[0m
+[31m│[0m                                                                    [31m│[0m
+[31m│[0m   [2m1 [0m[94mdef[0m[90m [0m[92mgreet[0m(name):                                               [31m│[0m
+[31m│[0m [31m❱ [0m2 [2m│   [0mmessage = [1;4;33m"[0m[1;4;33mこんにちは, [0m[1;4;33m"[0m[1;4m + name + [0m[1;4;33m"[0m[1;4;33m! This is a rather long[0m [31m│[0m
+[31m│[0m   [2m3 [0m[2m│   [0m[94mreturn[0m message.upper()                                     [31m│[0m
+[31m│[0m   [2m4 [0m                                                               [31m│[0m
+[31m╰────────────────────────────────────────────────────────────────────╯[0m
+[1;91mTypeError: [0mcan only concatenate str

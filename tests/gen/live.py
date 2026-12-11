@@ -258,5 +258,14 @@ def _(c):
     status.stop()
 
 
+@case("live_print_style_justify", width=40)
+def _(c):
+    with Live("display line", console=c, auto_refresh=False) as live:
+        c.print("printed red", style="red")
+        c.print("right", justify="right")
+        c.print("[b]both[/b]", style="on blue", justify="center")
+        live.update("updated", refresh=True)
+
+
 if __name__ == "__main__":
     main()

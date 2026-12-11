@@ -3,6 +3,7 @@ import Rich.Text
 import Rich.Markup
 import Rich.Theme
 import Rich.Highlighter
+import Rich.DateTime
 
 /-!
 # Console core
@@ -83,9 +84,12 @@ def update (o : ConsoleOptions) (width : Option Nat := none) (minWidth : Option 
   return o
 end ConsoleOptions
 
-/-- A hook that can rewrite the segments of each print before they are written
-(used by `Live` to keep its display below printed output; rich `RenderHook`). -/
-abbrev RenderHook := Array Segment → IO (Array Segment)
+/-- A hook that can rewrite the renderables of each print or log (rich
+`RenderHook.process_renderables`; used by `Live` to keep its display below printed output).
+Each renderable arrives already rendered with the print's options (also passed to the hook,
+for any renderables the hook adds); the print's `style` is applied to each returned group
+afterwards, as rich applies it to each renderable. -/
+abbrev RenderHook := ConsoleOptions → Array (Array Segment) → IO (Array (Array Segment))
 
 /-- Mutable console state. -/
 structure ConsoleState where
@@ -97,6 +101,8 @@ structure ConsoleState where
   liveCount : Nat := 0
   renderHooks : Array RenderHook := #[]
   quiet : Bool := false
+  /-- The last time column shown by `Console.log` (rich `LogRender._last_time`). -/
+  logLastTime : Option Text := none
 
 /-- A terminal console (rich `Console`).
 
@@ -139,6 +145,8 @@ structure Console where
   state : IO.Ref ConsoleState
   /-- Monotonic clock in seconds (rich `get_time`). -/
   getTime : IO Float := do return (← IO.monoNanosNow).toFloat / 1.0e9
+  /-- Current local date and time, used by `Console.log` (rich `get_datetime`). -/
+  getDatetime : IO DateTime := DateTime.now
 
 namespace Console
 

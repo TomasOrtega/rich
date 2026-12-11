@@ -62,6 +62,13 @@ structure Style where
   metaData : Option String := none
   deriving Repr, Inhabited
 
+/-- Powers of two for the attribute bits. -/
+def attrBits : Array Nat := #[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192]
+
+/-- `2^i` for attribute bit `i < 14`. A table lookup: the runtime's `Nat.shiftLeft` goes
+through GMP even for small values. -/
+@[inline] def attrBit (i : Nat) : Nat := attrBits[i]!
+
 namespace Style
 
 instance : BEq Style where
@@ -95,7 +102,7 @@ def new (color : Option Color := none) (bgcolor : Option Color := none)
   let mut set := 0
   for i in [0:flags.size] do
     match flags[i]! with
-    | some v => set := set ||| (1 <<< i); if v then attrs := attrs ||| (1 <<< i)
+    | some v => set := set ||| attrBit i; if v then attrs := attrs ||| attrBit i
     | none => pure ()
   return { color, bgcolor, attributes := attrs, setAttributes := set, link, linkId := makeLinkId link }
 
@@ -104,7 +111,7 @@ def fromColor (color : Option Color := none) (bgcolor : Option Color := none) : 
 
 /-- Get an attribute: `some true/false` if set, `none` if unset. -/
 def get (s : Style) (a : Attr) : Option Bool :=
-  let b := 1 <<< a.bit
+  let b := attrBit a.bit
   if s.setAttributes &&& b != 0 then some (s.attributes &&& b != 0) else none
 
 /-- Is the attribute set to true? -/
@@ -112,7 +119,7 @@ def get (s : Style) (a : Attr) : Option Bool :=
 
 /-- Set an attribute to a value. -/
 def set (s : Style) (a : Attr) (v : Bool) : Style :=
-  let b := 1 <<< a.bit
+  let b := attrBit a.bit
   { s with setAttributes := s.setAttributes ||| b,
            attributes := if v then s.attributes ||| b else s.attributes &&& (8191 ^^^ b) }
 
@@ -250,7 +257,7 @@ def ansiCodes (s : Style) (colorSystem : ColorSystem) : String := Id.run do
   let attrs := s.attributes &&& s.setAttributes
   if attrs != 0 then
     for a in Attr.all do
-      if attrs &&& (1 <<< a.bit) != 0 then sgr := sgr.push a.sgr
+      if attrs &&& attrBit a.bit != 0 then sgr := sgr.push a.sgr
   if let some c := s.color then
     sgr := sgr ++ (c.downgrade colorSystem).getAnsiCodes.toArray
   if let some c := s.bgcolor then

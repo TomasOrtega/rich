@@ -171,24 +171,25 @@ private def controlSegments (ctl : Control) : Array Segment :=
   if ctl.segment.text.isEmpty then #[] else #[ctl.segment]
 
 /-- The render hook (rich `process_renderables`): moves the cursor back over the previous
-display before the printed output, and draws the display after it. -/
-def processRenderables (l : Live) (segs : Array Segment) : IO (Array Segment) := do
+display before the printed output, and draws the display after it, rendered with the
+print's options (so a print's `style`/`justify` also apply to the display, as in rich). -/
+def processRenderables (l : Live) (o : ConsoleOptions) (groups : Array (Array Segment)) :
+    IO (Array (Array Segment)) := do
   let vo ← l.verticalOverflowRef.get
   l.liveRenderRef.modify ({ · with verticalOverflow := vo })
   let c ← l.console.refresh
-  let o := { c.options with justify := none, overflow := none, noWrap := none, markup := none, highlight := none }
   if c.isInteractive then
     l.withLock do
       let lr ← l.liveRenderRef.get
       let reset := if ← l.altScreenRef.get then Control.home else lr.positionCursor
       let (liveSegs, lr) ← lr.render c o
       l.liveRenderRef.set lr
-      return controlSegments reset ++ segs ++ liveSegs
+      return #[controlSegments reset] ++ groups ++ #[liveSegs]
   else if !(← l.startedRef.get) && !l.transient then
     let (liveSegs, lr) ← (← l.liveRenderRef.get).render c o
     l.liveRenderRef.set lr
-    return segs ++ liveSegs
-  else return segs
+    return groups ++ #[liveSegs]
+  else return groups
 
 /-- Redraw the display (rich `Live.refresh`). A nested display refreshes the outermost one. -/
 partial def refresh (l : Live) : IO Unit := l.withLock do

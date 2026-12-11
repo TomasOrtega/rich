@@ -563,6 +563,24 @@ def measure (t : Text) : Measurement :=
   let minW := if words.isEmpty then maxW else words.foldl (fun acc w => max acc (Rich.cellLen w)) 0
   ⟨minW, maxW⟩
 
+/-- Sort distinct naturals ascending, skipping the sort when they are already in order. -/
+private def sortNats (a : Array Nat) : Array Nat := Id.run do
+  for i in [1:a.size] do
+    if a[i]! < a[i-1]! then return a.qsort (· < ·)
+  return a
+
+/-- Merge two ascending arrays. -/
+private def mergeSorted (a b : Array Nat) : Array Nat := Id.run do
+  let mut out : Array Nat := Array.mkEmpty (a.size + b.size)
+  let mut i := 0
+  let mut j := 0
+  while i < a.size || j < b.size do
+    if j ≥ b.size || (i < a.size && a[i]! < b[j]!) then
+      out := out.push a[i]!; i := i + 1
+    else
+      out := out.push b[j]!; j := j + 1
+  return out
+
 private structure Event where
   offset : Nat
   leaving : Bool
@@ -578,15 +596,27 @@ def render (t : Text) (getStyle : StyleLike → Style) (end_ : String := "") : A
     return if end_.isEmpty then segs else segs.push (Segment.plain end_)
   let n := t.spans.size
   let styleMap : Array Style := #[getStyle t.style] ++ t.spans.map (getStyle ·.style)
-  let mut events : Array Event := Array.mkEmpty (2 * n + 2)
-  events := events.push ⟨0, false, 0, 0⟩
-  for i in [0:n] do events := events.push ⟨t.spans[i]!.start, false, i + 1, events.size⟩
-  for i in [0:n] do events := events.push ⟨t.spans[i]!.stop, true, i + 1, events.size⟩
-  events := events.push ⟨t.length, true, 0, events.size⟩
-  events := events.qsort fun a b =>
-    if a.offset != b.offset then a.offset < b.offset
-    else if a.leaving != b.leaving then !a.leaving
-    else a.order < b.order
+  -- Python sorts (offset, leaving, style_id) events stably by (offset, leaving). Each event is
+  -- packed into one Nat `offset·2^33 + leaving·2^32 + order` so the sort compares scalars
+  -- (multiplication, not `<<<`: `Nat.shiftLeft` goes through GMP in the runtime). Enter and
+  -- leave events are sorted separately (each is usually already in order) and then merged.
+  let mut enters : Array Nat := Array.mkEmpty (n + 1)
+  let mut leaves : Array Nat := Array.mkEmpty (n + 1)
+  let mut ids : Array Nat := Array.mkEmpty (2 * n + 2)
+  enters := enters.push 0
+  ids := ids.push 0
+  for i in [0:n] do
+    enters := enters.push (t.spans[i]!.start * 8589934592 + ids.size)
+    ids := ids.push (i + 1)
+  for i in [0:n] do
+    leaves := leaves.push (t.spans[i]!.stop * 8589934592 + 4294967296 + ids.size)
+    ids := ids.push (i + 1)
+  leaves := leaves.push (t.length * 8589934592 + 4294967296 + ids.size)
+  ids := ids.push 0
+  let keys := mergeSorted (sortNats enters) (sortNats leaves)
+  let events : Array Event := keys.map fun k =>
+    let order := k % 4294967296
+    ⟨k / 8589934592, (k / 4294967296) % 2 == 1, ids[order]!, order⟩
   -- byte positions for event offsets (events are sorted by offset)
   let ascii := isAsciiLen text t.length
   let mut bytePos : Array String.Pos.Raw := Array.mkEmpty events.size

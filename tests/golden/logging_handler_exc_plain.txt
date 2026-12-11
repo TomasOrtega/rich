@@ -1,0 +1,20 @@
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[1;31mERROR   [0m simple failure                                               ]8;id=6364676;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364677;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m                    [0m         ValueError: boom                                             [2m          [0m
+[2;36m                   [0m[2;36m [0m[1;31mERROR   [0m chained                                                      ]8;id=6364682;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364683;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m                    [0m         ValueError: first                                            [2m          [0m
+[2;36m                    [0m                                                                      [2m          [0m
+[2;36m                    [0m         The above exception was the direct cause of the following    [2m          [0m
+[2;36m                    [0m         exception:                                                   [2m          [0m
+[2;36m                    [0m                                                                      [2m          [0m
+[2;36m                    [0m         RuntimeError: second                                         [2m          [0m
+[2;36m                    [0m                                                                      [2m          [0m
+[2;36m                    [0m         During handling of the above exception, another exception    [2m          [0m
+[2;36m                    [0m         occurred:                                                    [2m          [0m
+[2;36m                    [0m                                                                      [2m          [0m
+[2;36m                    [0m         KeyError: [32m'k'[0m                                                [2m          [0m
+[2;36m                    [0m         a note                                                       [2m          [0m
+[2;36m                   [0m[2;36m [0m[1;31mERROR   [0m no value                                                     ]8;id=6364688;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364689;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m                    [0m         StopIteration                                                [2m          [0m
+[2;36m                   [0m[2;36m [0m[34mINFO    [0m stack info                                                   ]8;id=6364694;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364695;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m                    [0m         Stack [1m([0mmost recent call last[1m)[0m:                               [2m          [0m
+[2;36m                    [0m           File [32m"x.py"[0m, line [1;36m1[0m, in [1m<[0m[1;95mmodule[0m[1m>[0m                           [2m          [0m

@@ -88,6 +88,49 @@ def shortest (b : Binary) : Nat × Int := Id.run do
       return if hi - 1 < 10 ^ (p - 1) then (10 ^ p - 1, dp - 1) else (hi - 1, dp)
   return roundSig d q 17
 
+/-- `10^i` as doubles for `i ≤ 22`; each is exact. -/
+def pow10F : Array Float := Id.run do
+  let mut a : Array Float := #[1.0]
+  for _ in [0:22] do a := a.push (a.back! * 10.0)
+  return a
+
+/-- `10^i` as naturals for `i ≤ 16`. A table, since `Nat.pow` is slow in the runtime. -/
+def pow10N : Array Nat := Id.run do
+  let mut a : Array Nat := #[1]
+  for _ in [0:16] do a := a.push (a.back! * 10)
+  return a
+
+/-- `c × 10^e` correctly rounded, for `c < 2^53` and `|e| ≤ 22`: both factors are exact
+doubles, so one IEEE operation rounds once (Clinger's fast path). -/
+@[inline] def scaleExact (c : Nat) (e : Int) : Float :=
+  let m := c.toUInt64.toFloat
+  if e ≥ 0 then m * pow10F[e.toNat]! else m / pow10F[(-e).toNat]!
+
+/-- `shortest` without big integers, for `1e-7 ≤ |x| < 1e16` when the answer has at most 15
+digits; `none` otherwise.
+
+For `p ≤ 15` the gap between `p`-digit decimals is wider than the round-trip interval of `x`,
+so at most one `p`-digit decimal reads back as `x`. Scaling `x` by `10^(p-dp)` in floating
+point is within 0.11 of the exact value, so that decimal is the rounded scaled value or one
+of its neighbours. `scaleExact` decides round-tripping exactly. When the decimal-exponent
+estimate looks wrong (the scaled value has the wrong number of digits) this returns `none`. -/
+def shortestFast? (x : Float) : Option (Nat × Int) := Id.run do
+  let a := x.abs
+  if !(a ≥ 1e-7 && a < 1e16) then return none
+  let l := Float.floor (Float.log10 a)
+  let dp : Int := (if l ≥ 0 then (l.toUInt64.toNat : Int) else -((-l).toUInt64.toNat : Int)) + 1
+  for p in [1:16] do
+    let e10 : Int := dp - p
+    let y := if e10 ≥ 0 then a / pow10F[e10.toNat]! else a * pow10F[(-e10).toNat]!
+    let c := (Float.round y).toUInt64.toNat
+    let lo := pow10N[p - 1]!
+    let hi := pow10N[p]!
+    if c < lo || c > hi then return none
+    for cand in [c - 1, c, c + 1] do
+      if lo ≤ cand && cand ≤ hi && scaleExact cand e10 == a then
+        return some (if cand == hi then (lo, dp + 1) else (cand, dp))
+  return none
+
 def stripZerosRight (s : String) : String := Id.run do
   let mut cs := s.toList.reverse
   while cs.head? == some '0' do cs := cs.tail
@@ -119,7 +162,7 @@ def pyRepr (x : Float) : String :=
   | .inf neg => if neg then "-inf" else "inf"
   | .zero neg => if neg then "-0.0" else "0.0"
   | .finite b =>
-    let (digits, decpt) := shortest b
+    let (digits, decpt) := (shortestFast? x).getD (shortest b)
     let ds := stripZerosRight (toString digits)
     let sign := if b.neg then "-" else ""
     if decpt > 16 || decpt < -3 then

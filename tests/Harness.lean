@@ -47,10 +47,15 @@ def normalizeLinks (s : String) : String := Id.run do
 
 def goldenDir : System.FilePath := "tests" / "golden"
 
+/-- The harness's fixed `get_datetime` (see tests/gen/harness.py). -/
+def fixedDatetime : DateTime := { year := 2026, month := 1, day := 2, hour := 3, minute := 4, second := 5 }
+
 /-- Render a case with Lean rich. -/
 def render (c : Case) : IO String := do
   let (console, buf) ← Console.newBuffer c.width c.height c.colorSystem c.forceTerminal c.record c.markup
     c.emoji c.highlight c.softWrap (tabSize := c.tabSize) (legacyWindows := c.legacyWindows) (safeBox := c.safeBox)
+  -- the Python harness fixes get_time and get_datetime
+  let console := { console with getTime := pure 1000.0, getDatetime := pure fixedDatetime }
   c.run console
   Console.getBufferOutput buf
 

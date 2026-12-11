@@ -1,0 +1,4 @@
+[2;36m[01/02/26 03:04:05][0m[2;36m [0mServer starting                                   ]8;id=6364676;file:///srv/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364677;file:///srv/main.py#10\[2m10[0m]8;;\
+[2;36m                   [0m[2;36m [0mSame second                                       ]8;id=6364683;file:///srv/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364684;file:///srv/main.py#11\[2m11[0m]8;;\
+[2;36m[01/02/26 03:04:06][0m[2;36m [0mNext second                                       [2mmain.py:12[0m
+[2;36m                    [0msecond renderable                                 [2m          [0m

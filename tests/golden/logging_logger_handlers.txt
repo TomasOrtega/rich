@@ -1,0 +1,4 @@
+[34mINFO    [0m only the second handler                                                            ]8;id=6364676;file://app.py\[2mapp.py[0m]8;;\[2m:[0m]8;id=6364677;file://app.py#7\[2m7[0m]8;;\
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[33mWARNING [0m both handlers                                                          
+[33mWARNING [0m both handlers                                                                      ]8;id=6364682;file://app.py\[2mapp.py[0m]8;;\[2m:[0m]8;id=6364683;file://app.py#7\[2m7[0m]8;;\
+[2;36m[01/02/26 03:04:05][0m[2;36m [0mchild handler only                                                      ]8;id=6364688;file://app.py\[2mapp.py[0m]8;;\[2m:[0m]8;id=6364689;file://app.py#7\[2m7[0m]8;;\

@@ -1,0 +1,3 @@
+[2;36m[2026-01-02 03:04][0m[2;36m [0mcustom time format               [2m<test>:1[0m
+[2;36m                  [0m[2;36m [0mno path                                  
+no time                                                     

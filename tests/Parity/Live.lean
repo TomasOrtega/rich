@@ -204,7 +204,13 @@ def cases : Array Case := #[
       status.refresh
       status.update (spinnerStyle := some "")
       status.refresh
-      status.stop }
+      status.stop },
+  { name := "live_print_style_justify", width := 40, run := fun c => do
+      (← Live.new (some "display line") (console := some c) (autoRefresh := false)).withLive fun live => do
+        c.print "printed red" (style := some "red")
+        c.print "right" (justify := some .right)
+        c.print "[b]both[/b]" (style := some "on blue") (justify := some .center)
+        live.update "updated" (refresh := true) }
 ]
 
 end Tests.Parity.Live

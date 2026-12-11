@@ -9,8 +9,9 @@ if ! command -v lake >/dev/null; then
   export PATH="$HOME/.elan/toolchains/$tc/bin:$PATH"
 fi
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
-nice lake build Rich.PyFloat Rich.PyRepr Rich.DateTime Rich.Regex >/dev/null
+nice lake build Rich.PyFloat Rich.PyNumber Rich.PyRepr Rich.DateTime Rich.Regex >/dev/null
 nice lake env lean --run tests/unit/PyFloatTest.lean tests/unit/floats.tsv
+nice lake env lean --run tests/unit/FastFloatTest.lean 4000
 nice lake env lean --run tests/unit/PyReprTest.lean tests/unit/strs.tsv
 nice lake env lean --run tests/unit/DateTimeTest.lean tests/unit/datetime.tsv
 nice lake env lean --run tests/regex/RegexTest.lean

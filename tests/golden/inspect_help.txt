@@ -1,0 +1,29 @@
+[34m╭─[0m[34m───────────────────────────[0m[34m [0m[1;34m<[0m[1;95mclass[0m[39m [0m[32m'__main__.Point'[0m[1;34m>[0m[34m [0m[34m────────────────────────────[0m[34m─╮[0m
+[34m│[0m [36mA point in 2D space.[0m                                                              [34m│[0m
+[34m│[0m                                                                                   [34m│[0m
+[34m│[0m [36mPoints can be added and scaled.[0m                                                   [34m│[0m
+[34m│[0m                                                                                   [34m│[0m
+[34m│[0m [36m    Indented third paragraph        with a tab.[0m                                   [34m│[0m
+[34m│[0m                                                                                   [34m│[0m
+[34m│[0m [32m╭───────────────────────────────────────────────────────────────────────────────╮[0m [34m│[0m
+[34m│[0m [32m│[0m [1;35mPoint[0m[1m([0m[33mx[0m=[1;36m1[0m, [33my[0m=[1;36m2[0m[1m)[0m                                                               [32m│[0m [34m│[0m
+[34m│[0m [32m╰───────────────────────────────────────────────────────────────────────────────╯[0m [34m│[0m
+[34m│[0m                                                                                   [34m│[0m
+[34m│[0m [1;3;31mbroken[0m[1;31m =[0m [1;35mAttributeError[0m[1m([0m[32m'broken property'[0m[1m)[0m                                        [34m│[0m
+[34m│[0m   [3;33mdims[0m = [1;36m2[0m                                                                        [34m│[0m
+[34m│[0m  [3;33mlabel[0m = [32m'pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp'[0m [34m│[0m
+[34m│[0m   [3;33mtags[0m = [1m[[0m[1;36m0[0m, [1;36m1[0m, [1;36m2[0m, [1;36m3[0m, [1;36m4[0m, [1;36m5[0m, [1;36m6[0m, [1;36m7[0m, [1;36m8[0m, [1;36m9[0m, [1;36m10[0m, [1;36m11[0m, [1;36m12[0m, [1;36m13[0m, [1;36m14[0m[1m][0m                       [34m│[0m
+[34m│[0m      [3;33mx[0m = [1;36m1[0m                                                                        [34m│[0m
+[34m│[0m      [3;33my[0m = [1;36m2[0m                                                                        [34m│[0m
+[34m│[0m  [3;33mfetch[0m = [3;96masync def [0m[1;31mfetch[0m[1m([0murl: str, [33mtimeout[0m=[3;35mNone[0m[1m)[0m:                                 [34m│[0m
+[34m│[0m          [2mFetch something[0m                                                          [34m│[0m
+[34m│[0m          [2mover two lines.[0m                                                          [34m│[0m
+[34m│[0m  [3;33mInner[0m = [3;96mclass [0m[1;31mInner[0m[1m([0ma, [33mb[0m=[1;36m2[0m[1m)[0m: [2mNested class.[0m                                       [34m│[0m
+[34m│[0m   [3;33mnorm[0m = [3;96mdef [0m[1;31mnorm[0m[1m([0m[1m)[0m -> float: [2mDistance from the origin.[0m                           [34m│[0m
+[34m│[0m  [3;33mscale[0m = [3;96mdef [0m[1;31mscale[0m[1m([0mfactor: float = [1;36m1.0[0m, *, inplace: bool = [3;91mFalse[0m[1m)[0m -> [32m'Point'[0m:     [34m│[0m
+[34m│[0m          [2mScale the point.[0m                                                         [34m│[0m
+[34m│[0m                                                                                   [34m│[0m
+[34m│[0m          [2mReturns a new point unless inplace is set.[0m                               [34m│[0m
+[34m│[0m          [2mLine two of paragraph two.[0m                                               [34m│[0m
+[34m│[0m  [3;33mweird[0m = [1m<[0m[1;95mWeird[0m[39m callable[0m[1m>[0m                                                         [34m│[0m
+[34m╰───────────────────────────────────────────────────────────────────────────────────╯[0m

@@ -1,7 +1,7 @@
 [?25llive display[2Kfrom print
 live display[2K[1;31mansi bold red[0m plain [4munder[0mline
 live display[2K[38;5;208mcolor 208[0m [48;2;10;20;30mtruecolor bg[0m
-live display[2K]8;id=12459205;http://example.org\link]8;;\ after
+live display[2K]8;id=5446376;http://example.org\link]8;;\ after
 live display[2Kmulti
 live display[2Kline
 live display[2Kpartial line

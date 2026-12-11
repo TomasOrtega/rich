@@ -1,0 +1,8 @@
+[34mINFO    [0m no time                                                                          ]8;id=6364676;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364677;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m[01/02/26 03:04:05][0m[2;36m [0mno level                                                              ]8;id=6364682;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364683;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[34mINFO    [0m no path                                                                
+[2;36m[01/02/26 03:04:05][0m[2;36m [0m[34mINFO    [0m no link                                                      [2mmain.py:42[0m
+[2;36m03:04:05[0m[2;36m [0m[34mINFO    [0m time format one                                                         ]8;id=6364688;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364689;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m03:04:05[0m[2;36m [0m[34mINFO    [0m time format two                                                         ]8;id=6364694;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364695;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;32m02 Jan 2026[0m[2;36m [0m[34mINFO    [0m callable time format                                                 ]8;id=6364700;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364701;file:///srv/app/main.py#42\[2m42[0m]8;;\
+[2;36m           [0m[2;36m [0m[34mINFO    [0m repeated callable time                                               ]8;id=6364706;file:///srv/app/main.py\[2mmain.py[0m]8;;\[2m:[0m]8;id=6364707;file:///srv/app/main.py#42\[2m42[0m]8;;\

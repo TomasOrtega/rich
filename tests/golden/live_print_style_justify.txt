@@ -1,0 +1,5 @@
+[?25ldisplay line[2K[31mprinted red[0m
+[31mdisplay line[0m[2K                                   right
+                            display line[2K[44m                  [0m[1;44mboth[0m[44m                  [0m
+[44m              display line              [0m[2Kupdated[2Kupdated
+[?25h

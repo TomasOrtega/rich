@@ -38,3 +38,7 @@ lean_exe «rich-bench» where
 /-- Startup-time probe for the benchmarks. -/
 lean_exe «rich-hello» where
   root := `bench.Hello
+
+/-- The README tour: `lake exe rich-tour`. -/
+lean_exe «rich-tour» where
+  root := `examples.Tour

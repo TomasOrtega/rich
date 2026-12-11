@@ -1,0 +1,32 @@
+[31m╭─[0m[31m──────────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m───────────────────────────────[0m[31m─╮[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mapp.py[0m:30 in run                                                         [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m27 [0m[2m│   │   [0m[96mself[0m.name = name                                                                    [31m│[0m
+[31m│[0m   [2m28 [0m[2m│   [0m                                                                                        [31m│[0m
+[31m│[0m   [2m29 [0m[2m│   [0m[1;4;94mdef[0m[1;4;90m [0m[1;4;92mrun[0m[1;4m([0m[1;4;96mself[0m[1;4m, items):[0m                                                                   [31m│[0m
+[31m│[0m [31m❱ [0m30 [2m│   │   [0m[1;4;94mreturn[0m[1;4m [[0m[1;4;96mself[0m[1;4m.process(item) [0m[1;4;94mfor[0m[1;4m item [0m[1;4;95min[0m[1;4m items][0m                                       [31m│[0m
+[31m│[0m   [2m31 [0m[2m│   [0m                                                                                        [31m│[0m
+[31m│[0m   [2m32 [0m[2m│   [0m[94mdef[0m[90m [0m[92mprocess[0m([96mself[0m, item):                                                                [31m│[0m
+[31m│[0m   [2m33 [0m[2m│   │   [0m[94mreturn[0m [94m100[0m // item                                                                  [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mapp.py[0m:12 in compute                                                     [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m 9 [0m                                                                                            [31m│[0m
+[31m│[0m   [2m10 [0m[94mdef[0m[90m [0m[92mcompute[0m(values, scale=[94m2[0m):                                                               [31m│[0m
+[31m│[0m   [2m11 [0m[2m│   [0mtotal = [94m0[0m                                                                               [31m│[0m
+[31m│[0m [31m❱ [0m12 [2m│   [0m[1;4;94mfor[0m[1;4m value [0m[1;4;95min[0m[1;4m values:[0m                                                                    [31m│[0m
+[31m│[0m   [2m13 [0m[2m│   │   [0mtotal += value * scale                                                              [31m│[0m
+[31m│[0m   [2m14 [0m[2m│   [0m[94mreturn[0m total / [96mlen[0m(values)                                                              [31m│[0m
+[31m│[0m   [2m15 [0m                                                                                            [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m [2mtests/traceback_samples/[0m[1mapp.py[0m:21 in main                                                        [31m│[0m
+[31m│[0m                                                                                                  [31m│[0m
+[31m│[0m   [2m18 [0m[2m│   [0mconfig = {[33m"[0m[33mname[0m[33m"[0m: [33m"[0m[33mdemo[0m[33m"[0m, [33m"[0m[33mvalues[0m[33m"[0m: [[94m1[0m, [94m2[0m, [94m3[0m], [33m"[0m[33mverbose[0m[33m"[0m: [94mTrue[0m}                         [31m│[0m
+[31m│[0m   [2m19 [0m[2m│   [0mresult = compute(config[[33m"[0m[33mvalues[0m[33m"[0m])                                                      [31m│[0m
+[31m│[0m   [2m20 [0m[2m│   [0m[94mif[0m result > [94m3[0m:                                                                          [31m│[0m
+[31m│[0m [31m❱ [0m21 [2m│   │   [0m[94mraise[0m [96mValueError[0m([33mf[0m[33m"[0m[33mresult too large: [0m[33m{[0mresult[33m}[0m[33m"[0m)                                     [31m│[0m
+[31m│[0m   [2m22 [0m[2m│   [0m[94mreturn[0m load_config(argv[[94m1[0m])                                                             [31m│[0m
+[31m│[0m   [2m23 [0m                                                                                            [31m│[0m
+[31m│[0m   [2m24 [0m                                                                                            [31m│[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[1;91mValueError: [0mv

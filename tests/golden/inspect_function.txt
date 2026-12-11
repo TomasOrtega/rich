@@ -1,0 +1,23 @@
+[34m╭─[0m[34m───────────────────────[0m[34m describe_me [0m[34m────────────────────────[0m[34m─╮[0m
+[34m│[0m [3;96mdef [0m[1;31mdescribe_me[0m[1m([0ma, b: int = [1;36m2[0m, *args, c, **kwargs[1m)[0m -> [3;35mNone[0m:  [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [36mModule-level function.[0m                                       [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [1;36m39[0m[3m attribute(s) not shown.[0m Run [1;35minspect[0m[1m([0minspect[1m)[0m for options. [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────╯[0m
+[34m╭─[0m[34m───────────────────────[0m[34m describe_me [0m[34m────────────────────────[0m[34m─╮[0m
+[34m│[0m [3;96mdef [0m[1;31mdescribe_me[0m[1m([0ma, b: int = [1;36m2[0m, *args, c, **kwargs[1m)[0m -> [3;35mNone[0m:  [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [36mModule-level function.[0m                                       [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [36mWith details.[0m                                                [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [1;36m39[0m[3m attribute(s) not shown.[0m Run [1;35minspect[0m[1m([0minspect[1m)[0m for options. [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────╯[0m
+[34m╭─[0m[34m─────────────────────────[0m[34m fetch_it [0m[34m─────────────────────────[0m[34m─╮[0m
+[34m│[0m [3;96masync def [0m[1;31mfetch_it[0m[1m([0murl[1m)[0m:                                     [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [36mAsync function.[0m                                              [34m│[0m
+[34m│[0m                                                              [34m│[0m
+[34m│[0m [1;36m39[0m[3m attribute(s) not shown.[0m Run [1;35minspect[0m[1m([0minspect[1m)[0m for options. [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────╯[0m
