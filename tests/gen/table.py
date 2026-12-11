@@ -5,10 +5,27 @@ from rich.padding import Padding
 from rich.table import Column, Table
 from rich.text import Text
 
-BOXES = ["ASCII", "ASCII2", "ASCII_DOUBLE_HEAD", "SQUARE", "SQUARE_DOUBLE_HEAD", "MINIMAL",
-         "MINIMAL_HEAVY_HEAD", "MINIMAL_DOUBLE_HEAD", "SIMPLE", "SIMPLE_HEAD", "SIMPLE_HEAVY",
-         "HORIZONTALS", "ROUNDED", "HEAVY", "HEAVY_EDGE", "HEAVY_HEAD", "DOUBLE", "DOUBLE_EDGE",
-         "MARKDOWN"]
+BOXES = [
+    "ASCII",
+    "ASCII2",
+    "ASCII_DOUBLE_HEAD",
+    "SQUARE",
+    "SQUARE_DOUBLE_HEAD",
+    "MINIMAL",
+    "MINIMAL_HEAVY_HEAD",
+    "MINIMAL_DOUBLE_HEAD",
+    "SIMPLE",
+    "SIMPLE_HEAD",
+    "SIMPLE_HEAVY",
+    "HORIZONTALS",
+    "ROUNDED",
+    "HEAVY",
+    "HEAVY_EDGE",
+    "HEAVY_HEAD",
+    "DOUBLE",
+    "DOUBLE_EDGE",
+    "MARKDOWN",
+]
 
 MOVIES = [
     ("Dec 20, 2019", "Star Wars: The Rise of Skywalker", "$952,110,690"),
@@ -49,8 +66,13 @@ def _(c):
     for name in ["ID", "Name", "Description", "Price", "Status"]:
         t.add_column(name, justify="right" if name in ("ID", "Price") else "left")
     for i in range(30):
-        t.add_row(str(i), f"Item {i}", f"A [italic]longer[/italic] description for item {i}",
-                  f"{i * 3.5:.2f}", "[green]ok[/green]" if i % 3 else "[red]fail[/red]")
+        t.add_row(
+            str(i),
+            f"Item {i}",
+            f"A [italic]longer[/italic] description for item {i}",
+            f"{i * 3.5:.2f}",
+            "[green]ok[/green]" if i % 3 else "[red]fail[/red]",
+        )
     c.print(t)
 
 
@@ -86,8 +108,11 @@ def _(c):
             for edge in (True, False):
                 for lines in (True, False):
                     c.print(f"header={header} footer={footer} edge={edge} lines={lines}")
-                    c.print(small(show_header=header, show_footer=footer, show_edge=edge,
-                                  show_lines=lines))
+                    c.print(
+                        small(
+                            show_header=header, show_footer=footer, show_edge=edge, show_lines=lines
+                        )
+                    )
 
 
 @case("table_no_box", width=50)
@@ -142,12 +167,27 @@ def _(c):
 @case("table_title_caption", width=60)
 def _(c):
     for j in ("left", "center", "right", "full"):
-        c.print(movies(title=f"Title {j} justified with some words",
-                       caption=f"Caption {j} justified, a long caption that will wrap around",
-                       title_justify=j, caption_justify=j))
-    c.print(small(title="[bold]Styled[/] title", title_style="red on white",
-                  caption="cap", caption_style="italic blue"))
-    c.print(small(title=Text("Text title", style="green"), caption=Text("Text caption", justify="right")))
+        c.print(
+            movies(
+                title=f"Title {j} justified with some words",
+                caption=f"Caption {j} justified, a long caption that will wrap around",
+                title_justify=j,
+                caption_justify=j,
+            )
+        )
+    c.print(
+        small(
+            title="[bold]Styled[/] title",
+            title_style="red on white",
+            caption="cap",
+            caption_style="italic blue",
+        )
+    )
+    c.print(
+        small(
+            title=Text("Text title", style="green"), caption=Text("Text caption", justify="right")
+        )
+    )
     c.print(small(title="", caption=""))
     c.print(small(title="no style", title_style=""))
 
@@ -233,8 +273,10 @@ def _(c):
     c.print(t)
 
 
-LOREM = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor "
-         "incididunt ut labore et dolore magna aliqua.")
+LOREM = (
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor "
+    "incididunt ut labore et dolore magna aliqua."
+)
 
 
 @case("table_narrow", width=40)
@@ -374,10 +416,17 @@ def _(c):
 
 @case("table_styles", width=60)
 def _(c):
-    t = movies(style="on grey23", border_style="bright_blue", header_style="bold red",
-               title="styled", title_style="reverse")
+    t = movies(
+        style="on grey23",
+        border_style="bright_blue",
+        header_style="bold red",
+        title="styled",
+        title_style="reverse",
+    )
     c.print(t)
-    t = small(show_footer=True, footer_style="italic yellow", header_style=None, border_style="green")
+    t = small(
+        show_footer=True, footer_style="italic yellow", header_style=None, border_style="green"
+    )
     t.columns[0].header_style = "underline"
     t.columns[1].footer_style = "bold"
     t.columns[1].style = "on dark_red"
@@ -426,8 +475,12 @@ def _(c):
 
 @case("table_columns_obj", width=60)
 def _(c):
-    t = Table(Column("First", style="red", justify="center"), "Second",
-              Column(header="Third", footer="foot", no_wrap=True), show_footer=True)
+    t = Table(
+        Column("First", style="red", justify="center"),
+        "Second",
+        Column(header="Third", footer="foot", no_wrap=True),
+        show_footer=True,
+    )
     t.add_row("a", "b", "c")
     c.print(t)
     print(t.row_count, file=c.file)
@@ -494,8 +547,13 @@ def _(c):
     for name in ["ID", "Name", "Description", "Price", "Status"]:
         t.add_column(name, justify="right" if name in ("ID", "Price") else "left")
     for i in range(30):
-        t.add_row(str(i), f"Item {i}", f"A [italic]longer[/italic] description for item {i}",
-                  f"{i * 3.5:.2f}", "[green]ok[/green]" if i % 3 else "[red]fail[/red]")
+        t.add_row(
+            str(i),
+            f"Item {i}",
+            f"A [italic]longer[/italic] description for item {i}",
+            f"{i * 3.5:.2f}",
+            "[green]ok[/green]" if i % 3 else "[red]fail[/red]",
+        )
     c.print(t)
 
 
@@ -526,10 +584,35 @@ class Rng:
         return (self.x >> 8) % n
 
 
-FUZZ_WORDS = ["a", "bb", "ccc", "word", "hello", "longerword", "x", "supercalifragilistic", "中文",
-              "日本語テキスト", "[bold]b[/]", "two\nlines", "", "some longer text with spaces", "end."]
-FUZZ_BOXES = [box.ASCII, box.SQUARE, box.MINIMAL, box.SIMPLE, box.HORIZONTALS, box.ROUNDED,
-              box.HEAVY_HEAD, box.DOUBLE_EDGE, box.MARKDOWN, None]
+FUZZ_WORDS = [
+    "a",
+    "bb",
+    "ccc",
+    "word",
+    "hello",
+    "longerword",
+    "x",
+    "supercalifragilistic",
+    "中文",
+    "日本語テキスト",
+    "[bold]b[/]",
+    "two\nlines",
+    "",
+    "some longer text with spaces",
+    "end.",
+]
+FUZZ_BOXES = [
+    box.ASCII,
+    box.SQUARE,
+    box.MINIMAL,
+    box.SIMPLE,
+    box.HORIZONTALS,
+    box.ROUNDED,
+    box.HEAVY_HEAD,
+    box.DOUBLE_EDGE,
+    box.MARKDOWN,
+    None,
+]
 FUZZ_PADS = [(0, 1), 0, (1, 2), (0, 1, 0, 2), (1, 1, 0, 0)]
 JUSTIFY = ["left", "center", "right", "full"]
 VERTICAL = ["top", "middle", "bottom"]
@@ -597,6 +680,7 @@ def fuzz_case(seed):
             t, width = fuzz_table(r)
             c.print(f"#{i} width={width}")
             c.print(t, width=width)
+
     return run
 
 

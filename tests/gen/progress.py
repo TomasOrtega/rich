@@ -3,6 +3,7 @@
 All cases inject a deterministic clock (`Clock`: a settable time, or `Ticking`: advances on
 every call) and use auto_refresh=False, so output (cursor movement included) is exact.
 """
+
 import io
 import os
 import tempfile
@@ -62,9 +63,16 @@ def show(console, progress):
 
 @case("progress_benchmark", width=100)
 def _(c):
-    p = Progress(SpinnerColumn(), TextColumn("[progress.description]{task.description}"), BarColumn(),
-                 TaskProgressColumn(), TimeRemainingColumn(), console=c, auto_refresh=False,
-                 get_time=lambda: 1000.0)
+    p = Progress(
+        SpinnerColumn(),
+        TextColumn("[progress.description]{task.description}"),
+        BarColumn(),
+        TaskProgressColumn(),
+        TimeRemainingColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=lambda: 1000.0,
+    )
     for i in range(5):
         p.add_task(f"task {i}", total=100, completed=i * 20 + 7)
     c.print(p.get_renderable())
@@ -75,9 +83,9 @@ def _(c):
     clock = Clock()
     p = Progress(console=c, auto_refresh=False, get_time=clock)
     a = p.add_task("Downloading", total=1000, completed=250)
-    b = p.add_task("[bold]Processing", total=None)
+    p.add_task("[bold]Processing", total=None)
     d = p.add_task("Done", total=50)
-    e = p.add_task("Not started", start=False)
+    p.add_task("Not started", start=False)
     f = p.add_task("Float", total=100.0, completed=33.3)
     show(c, p)
     for _ in range(4):
@@ -101,9 +109,16 @@ def _(c):
 @case("progress_spinner", width=60)
 def _(c):
     clock = Clock()
-    p = Progress(SpinnerColumn(), SpinnerColumn("line", style="red", speed=2.0),
-                 SpinnerColumn("arc", finished_text="[green]done"), SpinnerColumn(style=None),
-                 TextColumn("{task.description}"), console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        SpinnerColumn(),
+        SpinnerColumn("line", style="red", speed=2.0),
+        SpinnerColumn("arc", finished_text="[green]done"),
+        SpinnerColumn(style=None),
+        TextColumn("{task.description}"),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("running", total=10)
     p.add_task("finished", total=10)
     p.update(1, completed=10)
@@ -122,11 +137,20 @@ def _(c):
     clock = Clock()
     p = Progress(
         TextColumn("{task.description}", style="bold blue"),
-        TextColumn("[red]{task.completed}[/red]/{task.total}", justify="right", table_column=Column(width=12)),
+        TextColumn(
+            "[red]{task.completed}[/red]/{task.total}",
+            justify="right",
+            table_column=Column(width=12),
+        ),
         TextColumn("[not markup] {task.fields[name]}", markup=False),
         TextColumn("{task.fields[name]} {task.completed} 0x1f", highlighter=ReprHighlighter()),
-        TextColumn("{task.description}", justify="center", table_column=Column(width=14, no_wrap=True)),
-        console=c, auto_refresh=False, get_time=clock)
+        TextColumn(
+            "{task.description}", justify="center", table_column=Column(width=14, no_wrap=True)
+        ),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("alpha", total=10, completed=3, name="first")
     p.add_task("beta beta beta beta", total=12.5, completed=2.25, name="second")
     p.add_task("[italic]gamma", total=None, name=None)
@@ -155,7 +179,9 @@ def _(c):
         "{task.fields[ratio]:.1%}|{task.fields[flag]}|{task.fields[flag]:>3}|",
         "{task.description[0]}|{task.fields[name]:.2}|",
     ]
-    p = Progress(*[TextColumn(f, markup=False) for f in fmts], console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        *[TextColumn(f, markup=False) for f in fmts], console=c, auto_refresh=False, get_time=clock
+    )
     p.add_task("alpha", total=10, completed=3, size=1234567, name="ab", ratio=0.4567, flag=True)
     p.add_task("βeta", total=7.5, completed=7.5, size=-42, name="longname", ratio=-0.5, flag=False)
     p.update(1, completed=7.5)
@@ -163,8 +189,16 @@ def _(c):
     clock.tick(3)
     p.advance(0, 2)
     show(c, p)
-    p2 = Progress("{task.fields}", "{task.speed}", "{task.elapsed}", "{task.start_time}|{task.stop_time}",
-                  "{task.finished_time}|{task.finished_speed}", console=c, auto_refresh=False, get_time=clock)
+    p2 = Progress(
+        "{task.fields}",
+        "{task.speed}",
+        "{task.elapsed}",
+        "{task.start_time}|{task.stop_time}",
+        "{task.finished_time}|{task.finished_speed}",
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     t = p2.add_task("x", total=4, a=1, b="two", c=3.5, d=None)
     clock.tick(1.5)
     p2.advance(t, 2)
@@ -176,10 +210,21 @@ def _(c):
 @case("progress_barcol", width=90)
 def _(c):
     clock = Clock(1000.3)
-    p = Progress(TextColumn("{task.description}"), BarColumn(bar_width=None),
-                 BarColumn(bar_width=10, style="blue", complete_style="yellow", finished_style="green",
-                           pulse_style="magenta"),
-                 BarColumn(bar_width=0), console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        BarColumn(bar_width=None),
+        BarColumn(
+            bar_width=10,
+            style="blue",
+            complete_style="yellow",
+            finished_style="green",
+            pulse_style="magenta",
+        ),
+        BarColumn(bar_width=0),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("half", total=10, completed=5)
     p.add_task("odd", total=7, completed=3)
     p.add_task("done", total=10, completed=10)
@@ -201,9 +246,15 @@ def _(c):
     p.add_task("expanding", total=10, completed=4)
     p.add_task("other task", total=3, completed=1)
     show(c, p)
-    p2 = Progress(TextColumn("{task.description}"), BarColumn(bar_width=None, table_column=Column(ratio=2)),
-                  TextColumn("end", table_column=Column(ratio=1)), console=c, auto_refresh=False,
-                  get_time=clock, expand=True)
+    p2 = Progress(
+        TextColumn("{task.description}"),
+        BarColumn(bar_width=None, table_column=Column(ratio=2)),
+        TextColumn("end", table_column=Column(ratio=1)),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+        expand=True,
+    )
     p2.add_task("ratio", total=10, completed=7)
     show(c, p2)
 
@@ -211,17 +262,26 @@ def _(c):
 @case("progress_task_progress_column", width=80)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), TaskProgressColumn(),
-                 TaskProgressColumn(show_speed=True),
-                 TaskProgressColumn(text_format="{task.percentage:.2f}", text_format_no_percentage="n/a",
-                                    justify="right", style="cyan"),
-                 TaskProgressColumn(text_format="[bold]{task.completed}", markup=False),
-                 console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        TaskProgressColumn(),
+        TaskProgressColumn(show_speed=True),
+        TaskProgressColumn(
+            text_format="{task.percentage:.2f}",
+            text_format_no_percentage="n/a",
+            justify="right",
+            style="cyan",
+        ),
+        TaskProgressColumn(text_format="[bold]{task.completed}", markup=False),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     slow = p.add_task("slow", total=None)
     fast = p.add_task("fast", total=None)
     faster = p.add_task("faster", total=None)
     huge = p.add_task("huge", total=None)
-    pct = p.add_task("pct", total=200, completed=33)
+    p.add_task("pct", total=200, completed=33)
     fin = p.add_task("fin", total=4)
     show(c, p)
     for _ in range(3):
@@ -237,10 +297,17 @@ def _(c):
 @case("progress_time_columns", width=100)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), TimeElapsedColumn(), TimeRemainingColumn(),
-                 TimeRemainingColumn(compact=True), TimeRemainingColumn(elapsed_when_finished=True),
-                 TimeRemainingColumn(compact=True, elapsed_when_finished=True),
-                 console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        TimeElapsedColumn(),
+        TimeRemainingColumn(),
+        TimeRemainingColumn(compact=True),
+        TimeRemainingColumn(elapsed_when_finished=True),
+        TimeRemainingColumn(compact=True, elapsed_when_finished=True),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("not started", total=100, start=False)
     running = p.add_task("running", total=100)
     stopped = p.add_task("stopped", total=100)
@@ -264,11 +331,28 @@ def _(c):
 @case("progress_filesize_columns", width=110)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), FileSizeColumn(), TotalFileSizeColumn(),
-                 DownloadColumn(), DownloadColumn(binary_units=True), TransferSpeedColumn(),
-                 console=c, auto_refresh=False, get_time=clock)
-    sizes = [(0, 0), (1, 1), (999, 1000), (1000, 1500), (1500, 2048), (123456, 1234567),
-             (5_000_000_000, 7_340_032_000), (2 ** 40, 2 ** 41), (3 * 10 ** 24, 10 ** 25)]
+    p = Progress(
+        TextColumn("{task.description}"),
+        FileSizeColumn(),
+        TotalFileSizeColumn(),
+        DownloadColumn(),
+        DownloadColumn(binary_units=True),
+        TransferSpeedColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
+    sizes = [
+        (0, 0),
+        (1, 1),
+        (999, 1000),
+        (1000, 1500),
+        (1500, 2048),
+        (123456, 1234567),
+        (5_000_000_000, 7_340_032_000),
+        (2**40, 2**41),
+        (3 * 10**24, 10**25),
+    ]
     ids = []
     for completed, total in sizes:
         ids.append(p.add_task(f"{completed}/{total}", total=total, completed=completed))
@@ -284,8 +368,14 @@ def _(c):
 @case("progress_mofn", width=60)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), MofNCompleteColumn(), MofNCompleteColumn(separator=" of "),
-                 console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        MofNCompleteColumn(),
+        MofNCompleteColumn(separator=" of "),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("a", total=10, completed=3)
     p.add_task("b", total=1000, completed=7)
     p.add_task("c", total=None, completed=12)
@@ -297,9 +387,17 @@ def _(c):
 @case("progress_speed", width=100)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), TextColumn("{task.speed!r}"), TransferSpeedColumn(),
-                 TimeRemainingColumn(), TaskProgressColumn(show_speed=True),
-                 console=c, auto_refresh=False, get_time=clock, speed_estimate_period=2.0)
+    p = Progress(
+        TextColumn("{task.description}"),
+        TextColumn("{task.speed!r}"),
+        TransferSpeedColumn(),
+        TimeRemainingColumn(),
+        TaskProgressColumn(show_speed=True),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+        speed_estimate_period=2.0,
+    )
     a = p.add_task("ints", total=100)
     b = p.add_task("floats", total=10.0)
     d = p.add_task("update", total=1000)
@@ -340,8 +438,13 @@ def _(c):
 @case("progress_live_context", width=50)
 def _(c):
     clock = Clock()
-    with Progress(TextColumn("{task.description}"), BarColumn(bar_width=20), console=c, auto_refresh=False,
-                  get_time=clock) as p:
+    with Progress(
+        TextColumn("{task.description}"),
+        BarColumn(bar_width=20),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    ) as p:
         t = p.add_task("ctx", total=4)
         for _ in range(4):
             clock.tick(0.5)
@@ -398,11 +501,11 @@ def _(c):
             clock.tick(0.5)
             total += x
         t = p.add_task("reused", total=10)
-        for x in p.track(range(3), task_id=t, completed=4, total=6):
+        for _x in p.track(range(3), task_id=t, completed=4, total=6):
             clock.tick(0.25)
-        for x in p.track(iter([5, 6, 7]), description="iter"):
+        for _x in p.track(iter([5, 6, 7]), description="iter"):
             clock.tick(0.5)
-        for x in p.track((x for x in [7, 8]), description="no len"):
+        for _x in p.track((x for x in [7, 8]), description="no len"):
             clock.tick(1.0)
     c.print("sum", total)
 
@@ -414,13 +517,29 @@ def _(c):
     for x in track(range(4), description="Working", console=c, auto_refresh=False, get_time=clock):
         clock.tick(1.0)
         acc.append(x)
-    for x in track([1, 2, 3], description="", console=c, auto_refresh=False, get_time=clock,
-                   show_speed=False, transient=True):
+    for _x in track(
+        [1, 2, 3],
+        description="",
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+        show_speed=False,
+        transient=True,
+    ):
         clock.tick(0.5)
-    for x in track((i for i in range(3)), description="gen", console=c, auto_refresh=False, get_time=clock,
-                   complete_style="blue", style="white"):
+    for _x in track(
+        (i for i in range(3)),
+        description="gen",
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+        complete_style="blue",
+        style="white",
+    ):
         clock.tick(2.0)
-    for x in track(range(5), description="break", total=10, console=c, auto_refresh=False, get_time=clock):
+    for x in track(
+        range(5), description="break", total=10, console=c, auto_refresh=False, get_time=clock
+    ):
         clock.tick(1.0)
         if x == 2:
             break
@@ -442,17 +561,25 @@ def _tempfile():
 def _(c):
     clock = Clock()
     data = _data()
-    with wrap_file(io.BytesIO(data), total=len(data), console=c, auto_refresh=False, get_time=clock) as f:
+    with wrap_file(
+        io.BytesIO(data), total=len(data), console=c, auto_refresh=False, get_time=clock
+    ) as f:
         clock.tick(1.0)
         f.read(5000)
         clock.tick(1.0)
         f.readline()
         f.read()
-    p = Progress(TextColumn("{task.description}"), DownloadColumn(), TransferSpeedColumn(), console=c,
-                 auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        DownloadColumn(),
+        TransferSpeedColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     with p:
         r = p.wrap_file(io.BytesIO(data), total=len(data), description="wrapped")
-        for i, line in enumerate(r):
+        for i, _line in enumerate(r):
             clock.tick(0.01)
             if i % 60 == 0:
                 p.refresh()
@@ -468,11 +595,18 @@ def _(c):
     path = _tempfile()
     try:
         clock = Clock()
-        p = Progress(TextColumn("{task.description}"), BarColumn(), DownloadColumn(), TransferSpeedColumn(),
-                     console=c, auto_refresh=False, get_time=clock)
+        p = Progress(
+            TextColumn("{task.description}"),
+            BarColumn(),
+            DownloadColumn(),
+            TransferSpeedColumn(),
+            console=c,
+            auto_refresh=False,
+            get_time=clock,
+        )
         with p:
             with p.open(path, description="text") as f:
-                for i, line in enumerate(f):
+                for i, _line in enumerate(f):
                     clock.tick(0.01)
                     if i % 50 == 0:
                         p.refresh()
@@ -499,8 +633,14 @@ def _(c):
     path = _tempfile()
     try:
         clock = Clock()
-        p = Progress(TextColumn("{task.description}"), DownloadColumn(binary_units=True), TimeRemainingColumn(),
-                     console=c, auto_refresh=False, get_time=clock)
+        p = Progress(
+            TextColumn("{task.description}"),
+            DownloadColumn(binary_units=True),
+            TimeRemainingColumn(),
+            console=c,
+            auto_refresh=False,
+            get_time=clock,
+        )
         with p:
             with p.open(path, "rb", description="binary") as f:
                 clock.tick(0.5)
@@ -511,15 +651,22 @@ def _(c):
                 lines = f.readlines(400)
                 p.refresh()
                 clock.tick(0.5)
-                for i, line in enumerate(f):
+                for i, _line in enumerate(f):
                     if i == 100:
                         break
                 p.refresh()
                 f.read()
                 p.refresh()
             c.print(len(lines))
-        with progress_open(path, "rb", description="", console=c, auto_refresh=False, get_time=clock,
-                           transient=True) as f:
+        with progress_open(
+            path,
+            "rb",
+            description="",
+            console=c,
+            auto_refresh=False,
+            get_time=clock,
+            transient=True,
+        ) as f:
             f.read(3000)
     finally:
         os.unlink(path)
@@ -528,8 +675,16 @@ def _(c):
 @case("progress_update_reset", width=90)
 def _(c):
     clock = Clock()
-    p = Progress(TextColumn("{task.description}"), TextColumn("{task.fields}"), BarColumn(bar_width=10),
-                 TaskProgressColumn(), TimeElapsedColumn(), console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        TextColumn("{task.description}"),
+        TextColumn("{task.fields}"),
+        BarColumn(bar_width=10),
+        TaskProgressColumn(),
+        TimeElapsedColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     a = p.add_task("a", total=10, x=1)
     b = p.add_task("b", total=10)
     clock.tick(5.0)
@@ -556,8 +711,15 @@ def _(c):
 @case("progress_str_columns", width=80)
 def _(c):
     clock = Clock()
-    p = Progress("[bold]{task.description}", "{task.completed}/{task.total}", BarColumn(bar_width=12),
-                 "[magenta]{task.percentage:>5.1f}%", console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        "[bold]{task.description}",
+        "{task.completed}/{task.total}",
+        BarColumn(bar_width=12),
+        "[magenta]{task.percentage:>5.1f}%",
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("str columns", total=8, completed=3)
     p.add_task("[red]markup[/red] desc", total=8.0, completed=8)
     show(c, p)
@@ -578,10 +740,18 @@ class PctColumn(ProgressColumn):
 @case("progress_custom_columns", width=90)
 def _(c):
     clock = Clock()
-    p = Progress(RenderableColumn(Text("fixed", style="green")), RenderableColumn(),
-                 RenderableColumn("[italic]markup str"), ClockColumn(), PctColumn(),
-                 TimeRemainingColumn(), TextColumn("{task.description}", table_column=Column(justify="right", width=12)),
-                 console=c, auto_refresh=False, get_time=clock)
+    p = Progress(
+        RenderableColumn(Text("fixed", style="green")),
+        RenderableColumn(),
+        RenderableColumn("[italic]markup str"),
+        ClockColumn(),
+        PctColumn(),
+        TimeRemainingColumn(),
+        TextColumn("{task.description}", table_column=Column(justify="right", width=12)),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     a = p.add_task("zero", total=100)
     b = p.add_task("moving", total=100, completed=1)
     show(c, p)
@@ -618,13 +788,21 @@ def _(c):
 @case("progress_ticking_clock", width=100)
 def _(c):
     clock = Ticking()
-    p = Progress(SpinnerColumn(), TextColumn("{task.description} {task.elapsed:.2f}"), BarColumn(),
-                 TaskProgressColumn(), TimeElapsedColumn(), TimeRemainingColumn(), console=c,
-                 auto_refresh=False, get_time=clock)
+    p = Progress(
+        SpinnerColumn(),
+        TextColumn("{task.description} {task.elapsed:.2f}"),
+        BarColumn(),
+        TaskProgressColumn(),
+        TimeElapsedColumn(),
+        TimeRemainingColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p.add_task("one", total=10)
     p.add_task("two", total=None)
     with p:
-        for i in range(3):
+        for _ in range(3):
             p.advance(0, 2)
             p.update(1, advance=1)
             p.refresh()
@@ -638,8 +816,14 @@ def _(c):
     p.add_task("中文字符的标签很宽", total=10, completed=6)
     p.add_task("a rather long description that will not fit", total=10, completed=2)
     show(c, p)
-    p2 = Progress(SpinnerColumn(), TextColumn("{task.description}"), BarColumn(), console=c, auto_refresh=False,
-                  get_time=clock)
+    p2 = Progress(
+        SpinnerColumn(),
+        TextColumn("{task.description}"),
+        BarColumn(),
+        console=c,
+        auto_refresh=False,
+        get_time=clock,
+    )
     p2.add_task("😀 emoji :smiley:", total=10, completed=5)
     show(c, p2)
 
@@ -662,20 +846,124 @@ def _(c):
     show(c, p)
 
 
-FMT_VALUES = [0, 7, -42, 1234567, 255, 10 ** 20, 0.0, -0.0, 1.5, 2.5, -3.75, 1234.5678, 1e-7, 1e16,
-              123456789.123, 0.1, 100.0, float("inf"), float("-inf"), float("nan"), True, False, None,
-              "abc", "", "\u03b2eta"]
-FMT_SPECS = ["", ">8", "<8", "^9", "*^9", "=+9", "+", " ", "-", "08", "08.2f", ",", "_", ",.2f", ".0f", ".3f",
-             "f", "F", "e", ".2e", "E", "g", ".3g", "G", "%", ".1%", ".3", ".0", "#x", "x", "X", "o", "b", "#b",
-             "c", "n", "d", "s", ".2", "z.1f", "010,.1f", ">+10.3e", "#.0f", "#.0e", ".2%", "_x", "#o",
-             "x<+#012_d", "^", "0>5", "07", ".1g", ",d", "_b", "+.1f", " .2e", "12", ".1", "z", "z.0f"]
-FORMAT_STRINGS = ["{task.description:>10}", "{", "}", "{{}}", "{task", "{task.nope}", "{0}", "{}", "{x}",
-                  "{task.fields[nope]}", "{task.fields[name]!x}", "{task.description!a}",
-                  "{task.fields[n]:{task.fields[n]}}", "{task.fields[n]:{task.fields[name]}}",
-                  "{task.completed:{task.fields[n]}.{task.fields[n]}f}", "{task.description[1]}",
-                  "{task.fields[name][0]}", "{task.description.x}", "{task.fields[n]!s:^7}", "a}}b{{c",
-                  "{task.percentage:.{task.fields[n]}}", "{task[0]}", "{task.fields[n]!r}", "{task.id!s:>3}",
-                  "{task.fields[f]:.2f}{task.fields[name]:>{task.fields[n]}}", "{task.description:{{}}}"]
+FMT_VALUES = [
+    0,
+    7,
+    -42,
+    1234567,
+    255,
+    10**20,
+    0.0,
+    -0.0,
+    1.5,
+    2.5,
+    -3.75,
+    1234.5678,
+    1e-7,
+    1e16,
+    123456789.123,
+    0.1,
+    100.0,
+    float("inf"),
+    float("-inf"),
+    float("nan"),
+    True,
+    False,
+    None,
+    "abc",
+    "",
+    "\u03b2eta",
+]
+FMT_SPECS = [
+    "",
+    ">8",
+    "<8",
+    "^9",
+    "*^9",
+    "=+9",
+    "+",
+    " ",
+    "-",
+    "08",
+    "08.2f",
+    ",",
+    "_",
+    ",.2f",
+    ".0f",
+    ".3f",
+    "f",
+    "F",
+    "e",
+    ".2e",
+    "E",
+    "g",
+    ".3g",
+    "G",
+    "%",
+    ".1%",
+    ".3",
+    ".0",
+    "#x",
+    "x",
+    "X",
+    "o",
+    "b",
+    "#b",
+    "c",
+    "n",
+    "d",
+    "s",
+    ".2",
+    "z.1f",
+    "010,.1f",
+    ">+10.3e",
+    "#.0f",
+    "#.0e",
+    ".2%",
+    "_x",
+    "#o",
+    "x<+#012_d",
+    "^",
+    "0>5",
+    "07",
+    ".1g",
+    ",d",
+    "_b",
+    "+.1f",
+    " .2e",
+    "12",
+    ".1",
+    "z",
+    "z.0f",
+]
+FORMAT_STRINGS = [
+    "{task.description:>10}",
+    "{",
+    "}",
+    "{{}}",
+    "{task",
+    "{task.nope}",
+    "{0}",
+    "{}",
+    "{x}",
+    "{task.fields[nope]}",
+    "{task.fields[name]!x}",
+    "{task.description!a}",
+    "{task.fields[n]:{task.fields[n]}}",
+    "{task.fields[n]:{task.fields[name]}}",
+    "{task.completed:{task.fields[n]}.{task.fields[n]}f}",
+    "{task.description[1]}",
+    "{task.fields[name][0]}",
+    "{task.description.x}",
+    "{task.fields[n]!s:^7}",
+    "a}}b{{c",
+    "{task.percentage:.{task.fields[n]}}",
+    "{task[0]}",
+    "{task.fields[n]!r}",
+    "{task.id!s:>3}",
+    "{task.fields[f]:.2f}{task.fields[name]:>{task.fields[n]}}",
+    "{task.description:{{}}}",
+]
 
 
 @case("progress_pyformat", width=120)

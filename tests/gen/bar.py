@@ -1,5 +1,3 @@
-import io
-
 from harness import case, main
 from rich.bar import Bar
 from rich.measure import Measurement

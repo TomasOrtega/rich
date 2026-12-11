@@ -1,9 +1,16 @@
 from harness import case, main
 from rich.scope import render_scope
 
-
-SCOPE = {"zeta": 1, "__name__": "__main__", "Alpha": [1, 2, 3], "beta": {"k": (1, 2), "s": "x" * 30},
-         "_private": None, "__doc__": None, "gamma": 3.5, "name": "rich"}
+SCOPE = {
+    "zeta": 1,
+    "__name__": "__main__",
+    "Alpha": [1, 2, 3],
+    "beta": {"k": (1, 2), "s": "x" * 30},
+    "_private": None,
+    "__doc__": None,
+    "gamma": 3.5,
+    "name": "rich",
+}
 
 
 @case("scope_basic", width=60)

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Benchmark Lean rich against Python rich on one dedicated core.
 # Submit from the repo root:  sbatch bench/run_slurm.sh
-# Env: PYTHON (default: the rich-bench venv), REPEAT (default 7).
+# Env: PYTHON (default: .venv/bin/python, synced from uv.lock), REPEAT (default 7).
 #SBATCH --job-name=rich-bench
 #SBATCH --account=cses
 #SBATCH --partition=cpu
@@ -13,7 +13,12 @@
 #SBATCH --output=bench/results/slurm-%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
-PYTHON=${PYTHON:-/scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python}
+# Python: the uv project's environment (pyproject.toml / uv.lock), unless PYTHON is set.
+# The interpreter is called directly so uv's own startup is not timed.
+if [ -z "${PYTHON:-}" ]; then
+  uv sync --frozen --quiet
+  PYTHON=.venv/bin/python
+fi
 REPEAT=${REPEAT:-7}
 TOOLCHAIN=$(sed 's|leanprover/lean4:|leanprover--lean4---|' lean-toolchain)
 command -v lake >/dev/null || export PATH=$HOME/.elan/toolchains/$TOOLCHAIN/bin:$PATH

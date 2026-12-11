@@ -5,8 +5,13 @@ from rich.text import Text
 
 
 def regions(c, layout, width, height):
-    for lay, (region, lines) in layout.render(c, c.options.update_dimensions(width, height)).items():
-        c.print(f"{lay.name} {region.x} {region.y} {region.width} {region.height} {len(lines)}", markup=False)
+    for lay, (region, lines) in layout.render(
+        c, c.options.update_dimensions(width, height)
+    ).items():
+        c.print(
+            f"{lay.name} {region.x} {region.y} {region.width} {region.height} {len(lines)}",
+            markup=False,
+        )
 
 
 @case("layout_placeholder", width=40, height=8)
@@ -23,25 +28,33 @@ def _(c):
 @case("layout_split_column", width=40, height=12)
 def _(c):
     layout = Layout(name="root")
-    layout.split_column(Layout(name="header", size=3), Layout(name="main"), Layout(name="footer", size=3))
+    layout.split_column(
+        Layout(name="header", size=3), Layout(name="main"), Layout(name="footer", size=3)
+    )
     c.print(layout)
 
 
 @case("layout_split_row", width=60, height=6)
 def _(c):
     layout = Layout()
-    layout.split_row(Layout(name="a"), Layout(name="b", ratio=2), Layout("fixed", name="c", size=10))
+    layout.split_row(
+        Layout(name="a"), Layout(name="b", ratio=2), Layout("fixed", name="c", size=10)
+    )
     c.print(layout)
 
 
 @case("layout_nested", width=60, height=14)
 def _(c):
     layout = Layout(name="root")
-    layout.split(Layout(name="header", size=3), Layout(ratio=1, name="main"), Layout(size=4, name="footer"))
+    layout.split(
+        Layout(name="header", size=3), Layout(ratio=1, name="main"), Layout(size=4, name="footer")
+    )
     layout["main"].split_row(Layout(name="side"), Layout(name="body", ratio=2, minimum_size=20))
     layout["side"].split(Layout(name="top"), Layout(name="bottom"))
     layout["header"].update(Panel("[bold]Header[/]", style="on blue"))
-    layout["body"].update(Text("Body text that is quite long and should wrap around inside the region", style="green"))
+    layout["body"].update(
+        Text("Body text that is quite long and should wrap around inside the region", style="green")
+    )
     layout["footer"].update("Footer [italic]markup[/]")
     c.print(layout)
     regions(c, layout, 60, 14)
@@ -50,7 +63,11 @@ def _(c):
 @case("layout_visible", width=40, height=6)
 def _(c):
     layout = Layout()
-    layout.split_row(Layout("one", name="one"), Layout("two", name="two", visible=False), Layout("three", name="three"))
+    layout.split_row(
+        Layout("one", name="one"),
+        Layout("two", name="two", visible=False),
+        Layout("three", name="three"),
+    )
     c.print(layout)
     layout["two"].visible = True
     layout["one"].visible = False
@@ -70,7 +87,9 @@ def _(c):
 @case("layout_minimum_size", width=30, height=6)
 def _(c):
     layout = Layout()
-    layout.split_row(Layout("x", minimum_size=20), Layout("y", minimum_size=20), Layout("z", size=5))
+    layout.split_row(
+        Layout("x", minimum_size=20), Layout("y", minimum_size=20), Layout("z", size=5)
+    )
     c.print(layout)
     layout2 = Layout()
     layout2.split_row(Layout("p", minimum_size=0, size=40), Layout("q", minimum_size=0))
@@ -173,7 +192,9 @@ def _(c):
 @case("layout_tree", width=80)
 def _(c):
     layout = Layout(name="root")
-    layout.split(Layout(name="header", size=3), Layout(ratio=1, name="main"), Layout(size=10, name="footer"))
+    layout.split(
+        Layout(name="header", size=3), Layout(ratio=1, name="main"), Layout(size=10, name="footer")
+    )
     layout["main"].split_row(Layout(name="side"), Layout(name="body", ratio=2, minimum_size=4))
     layout["side"].visible = False
     layout["body"].split_column(Layout(), Layout(name="deep"))
