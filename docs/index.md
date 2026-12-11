@@ -3,6 +3,8 @@
 Rich text and beautiful formatting in the terminal, for Lean 4. This is a port of Python's
 [rich](https://github.com/Textualize/rich): the same features and the same API, with output
 checked byte for byte against Python rich 15.0.0, running 2.2× to 8× faster.
+The source code and issue tracker are on
+[GitHub](https://github.com/TomasOrtega/rich).
 
 ```{raw} html
 :file: _static/screens/demo.svg
@@ -45,4 +47,10 @@ fidelity
 performance
 development
 PORTING
+```
+
+```{toctree}
+:caption: Project
+
+GitHub repository <https://github.com/TomasOrtega/rich>
 ```
