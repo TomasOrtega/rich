@@ -13,6 +13,7 @@ Usage in an area file (tests/gen/<area>.py):
     if __name__ == "__main__":
         main()
 """
+
 import io
 import os
 import sys
@@ -27,21 +28,47 @@ CASES = []
 FIXED_DATETIME = datetime(2026, 1, 2, 3, 4, 5)
 
 
-def make_console(width=80, height=25, highlight=False, emoji=True, markup=True,
-                 color_system="truecolor", record=False, soft_wrap=False, tab_size=8,
-                 legacy_windows=False, safe_box=True, force_terminal=True, **extra):
+def make_console(
+    width=80,
+    height=25,
+    highlight=False,
+    emoji=True,
+    markup=True,
+    color_system="truecolor",
+    record=False,
+    soft_wrap=False,
+    tab_size=8,
+    legacy_windows=False,
+    safe_box=True,
+    force_terminal=True,
+    **extra,
+):
     return Console(
-        file=io.StringIO(), width=width, height=height, color_system=color_system,
-        force_terminal=force_terminal, legacy_windows=legacy_windows, highlight=highlight,
-        emoji=emoji, markup=markup, record=record, soft_wrap=soft_wrap, tab_size=tab_size,
-        safe_box=safe_box, _environ={}, get_datetime=lambda: FIXED_DATETIME,
-        get_time=lambda: 1000.0, **extra)
+        file=io.StringIO(),
+        width=width,
+        height=height,
+        color_system=color_system,
+        force_terminal=force_terminal,
+        legacy_windows=legacy_windows,
+        highlight=highlight,
+        emoji=emoji,
+        markup=markup,
+        record=record,
+        soft_wrap=soft_wrap,
+        tab_size=tab_size,
+        safe_box=safe_box,
+        _environ={},
+        get_datetime=lambda: FIXED_DATETIME,
+        get_time=lambda: 1000.0,
+        **extra,
+    )
 
 
 def case(name, **console_kwargs):
     def register(fn):
         CASES.append((name, console_kwargs, fn))
         return fn
+
     return register
 
 
@@ -61,11 +88,14 @@ def main():
                 console = make_console(**kwargs)
                 fn(console)
                 out = console.file.getvalue()
-                with open(os.path.join(GOLDEN, name + ".txt"), "w", encoding="utf-8", newline="") as f:
+                with open(
+                    os.path.join(GOLDEN, name + ".txt"), "w", encoding="utf-8", newline=""
+                ) as f:
                     f.write(out)
                 os._exit(0)
             except BaseException:
                 import traceback
+
                 traceback.print_exc()
                 os._exit(1)
         _, status = os.waitpid(pid, 0)

@@ -1,5 +1,5 @@
 from harness import case, main
-from rich.ansi import AnsiDecoder, SGR_STYLE_MAP
+from rich.ansi import SGR_STYLE_MAP, AnsiDecoder
 from rich.panel import Panel
 from rich.text import Text
 
@@ -23,7 +23,12 @@ def _(c):
 
 @case("ansi_colors", width=60)
 def _(c):
-    show(c, Text.from_ansi("\x1b[38;5;196mA\x1b[48;5;21mB\x1b[38;2;10;20;30mC\x1b[48;2;1;2;3mD\x1b[39;49mE"))
+    show(
+        c,
+        Text.from_ansi(
+            "\x1b[38;5;196mA\x1b[48;5;21mB\x1b[38;2;10;20;30mC\x1b[48;2;1;2;3mD\x1b[39;49mE"
+        ),
+    )
     show(c, Text.from_ansi("\x1b[38;5;3mlow\x1b[38;5;12mbright\x1b[48;5;100mbg\x1b[0m"))
     show(c, Text.from_ansi("\x1b[90mgrey\x1b[97mwhite\x1b[100mbgrey\x1b[107mbwhite\x1b[0m"))
 
@@ -50,7 +55,12 @@ def _(c):
 @case("ansi_links", width=60)
 def _(c):
     show(c, Text.from_ansi("\x1b]8;id=1;https://example.com\x1b\\link\x1b]8;;\x1b\\ after"))
-    show(c, Text.from_ansi("\x1b[1m\x1b]8;;https://a.b/c?d=e;f\x1b\\bold link\x1b]8;;\x1b\\\x1b[0m done"))
+    show(
+        c,
+        Text.from_ansi(
+            "\x1b[1m\x1b]8;;https://a.b/c?d=e;f\x1b\\bold link\x1b]8;;\x1b\\\x1b[0m done"
+        ),
+    )
     show(c, Text.from_ansi("\x1b]8;nosemicolon\x1b\\x \x1b]0;window title\x1b\\y"))
     show(c, Text.from_ansi("\x1b]8;;http://x\x1b\\a\x1b[32mb\x1b]8;;\x1b\\c\x1b[0md"))
 
@@ -74,7 +84,7 @@ def _(c):
     show(c, Text.from_ansi("\x1b[2Kcleared\x1b[1A up \x1b[?25lhidden\x1b[?25h"))
     show(c, Text.from_ansi("\x1b(Bcharset\x1b(0x"))
     show(c, Text.from_ansi("\x1b=keypad\x1bMreverse\x1b7save\x1b8"))
-    show(c, Text.from_ansi("\x1b(" ))
+    show(c, Text.from_ansi("\x1b("))
     show(c, Text.from_ansi("ab\x1b(\x1b[1mc\x1b[0m"))
 
 
@@ -84,7 +94,12 @@ def _(c):
     show(c, Text.from_ansi(s, style="bold"))
     show(c, Text.from_ansi(s, justify="center"))
     show(c, Text.from_ansi(s, justify="right", style="on blue"))
-    show(c, Text.from_ansi("a long line that will not wrap at all in this width", no_wrap=True, overflow="ellipsis"))
+    show(
+        c,
+        Text.from_ansi(
+            "a long line that will not wrap at all in this width", no_wrap=True, overflow="ellipsis"
+        ),
+    )
     show(c, Text.from_ansi("ends without newline", end=""))
     c.print("|")
     show(c, Text.from_ansi("\tTab\x1b[1mbed\tx", tab_size=4))

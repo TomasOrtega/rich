@@ -10,15 +10,39 @@ from rich.text import Text
 CUSTOM_THEME = TerminalTheme(
     (10, 20, 30),
     (200, 210, 220),
-    [(0, 0, 0), (170, 0, 0), (0, 170, 0), (170, 85, 0), (0, 0, 170), (170, 0, 170), (0, 170, 170), (170, 170, 170)],
-    [(85, 85, 85), (255, 85, 85), (85, 255, 85), (255, 255, 85), (85, 85, 255), (255, 85, 255), (85, 255, 255), (255, 255, 255)],
+    [
+        (0, 0, 0),
+        (170, 0, 0),
+        (0, 170, 0),
+        (170, 85, 0),
+        (0, 0, 170),
+        (170, 0, 170),
+        (0, 170, 170),
+        (170, 170, 170),
+    ],
+    [
+        (85, 85, 85),
+        (255, 85, 85),
+        (85, 255, 85),
+        (255, 255, 85),
+        (85, 85, 255),
+        (255, 85, 255),
+        (85, 255, 255),
+        (255, 255, 255),
+    ],
 )
 
 
 def content(c):
-    c.print("[bold red]Hello[/] [italic]World[/] [underline]under[/] [strike]strike[/] [overline]over[/]")
-    c.print("[blue on white]colors[/] [color(200)]256[/] [#ff8800]truecolor[/] [default on default]default[/]")
-    c.print("[dim]dim[/] [dim red]dim red[/] [reverse]reverse[/] [reverse green on black]rev2[/] [dim reverse]dr[/]")
+    c.print(
+        "[bold red]Hello[/] [italic]World[/] [underline]under[/] [strike]strike[/] [overline]over[/]"
+    )
+    c.print(
+        "[blue on white]colors[/] [color(200)]256[/] [#ff8800]truecolor[/] [default on default]default[/]"
+    )
+    c.print(
+        "[dim]dim[/] [dim red]dim red[/] [reverse]reverse[/] [reverse green on black]rev2[/] [dim reverse]dr[/]"
+    )
     c.print(Panel("Panel [b]content[/b]", title="Title", border_style="magenta"))
 
 
@@ -43,7 +67,9 @@ def _(c):
 
 @case("export_html_links", width=50, record=True)
 def _(c):
-    c.print("[link=https://example.com]a link[/link] and [bold link=https://x.y/?a=1&b=\"2\"]bold link[/]")
+    c.print(
+        '[link=https://example.com]a link[/link] and [bold link=https://x.y/?a=1&b="2"]bold link[/]'
+    )
     c.print(Text.from_ansi("\x1b]8;;http://x\x1b\\link\x1b]8;;\x1b\\ after"))
     c.file.write(c.export_html(clear=False))
     c.file.write(c.export_html(inline_styles=True))
@@ -60,7 +86,12 @@ def _(c):
 @case("export_html_code_format", width=40, record=True)
 def _(c):
     c.print("[green]custom[/] format")
-    c.file.write(c.export_html(code_format="<pre>{code}</pre>\n<style>{stylesheet}</style>\n{foreground} {background} {{literal}}\n", clear=False))
+    c.file.write(
+        c.export_html(
+            code_format="<pre>{code}</pre>\n<style>{stylesheet}</style>\n{foreground} {background} {{literal}}\n",
+            clear=False,
+        )
+    )
     c.file.write(c.export_html(code_format="{code}|{stylesheet}|", inline_styles=True))
 
 
@@ -122,7 +153,9 @@ def _(c):
 
 @case("export_svg_styles", width=40, record=True)
 def _(c):
-    c.print("[on red]bg red[/] [reverse]rev[/] [reverse blue]rev blue[/] [reverse on yellow]rev on yellow[/]")
+    c.print(
+        "[on red]bg red[/] [reverse]rev[/] [reverse blue]rev blue[/] [reverse on yellow]rev on yellow[/]"
+    )
     c.print("[dim]dim[/] [dim on blue]dim on blue[/] [b i u s]all[/]   [on default]spaces[/]   ")
     c.print("[on green]   [/] [on #123456]x[/] [color(100) on color(200)]eight bit[/]")
     c.file.write(c.export_svg())
@@ -150,7 +183,11 @@ def _(c):
 
 @case("export_svg_ansi", width=40, record=True)
 def _(c):
-    c.print(Text.from_ansi("\x1b[1;31mred\x1b[0m \x1b]8;;http://x\x1b\\link\x1b]8;;\x1b\\ after \x1b[38;5;100mc\x1b[48;2;1;2;3md"))
+    c.print(
+        Text.from_ansi(
+            "\x1b[1;31mred\x1b[0m \x1b]8;;http://x\x1b\\link\x1b]8;;\x1b\\ after \x1b[38;5;100mc\x1b[48;2;1;2;3md"
+        )
+    )
     c.file.write(c.export_svg(clear=False))
     c.file.write(c.export_html())
 
@@ -179,7 +216,14 @@ def _(c):
     c.save_svg(path, clear=False)
     with open(path, encoding="utf-8") as f:
         c.file.write(f.read())
-    c.save_svg(path, title="T", theme=MONOKAI, unique_id="x", font_aspect_ratio=0.6, code_format="{unique_id} {width} {height} {char_width} {line_height} {terminal_width} {terminal_height} {terminal_x} {terminal_y}\n{matrix}\n{styles}")
+    c.save_svg(
+        path,
+        title="T",
+        theme=MONOKAI,
+        unique_id="x",
+        font_aspect_ratio=0.6,
+        code_format="{unique_id} {width} {height} {char_width} {line_height} {terminal_width} {terminal_height} {terminal_x} {terminal_y}\n{matrix}\n{styles}",
+    )
     with open(path, encoding="utf-8") as f:
         c.file.write(f.read())
     os.unlink(path)

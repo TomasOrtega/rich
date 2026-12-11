@@ -1,4 +1,5 @@
 """Golden cases for rich.syntax (and the Pygments-compatible lexers/styles behind it)."""
+
 import os
 
 from harness import case, main
@@ -20,44 +21,74 @@ def sample(name):
 
 # (case suffix, lexer alias, sample file)
 LANGS = [
-    ("python", "python", "sample.py"), ("python3", "python3", "sample.py"), ("py", "py", "sample.py"),
-    ("pycon", "pycon", "sample_pycon.txt"), ("json", "json", "sample.json"),
-    ("bash", "bash", "sample.sh"), ("toml", "toml", "sample.toml"), ("yaml", "yaml", "sample.yaml"),
-    ("javascript", "javascript", "sample.js"), ("typescript", "typescript", "sample.ts"),
-    ("c", "c", "sample.c"), ("cpp", "cpp", "sample.cpp"), ("rust", "rust", "sample.rs"),
-    ("go", "go", "sample.go"), ("html", "html", "sample.html"), ("xml", "xml", "sample.xml"),
-    ("css", "css", "sample.css"), ("sql", "sql", "sample.sql"), ("diff", "diff", "sample.diff"),
-    ("ini", "ini", "sample.ini"), ("make", "make", "Makefile"), ("markdown", "markdown", "sample.md"),
-    ("lean4", "lean4", "sample.lean"), ("text", "text", "sample.txt"),
+    ("python", "python", "sample.py"),
+    ("python3", "python3", "sample.py"),
+    ("py", "py", "sample.py"),
+    ("pycon", "pycon", "sample_pycon.txt"),
+    ("json", "json", "sample.json"),
+    ("bash", "bash", "sample.sh"),
+    ("toml", "toml", "sample.toml"),
+    ("yaml", "yaml", "sample.yaml"),
+    ("javascript", "javascript", "sample.js"),
+    ("typescript", "typescript", "sample.ts"),
+    ("c", "c", "sample.c"),
+    ("cpp", "cpp", "sample.cpp"),
+    ("rust", "rust", "sample.rs"),
+    ("go", "go", "sample.go"),
+    ("html", "html", "sample.html"),
+    ("xml", "xml", "sample.xml"),
+    ("css", "css", "sample.css"),
+    ("sql", "sql", "sample.sql"),
+    ("diff", "diff", "sample.diff"),
+    ("ini", "ini", "sample.ini"),
+    ("make", "make", "Makefile"),
+    ("markdown", "markdown", "sample.md"),
+    ("lean4", "lean4", "sample.lean"),
+    ("text", "text", "sample.txt"),
 ]
 
 for suffix, alias, fname in LANGS:
+
     def _lang(c, alias=alias, fname=fname):
         c.print(Syntax(sample(fname), alias))
+
     case(f"syntax_lang_{suffix}", width=80)(_lang)
 
     def _tokens(c, alias=alias, fname=fname):
         lexer = get_lexer_by_name(alias, stripnl=False, ensurenl=True)
         for t, v in lexer.get_tokens(sample(fname)):
             c.print(Text(f"{t!r} {v!r}"), soft_wrap=True)
+
     case(f"syntax_tokens_{suffix}", width=80)(_tokens)
 
 # More languages, token streams only: (case suffix, lexer alias, file under syntax_samples/extra)
 EXTRA = [
-    ("php", "php", "sample.php"), ("lua", "lua", "sample.lua"), ("csharp", "csharp", "sample.cs"),
-    ("swift", "swift", "sample.swift"), ("objective_c", "objective-c", "sample.m"),
-    ("elixir", "elixir", "sample.ex"), ("scheme", "scheme", "sample.scm"),
-    ("common_lisp", "common-lisp", "sample.lisp"), ("cuda", "cuda", "sample.cu"),
-    ("arduino", "arduino", "sample.ino"), ("java", "java", "Sample.java"), ("kotlin", "kotlin", "sample.kt"),
-    ("haskell", "haskell", "sample.hs"), ("perl", "perl", "sample.pl"), ("powershell", "powershell", "sample.ps1"),
-    ("docker", "docker", "Dockerfile"), ("smarty", "smarty", "sample.tpl"),
+    ("php", "php", "sample.php"),
+    ("lua", "lua", "sample.lua"),
+    ("csharp", "csharp", "sample.cs"),
+    ("swift", "swift", "sample.swift"),
+    ("objective_c", "objective-c", "sample.m"),
+    ("elixir", "elixir", "sample.ex"),
+    ("scheme", "scheme", "sample.scm"),
+    ("common_lisp", "common-lisp", "sample.lisp"),
+    ("cuda", "cuda", "sample.cu"),
+    ("arduino", "arduino", "sample.ino"),
+    ("java", "java", "Sample.java"),
+    ("kotlin", "kotlin", "sample.kt"),
+    ("haskell", "haskell", "sample.hs"),
+    ("perl", "perl", "sample.pl"),
+    ("powershell", "powershell", "sample.ps1"),
+    ("docker", "docker", "Dockerfile"),
+    ("smarty", "smarty", "sample.tpl"),
 ]
 
 for suffix, alias, fname in EXTRA:
+
     def _xtokens(c, alias=alias, fname=fname):
         lexer = get_lexer_by_name(alias, stripnl=False, ensurenl=True)
         for t, v in lexer.get_tokens(sample(os.path.join("extra", fname))):
             c.print(Text(f"{t!r} {v!r}"), soft_wrap=True)
+
     case(f"syntax_tokens_x_{suffix}", width=80)(_xtokens)
 
 
@@ -72,6 +103,7 @@ def _(c):
         c.print(Text(lexer.name), soft_wrap=True)
         for t, v in lexer.get_tokens(code):
             c.print(Text(f"{t!r} {v!r}"), soft_wrap=True)
+
     php = "echo strlen('x'); $y = array_map(null, []);\n"
     show(get_lexer_by_name("php"), php)
     show(get_lexer_by_name("php", startinline=True), php)
@@ -96,8 +128,10 @@ print([fib(i) for i in range(10)], 'done', 0x1F, 3.5)
 '''
 
 for style in sorted(get_all_styles()) + ["ansi_dark", "ansi_light", "no-such-style"]:
+
     def _theme(c, style=style):
         c.print(Syntax(SNIPPET, "python", theme=style, line_numbers=True))
+
     case(f"syntax_theme_{style}", width=60)(_theme)
 
 
@@ -118,7 +152,17 @@ def _(c):
 
 @case("syntax_line_range", width=60)
 def _(c):
-    for rng in [(2, 4), (None, 3), (5, None), (None, None), (3, 3), (10, 20), (0, 2), (2, 0), (7, 9)]:
+    for rng in [
+        (2, 4),
+        (None, 3),
+        (5, None),
+        (None, None),
+        (3, 3),
+        (10, 20),
+        (0, 2),
+        (2, 0),
+        (7, 9),
+    ]:
         c.print(f"range {rng}", markup=False)
         c.print(Syntax(SNIPPET, "python", line_range=rng))
         c.print(Syntax(SNIPPET, "python", line_range=rng, line_numbers=True, highlight_lines={3}))
@@ -162,7 +206,9 @@ def _(c):
 def _(c):
     c.print(Syntax(SNIPPET, "python", indent_guides=True))
     c.print(Syntax(SNIPPET, "python", indent_guides=True, line_numbers=True))
-    c.print(Syntax(sample("sample.yaml"), "yaml", indent_guides=True, tab_size=2, theme="ansi_light"))
+    c.print(
+        Syntax(sample("sample.yaml"), "yaml", indent_guides=True, tab_size=2, theme="ansi_light")
+    )
     c.print(Syntax(SNIPPET, "python", indent_guides=True, word_wrap=True, theme="ansi_dark"))
 
 
@@ -179,8 +225,12 @@ def _(c):
     c.print(Syntax(SNIPPET, "python", background_color="#000033"))
     c.print(Syntax(SNIPPET, "python", background_color="red", line_numbers=True))
     c.print(Syntax(SNIPPET, "python", background_color="default", line_numbers=True))
-    c.print(Syntax(SNIPPET, "python", background_color="#102030", theme="ansi_light", line_numbers=True))
-    c.print(Syntax(SNIPPET, "python", background_color="default", theme="ansi_dark", word_wrap=True))
+    c.print(
+        Syntax(SNIPPET, "python", background_color="#102030", theme="ansi_light", line_numbers=True)
+    )
+    c.print(
+        Syntax(SNIPPET, "python", background_color="default", theme="ansi_dark", word_wrap=True)
+    )
 
 
 DEDENT = "    def f():\n        return 1\n\n    \n    x = 2\n"
@@ -203,8 +253,17 @@ def _(c):
     c.print(Syntax("x = 1\n\n\n", "python", line_numbers=True))
     c.print(Syntax("\n\nx = 1\n\n", "python"))
     c.print(Syntax("x = 1\r\ny = 2\rz = 3\n", "python"))
-    c.print(Syntax("s = '日本語のテキスト'  # wide 文字 characters here\n", "python", line_numbers=True))
-    c.print(Syntax("s = '日本語のテキスト'  # wide 文字 characters\n", "python", word_wrap=True, line_numbers=True))
+    c.print(
+        Syntax("s = '日本語のテキスト'  # wide 文字 characters here\n", "python", line_numbers=True)
+    )
+    c.print(
+        Syntax(
+            "s = '日本語のテキスト'  # wide 文字 characters\n",
+            "python",
+            word_wrap=True,
+            line_numbers=True,
+        )
+    )
     c.print(Syntax("x = 1\n", "no-such-lexer"))
     c.print(Syntax("x = 1\n", ""))
 
@@ -226,10 +285,15 @@ def _(c):
 
 @case("syntax_measure", width=80)
 def _(c):
-    for s in [Syntax(SNIPPET, "python"), Syntax(SNIPPET, "python", line_numbers=True),
-              Syntax(SNIPPET, "python", code_width=30), Syntax(SNIPPET, "python", padding=(1, 3)),
-              Syntax(SNIPPET, "python", code_width=30, line_numbers=True, padding=2),
-              Syntax("", "python"), Syntax("日本語\n", "python", line_numbers=True, start_line=99)]:
+    for s in [
+        Syntax(SNIPPET, "python"),
+        Syntax(SNIPPET, "python", line_numbers=True),
+        Syntax(SNIPPET, "python", code_width=30),
+        Syntax(SNIPPET, "python", padding=(1, 3)),
+        Syntax(SNIPPET, "python", code_width=30, line_numbers=True, padding=2),
+        Syntax("", "python"),
+        Syntax("日本語\n", "python", line_numbers=True, start_line=99),
+    ]:
         m = Measurement.get(c, c.options, s)
         c.print(f"{m.minimum} {m.maximum}")
     c.print(Syntax(SNIPPET, "python", line_numbers=True), width=40)
@@ -275,9 +339,26 @@ def _(c):
 
 @case("syntax_from_path", width=70)
 def _(c):
-    for name in ["sample.rs", "sample.go", "sample.yaml", "sample.json", "Makefile", "sample.c",
-                 "sample.html", "sample.xml", "sample.css", "sample.sql", "sample.diff", "sample.ini",
-                 "sample.md", "sample.lean", "sample.ts", "sample.js", "sample.toml", "sample.sh"]:
+    for name in [
+        "sample.rs",
+        "sample.go",
+        "sample.yaml",
+        "sample.json",
+        "Makefile",
+        "sample.c",
+        "sample.html",
+        "sample.xml",
+        "sample.css",
+        "sample.sql",
+        "sample.diff",
+        "sample.ini",
+        "sample.md",
+        "sample.lean",
+        "sample.ts",
+        "sample.js",
+        "sample.toml",
+        "sample.sh",
+    ]:
         s = Syntax.from_path(os.path.join(SAMPLES, name), line_numbers=True, line_range=(1, 4))
         c.print(f"{name}:", markup=False)
         c.print(s)
@@ -285,16 +366,39 @@ def _(c):
 
 
 GUESSES = [
-    ("x.py", "import os\n"), ("x.py", None), ("x.json", "{}"), ("x.js", "var x = 1;"),
-    ("x.js", "{% block x %}{{ y }}"), ("page.html", "<!DOCTYPE html>\n<html></html>"),
-    ("page.html", "<?php echo 1; ?>"), ("page.html", "<p>hi</p>"), ("data.xml", "<?xml version='1.0'?><a/>"),
-    ("data.xml", "<a>b</a>"), ("style.css", "a { color: red; }"), ("q.sql", "SELECT 1;"),
-    ("q.sql", "DECLARE @x INT"), ("q.sql", "select {{ ref('a') }}"), ("x.h", "#include <stdio.h>\n"),
-    ("x.h", "@interface Foo\n@end\n"), ("Makefile", "all:\n"), ("x.mk", "A = $(B)\n"),
-    ("x.lean", "import Mathlib\n"), ("x.lean", "import data.nat\n"), ("x.lean", "def x := 1\n"),
-    ("x.rb", "puts 1"), ("x.unknownext", "hello"), (".bashrc", "alias x=y"), ("x.txt", "text"),
-    ("dir.d/file", "x"), ("x.cpp", "using namespace std;"), ("x.yml", "a: 1"), ("x.PY", "x = 1"),
-    ("x.tsx", "let x = 1"), ("x.sh", "#!/bin/bash\n"), ("x.ini", "[a]\nb=c\n"), ("x.diff", "diff x"),
+    ("x.py", "import os\n"),
+    ("x.py", None),
+    ("x.json", "{}"),
+    ("x.js", "var x = 1;"),
+    ("x.js", "{% block x %}{{ y }}"),
+    ("page.html", "<!DOCTYPE html>\n<html></html>"),
+    ("page.html", "<?php echo 1; ?>"),
+    ("page.html", "<p>hi</p>"),
+    ("data.xml", "<?xml version='1.0'?><a/>"),
+    ("data.xml", "<a>b</a>"),
+    ("style.css", "a { color: red; }"),
+    ("q.sql", "SELECT 1;"),
+    ("q.sql", "DECLARE @x INT"),
+    ("q.sql", "select {{ ref('a') }}"),
+    ("x.h", "#include <stdio.h>\n"),
+    ("x.h", "@interface Foo\n@end\n"),
+    ("Makefile", "all:\n"),
+    ("x.mk", "A = $(B)\n"),
+    ("x.lean", "import Mathlib\n"),
+    ("x.lean", "import data.nat\n"),
+    ("x.lean", "def x := 1\n"),
+    ("x.rb", "puts 1"),
+    ("x.unknownext", "hello"),
+    (".bashrc", "alias x=y"),
+    ("x.txt", "text"),
+    ("dir.d/file", "x"),
+    ("x.cpp", "using namespace std;"),
+    ("x.yml", "a: 1"),
+    ("x.PY", "x = 1"),
+    ("x.tsx", "let x = 1"),
+    ("x.sh", "#!/bin/bash\n"),
+    ("x.ini", "[a]\nb=c\n"),
+    ("x.diff", "diff x"),
 ]
 
 

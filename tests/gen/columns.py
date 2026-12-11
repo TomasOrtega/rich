@@ -5,9 +5,32 @@ from rich.padding import Padding
 from rich.table import Table
 from rich.text import Text
 
-WORDS = ["apple", "banana", "cherry", "date", "elderberry", "fig", "grape", "honeydew",
-         "kiwi", "lemon", "mango", "nectarine", "orange", "papaya", "quince", "raspberry",
-         "strawberry", "tangerine", "ugli", "vanilla", "watermelon", "xigua", "yam", "zucchini"]
+WORDS = [
+    "apple",
+    "banana",
+    "cherry",
+    "date",
+    "elderberry",
+    "fig",
+    "grape",
+    "honeydew",
+    "kiwi",
+    "lemon",
+    "mango",
+    "nectarine",
+    "orange",
+    "papaya",
+    "quince",
+    "raspberry",
+    "strawberry",
+    "tangerine",
+    "ugli",
+    "vanilla",
+    "watermelon",
+    "xigua",
+    "yam",
+    "zucchini",
+]
 
 
 @case("columns_bench", width=100, height=40)
@@ -84,8 +107,15 @@ def _(c):
 def _(c):
     t = Table("a", "b", box=box.ROUNDED)
     t.add_row("1", "2")
-    items = ["[bold]markup[/bold]", Text("text object", style="green"), t,
-             Padding("padded", 1, style="on blue"), "plain string", "名前 漢字 wide", "😀😀"]
+    items = [
+        "[bold]markup[/bold]",
+        Text("text object", style="green"),
+        t,
+        Padding("padded", 1, style="on blue"),
+        "plain string",
+        "名前 漢字 wide",
+        "😀😀",
+    ]
     c.print(Columns(items))
     c.print(Columns(items, equal=True))
     c.print(Columns(items, column_first=True, align="center"))
@@ -137,8 +167,22 @@ class Rng:
         return (self.x >> 8) % n
 
 
-FUZZ_WORDS = ["a", "bb", "ccc", "word", "hello", "longerword", "x", "supercalifragilistic", "中文",
-              "日本語テキスト", "[bold]b[/]", "two\nlines", "", "end."]
+FUZZ_WORDS = [
+    "a",
+    "bb",
+    "ccc",
+    "word",
+    "hello",
+    "longerword",
+    "x",
+    "supercalifragilistic",
+    "中文",
+    "日本語テキスト",
+    "[bold]b[/]",
+    "two\nlines",
+    "",
+    "end.",
+]
 FUZZ_PADS = [(0, 1), 0, (1, 2), (0, 1, 0, 2), (0, 2, 0, 0)]
 FUZZ_ALIGN = [None, "left", "center", "right"]
 
@@ -169,6 +213,7 @@ def fuzz_case(seed):
             cols, width = fuzz_columns(r)
             c.print(f"#{i} width={width}")
             c.print(cols, width=width)
+
     return run
 
 

@@ -3,6 +3,7 @@
 
 Usage: compare.py python.json lean.json [startup.txt] > report.md
 """
+
 import json
 import sys
 

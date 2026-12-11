@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Generate Rich/Data/*.lean from an installed copy of Python's rich.
 
-Usage: python scripts/gen_data.py   (run from the repository root, with `rich` importable)
+Usage: uv run python scripts/gen_data.py   (from the repository root)
 
 The tables (Unicode cell widths, color names and palettes, emoji codes, default
 styles, spinners, terminal themes and export templates) are taken verbatim from
 Python's rich (MIT License, Copyright (c) 2020 Will McGugan) so that output
 matches it exactly.
 """
+
 import importlib.metadata
 import os
 import sys
 import unicodedata
 
-import rich
-from rich import _palettes, _spinners, color, default_styles, terminal_theme, _export_format
+from rich import _export_format, _palettes, _spinners, color, default_styles, terminal_theme
 from rich._emoji_codes import EMOJI
 from rich._unicode_data import load as load_cells
 
@@ -35,7 +35,7 @@ def lean_str(s: str) -> str:
         elif ch == "\t":
             out.append("\\t")
         elif o < 0x20 or o == 0x7F:
-            out.append("\\x%02x" % o)
+            out.append(f"\\x{o:02x}")
         elif 0xD800 <= o <= 0xDFFF:
             raise ValueError("surrogate")
         else:
@@ -124,7 +124,9 @@ write(
 styles = "\n".join(f"{k}\t{v}" for k, v in default_styles.DEFAULT_STYLES.items())
 write(
     "DefaultStyles.lean",
-    header(f"Default theme styles ({len(default_styles.DEFAULT_STYLES)} entries), `name<TAB>style` per line.")
+    header(
+        f"Default theme styles ({len(default_styles.DEFAULT_STYLES)} entries), `name<TAB>style` per line."
+    )
     + "namespace Rich.Data\n\n"
     + blob("defaultStylesBlob", styles)
     + "\nend Rich.Data\n",
@@ -141,11 +143,14 @@ for name, spec in _spinners.SPINNERS.items():
     lines.append(f"{name}\t{spec['interval']}\t" + "\x1f".join(frames))
 write(
     "Spinners.lean",
-    header(f"Spinner definitions ({len(_spinners.SPINNERS)} entries), `name<TAB>interval_ms<TAB>frames` per line, frames separated by U+001F.")
+    header(
+        f"Spinner definitions ({len(_spinners.SPINNERS)} entries), `name<TAB>interval_ms<TAB>frames` per line, frames separated by U+001F."
+    )
     + "namespace Rich.Data\n\n"
     + blob("spinnersBlob", "\n".join(lines))
     + "\nend Rich.Data\n",
 )
+
 
 # --- terminal themes -------------------------------------------------------------
 def trip(t):
@@ -153,7 +158,13 @@ def trip(t):
 
 
 themes = []
-for var in ["DEFAULT_TERMINAL_THEME", "MONOKAI", "DIMMED_MONOKAI", "NIGHT_OWLISH", "SVG_EXPORT_THEME"]:
+for var in [
+    "DEFAULT_TERMINAL_THEME",
+    "MONOKAI",
+    "DIMMED_MONOKAI",
+    "NIGHT_OWLISH",
+    "SVG_EXPORT_THEME",
+]:
     th = getattr(terminal_theme, var)
     ansi = ", ".join(trip(th.ansi_colors[i]) for i in range(16))
     themes.append((var, trip(th.background_color), trip(th.foreground_color), ansi))
@@ -162,7 +173,10 @@ txt += "/-- `(name, background, foreground, ansi16)` with RGB triples. -/\n"
 txt += "def terminalThemes : List (String × (Nat × Nat × Nat) × (Nat × Nat × Nat) × List (Nat × Nat × Nat)) := [\n"
 rows = []
 for var, bg, fg, ansi in themes:
-    tr = lambda s: s.replace("⟨", "(").replace("⟩", ")")
+
+    def tr(s):
+        return s.replace("⟨", "(").replace("⟩", ")")
+
     rows.append(f'  ("{var}", {tr(bg)}, {tr(fg)}, [{tr(ansi)}])')
 txt += ",\n".join(rows) + "\n]\n\nend Rich.Data\n"
 write("TerminalThemes.lean", txt)
@@ -170,7 +184,9 @@ write("TerminalThemes.lean", txt)
 # --- export templates -------------------------------------------------------------
 write(
     "ExportFormat.lean",
-    header("HTML and SVG export templates (Python `str.format` placeholders, `{{`/`}}` are literal braces).")
+    header(
+        "HTML and SVG export templates (Python `str.format` placeholders, `{{`/`}}` are literal braces)."
+    )
     + "namespace Rich.Data\n\n"
     + blob("consoleHtmlFormat", _export_format.CONSOLE_HTML_FORMAT)
     + "\n"
@@ -191,8 +207,10 @@ if start is not None:
     ranges.append((start, sys.maxunicode))
 write(
     "Printable.lean",
-    header(f"Code points that are not `str.isprintable()` (Python {sys.version.split()[0]}, "
-           f"Unicode {unicodedata.unidata_version}), as `start,end;` ranges.")
+    header(
+        f"Code points that are not `str.isprintable()` (Python {sys.version.split()[0]}, "
+        f"Unicode {unicodedata.unidata_version}), as `start,end;` ranges."
+    )
     + "namespace Rich.Data\n\n"
     + blob("nonPrintableRanges", ";".join(f"{a},{b}" for a, b in ranges))
     + "\nend Rich.Data\n",

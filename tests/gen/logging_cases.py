@@ -7,6 +7,7 @@ Exceptions logged without rich tracebacks have no Python traceback (`exc_info=(t
 None)`), so their plain text is deterministic. For rich tracebacks, `Traceback.extract` is
 replaced by a function returning an explicit Trace (the Lean record carries the Trace).
 """
+
 import copy
 import logging
 import os
@@ -30,8 +31,15 @@ TS = DT.timestamp()
 TS2 = DT2.timestamp()
 
 
-def prep(trace, show_locals=False, locals_hide_dunder=True, locals_hide_sunder=False,
-         locals_max_length=10, locals_max_string=80, locals_max_depth=None):
+def prep(
+    trace,
+    show_locals=False,
+    locals_hide_dunder=True,
+    locals_hide_sunder=False,
+    locals_max_length=10,
+    locals_max_string=80,
+    locals_max_depth=None,
+):
     for stack in trace.stacks:
         for frame in stack.frames:
             if frame.locals is not None:
@@ -39,30 +47,71 @@ def prep(trace, show_locals=False, locals_hide_dunder=True, locals_hide_sunder=F
                     frame.locals = None
                 else:
                     frame.locals = {
-                        k: pretty.traverse(v, max_length=locals_max_length, max_string=locals_max_string,
-                                           max_depth=locals_max_depth)
+                        k: pretty.traverse(
+                            v,
+                            max_length=locals_max_length,
+                            max_string=locals_max_string,
+                            max_depth=locals_max_depth,
+                        )
                         for k, v in frame.locals.items()
                         if not (locals_hide_dunder and k.startswith("__"))
                         and not (locals_hide_sunder and k.startswith("_"))
                     }
         for sub in stack.exceptions:
-            prep(sub, show_locals, locals_hide_dunder, locals_hide_sunder, locals_max_length,
-                 locals_max_string, locals_max_depth)
+            prep(
+                sub,
+                show_locals,
+                locals_hide_dunder,
+                locals_hide_sunder,
+                locals_max_length,
+                locals_max_string,
+                locals_max_depth,
+            )
     return trace
 
 
 def use_trace(trace):
     """Make `Traceback.from_exception` render `trace`."""
-    def extract(cls, exc_type, exc_value, traceback, *, show_locals=False, locals_max_length=10,
-                locals_max_string=80, locals_max_depth=None, locals_hide_dunder=True,
-                locals_hide_sunder=False, _visited_exceptions=None):
-        return prep(copy.deepcopy(trace), show_locals, locals_hide_dunder, locals_hide_sunder,
-                    locals_max_length, locals_max_string, locals_max_depth)
+
+    def extract(
+        cls,
+        exc_type,
+        exc_value,
+        traceback,
+        *,
+        show_locals=False,
+        locals_max_length=10,
+        locals_max_string=80,
+        locals_max_depth=None,
+        locals_hide_dunder=True,
+        locals_hide_sunder=False,
+        _visited_exceptions=None,
+    ):
+        return prep(
+            copy.deepcopy(trace),
+            show_locals,
+            locals_hide_dunder,
+            locals_hide_sunder,
+            locals_max_length,
+            locals_max_string,
+            locals_max_depth,
+        )
+
     Traceback.extract = classmethod(extract)
 
 
-def record(msg, level=logging.INFO, args=(), name="app", pathname="/srv/app/main.py", lineno=42,
-           exc_info=None, created=TS, sinfo=None, **extra):
+def record(
+    msg,
+    level=logging.INFO,
+    args=(),
+    name="app",
+    pathname="/srv/app/main.py",
+    lineno=42,
+    exc_info=None,
+    created=TS,
+    sinfo=None,
+    **extra,
+):
     r = logging.LogRecord(name, level, pathname, lineno, msg, args, exc_info, sinfo=sinfo)
     r.created = created
     for k, v in extra.items():
@@ -82,30 +131,72 @@ def exc(value, cause=None, context=None, notes=()):
 
 # --- LogRender ---------------------------------------------------------------------------
 
+
 @case("log_render_basic", width=80)
 def _(c):
     lr = LogRender()
-    c.print(lr(c, [Text("Server starting")], log_time=DT, path="main.py", line_no=10, link_path="/srv/main.py"))
-    c.print(lr(c, [Text("Same second")], log_time=DT, path="main.py", line_no=11, link_path="/srv/main.py"))
-    c.print(lr(c, [Text("Next second"), Text("second renderable")], log_time=DT2, path="main.py", line_no=12))
+    c.print(
+        lr(
+            c,
+            [Text("Server starting")],
+            log_time=DT,
+            path="main.py",
+            line_no=10,
+            link_path="/srv/main.py",
+        )
+    )
+    c.print(
+        lr(
+            c,
+            [Text("Same second")],
+            log_time=DT,
+            path="main.py",
+            line_no=11,
+            link_path="/srv/main.py",
+        )
+    )
+    c.print(
+        lr(
+            c,
+            [Text("Next second"), Text("second renderable")],
+            log_time=DT2,
+            path="main.py",
+            line_no=12,
+        )
+    )
 
 
 @case("log_render_options", width=60)
 def _(c):
-    lr = LogRender(show_time=True, show_level=True, show_path=True, omit_repeated_times=False, level_width=6)
+    lr = LogRender(
+        show_time=True, show_level=True, show_path=True, omit_repeated_times=False, level_width=6
+    )
     c.print(lr(c, [Text("level as str")], log_time=DT, level="[bold]INFO", path="a.py"))
-    c.print(lr(c, [Text("level as Text")], log_time=DT, level=Text("WARN", style="yellow"), path="a.py", line_no=0))
+    c.print(
+        lr(
+            c,
+            [Text("level as Text")],
+            log_time=DT,
+            level=Text("WARN", style="yellow"),
+            path="a.py",
+            line_no=0,
+        )
+    )
     c.print(lr(c, [Text("time format override " * 3)], log_time=DT, time_format="%H:%M", path=""))
     lr2 = LogRender(show_time=False, show_level=False, show_path=False)
     c.print(lr2(c, ["[i]markup string[/i]"], log_time=DT, path="ignored.py", line_no=3))
-    lr3 = LogRender(time_format=lambda dt: Text(dt.strftime("%Y/%m/%d"), style="bold magenta"), level_width=None,
-                    show_level=True)
+    lr3 = LogRender(
+        time_format=lambda dt: Text(dt.strftime("%Y/%m/%d"), style="bold magenta"),
+        level_width=None,
+        show_level=True,
+    )
     c.print(lr3(c, [Text("callable time")], log_time=DT, level="DEBUG"))
     c.print(lr3(c, [Text("callable time again")], log_time=DT2, level="DEBUG"))
     c.print(lr3(c, [Text("empty format falls back")], log_time=DT2, time_format="", level="X"))
 
 
 # --- RichHandler -------------------------------------------------------------------------
+
 
 @case("logging_handler_levels", width=100)
 def _(c):
@@ -147,7 +238,9 @@ def _(c):
     h = RichHandler(console=c, omit_repeated_times=False, log_time_format="%H:%M:%S")
     h.handle(record("time format one"))
     h.handle(record("time format two"))
-    h2 = RichHandler(console=c, log_time_format=lambda dt: Text(dt.strftime("%d %b %Y"), style="green"))
+    h2 = RichHandler(
+        console=c, log_time_format=lambda dt: Text(dt.strftime("%d %b %Y"), style="green")
+    )
     h2.handle(record("callable time format"))
     h2.handle(record("repeated callable time"))
 
@@ -156,16 +249,23 @@ def _(c):
 def _(c):
     h = RichHandler(console=c)
     h.handle(record("%s has %d items (%.2f%%)", args=("cart", 3, 12.5)))
-    h.handle(record("repr %r, padded [%5s] [%-5s] [%05d] [%+d] %x %X %#o %e %g %c", args=(
-        "q", "ab", "cd", 42, 7, 255, 255, 8, 12345.678, 0.0001, 65)))
+    h.handle(
+        record(
+            "repr %r, padded [%5s] [%-5s] [%05d] [%+d] %x %X %#o %e %g %c",
+            args=("q", "ab", "cd", 42, 7, 255, 255, 8, 12345.678, 0.0001, 65),
+        )
+    )
     h.handle(record("no args keeps %d literally"))
 
 
 @case("logging_handler_formatter", width=100)
 def _(c):
     h = RichHandler(console=c)
-    h.setFormatter(logging.Formatter("%(name)s | %(levelname)-8s | %(module)s:%(lineno)d | %(message)s",
-                                     datefmt="[%X]"))
+    h.setFormatter(
+        logging.Formatter(
+            "%(name)s | %(levelname)-8s | %(module)s:%(lineno)d | %(message)s", datefmt="[%X]"
+        )
+    )
     h.handle(record("with a formatter", name="svc.db", pathname="/srv/app/db.py", lineno=7))
     h.handle(record("and the datefmt", name="svc.db", created=TS2))
     h2 = RichHandler(console=c)
@@ -177,41 +277,80 @@ def _(c):
 def _(c):
     h = RichHandler(console=c)
     h.handle(record("simple failure", level=logging.ERROR, exc_info=exc(ValueError("boom"))))
-    h.handle(record("chained", level=logging.ERROR, exc_info=exc(
-        KeyError("k"), context=exc(RuntimeError("second"), cause=ValueError("first"))[1], notes=["a note"])))
+    h.handle(
+        record(
+            "chained",
+            level=logging.ERROR,
+            exc_info=exc(
+                KeyError("k"),
+                context=exc(RuntimeError("second"), cause=ValueError("first"))[1],
+                notes=["a note"],
+            ),
+        )
+    )
     h.handle(record("no value", level=logging.ERROR, exc_info=exc(StopIteration())))
-    h.handle(record("stack info", sinfo="Stack (most recent call last):\n  File \"x.py\", line 1, in <module>"))
+    h.handle(
+        record(
+            "stack info", sinfo='Stack (most recent call last):\n  File "x.py", line 1, in <module>'
+        )
+    )
 
 
 @case("logging_handler_exc_group_plain", width=100)
 def _(c):
     h = RichHandler(console=c)
-    g = ExceptionGroup("many", [ValueError("x"), ExceptionGroup("inner", [TypeError("y")]), OSError("z")])
+    g = ExceptionGroup(
+        "many", [ValueError("x"), ExceptionGroup("inner", [TypeError("y")]), OSError("z")]
+    )
     h.handle(record("group", level=logging.ERROR, exc_info=(type(g), g, None)))
 
 
-TRACE = Trace([Stack("ValueError", "result too large: 4.0", frames=[
-    Frame(APP, 37, "<module>"),
-    Frame(APP, 21, "main", locals={"argv": ["app"], "result": 4.0, "_x": 1},
-          last_instruction=((21, 8), (21, 58))),
-])])
+TRACE = Trace(
+    [
+        Stack(
+            "ValueError",
+            "result too large: 4.0",
+            frames=[
+                Frame(APP, 37, "<module>"),
+                Frame(
+                    APP,
+                    21,
+                    "main",
+                    locals={"argv": ["app"], "result": 4.0, "_x": 1},
+                    last_instruction=((21, 8), (21, 58)),
+                ),
+            ],
+        )
+    ]
+)
 
 
 @case("logging_handler_rich_traceback", width=100)
 def _(c):
     use_trace(TRACE)
     h = RichHandler(console=c, rich_tracebacks=True)
-    h.handle(record("it failed %s", args=("badly",), level=logging.ERROR, exc_info=exc(ValueError("x"))))
+    h.handle(
+        record("it failed %s", args=("badly",), level=logging.ERROR, exc_info=exc(ValueError("x")))
+    )
     h.handle(record("no exception, no traceback"))
 
 
 @case("logging_handler_rich_traceback_options", width=100)
 def _(c):
     use_trace(TRACE)
-    h = RichHandler(console=c, rich_tracebacks=True, tracebacks_width=70, tracebacks_code_width=40,
-                    tracebacks_extra_lines=1, tracebacks_theme="monokai", tracebacks_word_wrap=False,
-                    tracebacks_show_locals=True, tracebacks_max_frames=4, locals_max_length=1,
-                    locals_max_string=3)
+    h = RichHandler(
+        console=c,
+        rich_tracebacks=True,
+        tracebacks_width=70,
+        tracebacks_code_width=40,
+        tracebacks_extra_lines=1,
+        tracebacks_theme="monokai",
+        tracebacks_word_wrap=False,
+        tracebacks_show_locals=True,
+        tracebacks_max_frames=4,
+        locals_max_length=1,
+        locals_max_string=3,
+    )
     h.setFormatter(logging.Formatter("%(levelname)s %(message)s", datefmt="%H:%M"))
     h.handle(record("formatted %d", args=(1,), level=logging.ERROR, exc_info=exc(ValueError("x"))))
 
@@ -226,8 +365,13 @@ def _(c):
 @case("logging_handler_narrow", width=40)
 def _(c):
     h = RichHandler(console=c)
-    h.handle(record("a long log message that has to wrap over several lines because the console is narrow",
-                    pathname="/a/very/long/path/to/some_module_name.py", lineno=1234))
+    h.handle(
+        record(
+            "a long log message that has to wrap over several lines because the console is narrow",
+            pathname="/a/very/long/path/to/some_module_name.py",
+            lineno=1234,
+        )
+    )
     h.handle(record("x" * 70))
 
 
@@ -241,6 +385,7 @@ def _(c):
 
 # --- Logger ------------------------------------------------------------------------------
 
+
 def fixed_records(pathname="app.py", lineno=7):
     old = logging.getLogRecordFactory()
 
@@ -250,6 +395,7 @@ def fixed_records(pathname="app.py", lineno=7):
         r.pathname = pathname
         r.lineno = lineno
         return r
+
     logging.setLogRecordFactory(factory)
 
 

@@ -1,4 +1,5 @@
 """Parity cases for rich.prompt (Lean: tests/Parity/Prompt.lean)."""
+
 import io
 
 from harness import case, main
@@ -21,18 +22,44 @@ def _(c):
 def _(c):
     show(c, Prompt.ask("Name", console=c, default="Paul", stream=io.StringIO("")))
     show(c, Prompt.ask("Name", console=c, default="Paul", stream=io.StringIO("\n")))
-    show(c, Prompt.ask("Name", console=c, default="Paul", show_default=False, stream=io.StringIO("")))
+    show(
+        c, Prompt.ask("Name", console=c, default="Paul", show_default=False, stream=io.StringIO(""))
+    )
     show(c, Prompt.ask("Name", console=c, stream=io.StringIO("")))
 
 
 @case("prompt_choices", width=60)
 def _(c):
-    show(c, Prompt.ask("Pick a colour", console=c, choices=["red", "green", "blue"],
-                       stream=io.StringIO("purple\nGREEN\n green \n")))
-    show(c, Prompt.ask("Pick", console=c, choices=["red", "Green"], case_sensitive=False,
-                       stream=io.StringIO("GREEN\n")))
-    show(c, Prompt.ask("Pick", console=c, choices=["a", "b"], show_choices=False, default="a",
-                       stream=io.StringIO("c\n\n")))
+    show(
+        c,
+        Prompt.ask(
+            "Pick a colour",
+            console=c,
+            choices=["red", "green", "blue"],
+            stream=io.StringIO("purple\nGREEN\n green \n"),
+        ),
+    )
+    show(
+        c,
+        Prompt.ask(
+            "Pick",
+            console=c,
+            choices=["red", "Green"],
+            case_sensitive=False,
+            stream=io.StringIO("GREEN\n"),
+        ),
+    )
+    show(
+        c,
+        Prompt.ask(
+            "Pick",
+            console=c,
+            choices=["a", "b"],
+            show_choices=False,
+            default="a",
+            stream=io.StringIO("c\n\n"),
+        ),
+    )
     show(c, Prompt.ask("Pick", console=c, choices=["a", "b"], default="b", stream=io.StringIO("")))
 
 
@@ -50,7 +77,18 @@ def _(c):
 def _(c):
     show(c, FloatPrompt.ask("Ratio", console=c, stream=io.StringIO("x\n1e3\n")))
     show(c, FloatPrompt.ask("Ratio", console=c, default=1.5, stream=io.StringIO("")))
-    for s in ["  .5", "5.", "-inf", "NaN", "1_0.2_5", "0.1", "1e-400", "1e400", "infinity", "1e5_0"]:
+    for s in [
+        "  .5",
+        "5.",
+        "-inf",
+        "NaN",
+        "1_0.2_5",
+        "0.1",
+        "1e-400",
+        "1e400",
+        "infinity",
+        "1e5_0",
+    ]:
         show(c, FloatPrompt.ask("F", console=c, stream=io.StringIO(s + "\n")))
     show(c, FloatPrompt.ask("F", console=c, stream=io.StringIO("1._5\n._5\n.\n7\n")))
 
@@ -61,9 +99,23 @@ def _(c):
     show(c, Confirm.ask("Continue?", console=c, default=True, stream=io.StringIO("")))
     show(c, Confirm.ask("Continue?", console=c, default=False, stream=io.StringIO("")))
     show(c, Confirm.ask("Continue?", console=c, default=False, stream=io.StringIO(" n \n")))
-    show(c, Confirm.ask("Continue?", console=c, show_choices=False, show_default=False, default=True,
-                        stream=io.StringIO("yes\nN\n")))
-    show(c, Confirm.ask("Seguir?", console=c, choices=["s", "n"], default=True, stream=io.StringIO("y\nS\n")))
+    show(
+        c,
+        Confirm.ask(
+            "Continue?",
+            console=c,
+            show_choices=False,
+            show_default=False,
+            default=True,
+            stream=io.StringIO("yes\nN\n"),
+        ),
+    )
+    show(
+        c,
+        Confirm.ask(
+            "Seguir?", console=c, choices=["s", "n"], default=True, stream=io.StringIO("y\nS\n")
+        ),
+    )
 
 
 class EvenPrompt(IntPrompt):

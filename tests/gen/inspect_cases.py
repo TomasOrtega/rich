@@ -6,6 +6,7 @@ The Lean side describes each object as an `InspectObject` (title, kind, value, d
 attributes `dir()`/`getattr` give). `python inspect_cases.py --lean` prints those descriptions
 for the objects below; they are pasted into tests/Parity/Inspect.lean.
 """
+
 import inspect as pyinspect
 import re
 import sys
@@ -38,7 +39,7 @@ class Point:
         """Distance from the origin."""
         return 0.0
 
-    def scale(self, factor: float = 1.0, *, inplace: bool = False) -> "Point":
+    def scale(self, factor: float = 1.0, *, inplace: bool = False) -> "Point":  # noqa: UP037 (inspect shows the string)
         """Scale the point.
 
         Returns a new point unless inplace is set.
@@ -65,6 +66,7 @@ class Point:
 
 class Weird:
     """A callable without a signature."""
+
     __signature__ = "bad"
 
     def __call__(self):
@@ -197,6 +199,7 @@ def _(c):
 
 # --- Lean descriptions -------------------------------------------------------------------
 
+
 def lean_str(s):
     s = re.sub(" at 0x[0-9a-f]+", " at 0x0", s)  # addresses (only in reprs that are never shown)
     out = []
@@ -211,7 +214,7 @@ def lean_str(s):
         elif ch == "\t":
             out.append("\\t")
         elif o < 32 or o == 127:
-            out.append("\\x%02x" % o)
+            out.append(f"\\x{o:02x}")
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'
@@ -233,7 +236,11 @@ def lean_value(v):
     if isinstance(v, tuple):
         return ".tuple #[" + ", ".join(lean_value(x) for x in v) + "]"
     if isinstance(v, dict):
-        return ".dict #[" + ", ".join(f"({lean_value(k)}, {lean_value(x)})" for k, x in v.items()) + "]"
+        return (
+            ".dict #["
+            + ", ".join(f"({lean_value(k)}, {lean_value(x)})" for k, x in v.items())
+            + "]"
+        )
     return f".raw {lean_str(repr(v))}"
 
 
@@ -245,7 +252,7 @@ def raw_doc(obj):
     if doc is None:
         try:
             doc = pyinspect._finddoc(obj)
-        except (AttributeError, TypeError):
+        except AttributeError, TypeError:
             return None
     return doc if isinstance(doc, str) else None
 
@@ -267,16 +274,24 @@ def lean_callable(obj, qualname=""):
         kind = ".asyncFunction"
     else:
         kind = ".function"
-    return (f"{{ signature := {sig}, kind := {kind}, doc := {lean_opt_str(raw_doc(obj))}, "
-            f"repr := {lean_str(repr(obj))}, qualname := {lean_str(qualname)} }}")
+    return (
+        f"{{ signature := {sig}, kind := {kind}, doc := {lean_opt_str(raw_doc(obj))}, "
+        f"repr := {lean_str(repr(obj))}, qualname := {lean_str(qualname)} }}"
+    )
 
 
 def lean_object(name, obj, full=True):
-    title = str(obj) if pyinspect.isclass(obj) or callable(obj) or pyinspect.ismodule(obj) else str(type(obj))
+    title = (
+        str(obj)
+        if pyinspect.isclass(obj) or callable(obj) or pyinspect.ismodule(obj)
+        else str(type(obj))
+    )
     lines = [f"def {name} : InspectObject := {{", f"  title := {lean_str(title)}"]
     if callable(obj):
         qualname = getattr(obj, "__qualname__", "")
-        lines.append(f"  callable := some {lean_callable(obj, qualname if isinstance(qualname, str) else '')}")
+        lines.append(
+            f"  callable := some {lean_callable(obj, qualname if isinstance(qualname, str) else '')}"
+        )
     if pyinspect.ismodule(obj):
         lines.append("  isModule := true")
     if not (pyinspect.isclass(obj) or callable(obj) or pyinspect.ismodule(obj)):

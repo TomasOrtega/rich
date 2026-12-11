@@ -39,6 +39,15 @@ lean_exe «rich-bench» where
 lean_exe «rich-hello» where
   root := `bench.Hello
 
+/-- The documentation examples (docs/gallery.md). -/
+lean_lib DocsExamples where
+  srcDir := "."
+  globs := #[.submodules `examples.docs]
+
+/-- Render the documentation examples to SVG: `lake exe rich-docs-screens [DIR]`. -/
+lean_exe «rich-docs-screens» where
+  root := `examples.DocsScreens
+
 /-- The tour from docs/guide.md: `lake exe rich-tour`. -/
 lean_exe «rich-tour» where
   root := `examples.Tour
