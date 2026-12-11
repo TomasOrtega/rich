@@ -15,6 +15,7 @@ myst_heading_anchors = 3
 # The same look as Python rich's documentation.
 html_theme = "sphinx_rtd_theme"
 html_title = "rich for Lean 4"
+templates_path = ["_templates"]
 html_static_path = ["_static"]
 html_css_files = [
     "https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/fira_code.min.css",

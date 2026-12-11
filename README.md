@@ -3,11 +3,7 @@
 [![CI](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml/badge.svg)](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml)
 [![Docs](https://github.com/TomasOrtega/rich/actions/workflows/docs.yml/badge.svg)](https://tomasortega.net/rich/)
 [![Lean v4.33.0-rc2](https://img.shields.io/badge/Lean-v4.33.0--rc2-0f4c81)](lean-toolchain)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Output identical to rich 15.0.0](https://img.shields.io/badge/output-identical%20to%20rich%2015.0.0-brightgreen)](docs/fidelity.md)
-[![679 parity tests passing](https://img.shields.io/badge/parity%20tests-679%20passing-brightgreen)](docs/fidelity.md)
-[![2.2x to 8x faster than Python rich](https://img.shields.io/badge/vs%20Python%20rich-2.2%C3%97%E2%80%938%C3%97%20faster-orange)](docs/performance.md)
-[![No dependencies](https://img.shields.io/badge/dependencies-none-lightgrey)](lakefile.lean)
+[![License](https://img.shields.io/github/license/TomasOrtega/rich)](LICENSE)
 
 Rich text and beautiful formatting in the terminal, for Lean 4. A port of Python's
 [rich](https://github.com/Textualize/rich) that writes the same bytes and runs several times

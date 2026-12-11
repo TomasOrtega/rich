@@ -1,0 +1,10 @@
+{#- The home page's heading is the site's name, so its tab shows the name once instead of
+    "rich for Lean 4 — rich for Lean 4". -#}
+{%- extends "!layout.html" %}
+{%- block htmltitle %}
+  {%- if pagename == root_doc %}
+  <title>{{ docstitle|striptags|e }}</title>
+  {%- else %}
+  {{ super() }}
+  {%- endif %}
+{%- endblock %}
