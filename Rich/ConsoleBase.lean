@@ -91,10 +91,15 @@ for any renderables the hook adds); the print's `style` is applied to each retur
 afterwards, as rich applies it to each renderable. -/
 abbrev RenderHook := ConsoleOptions → Array (Array Segment) → IO (Array (Array Segment))
 
-/-- Mutable console state. -/
-structure ConsoleState where
+/-- Output buffered by one thread (rich `ConsoleThreadLocals`). -/
+structure ConsoleBufferState where
   buffer : Array Segment := #[]
   bufferIndex : Nat := 0
+
+/-- Mutable console state. -/
+structure ConsoleState where
+  /-- Capture and buffer contexts belong to the thread that entered them. -/
+  threadBuffers : Std.HashMap UInt64 ConsoleBufferState := {}
   recordBuffer : Array Segment := #[]
   themeStack : ThemeStack := default
   isAltScreen : Bool := false

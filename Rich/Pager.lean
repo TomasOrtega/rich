@@ -115,9 +115,7 @@ def withPagerUsing (c : Console) (act : IO α) (pager : Pager := SystemPager) (s
   let result ← try act catch e =>
     c.exitBuffer
     throw e
-  let st ← c.state.get
-  let buffer := st.buffer
-  c.state.modify fun s => { s with buffer := #[] }
+  let buffer ← c.takeBuffer
   let segs := if !styles then Segment.stripStyles buffer else if !links then Segment.stripLinks buffer else buffer
   let content := c.renderBuffer segs
   try pager.display content finally c.exitBuffer
