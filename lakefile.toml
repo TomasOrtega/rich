@@ -1,0 +1,12 @@
+name = "rich"
+version = "0.1.0"
+description = "Rich text and beautiful formatting in the terminal, for Lean 4 (inspired by Python's rich)"
+keywords = ["terminal", "ansi", "color", "formatting", "cli"]
+defaultTargets = ["Rich"]
+
+[[lean_lib]]
+name = "Rich"
+
+[[lean_exe]]
+name = "rich-demo"
+root = "examples.Demo"
