@@ -1,0 +1,17 @@
+╭───────────────── [3mT[0m ──────────────────╮
+│ [1;31mHello[0m ]8;id=14401630;https://x.y\world]8;;\ 😃                       │
+╰──────────────────────────────────────╯
+[4;48;2;16;32;48mstyled[0m [2;7mtext[0m
+
+╭───────────────── [italic]T[/italic] 
+──────────────────╮
+│ [bold color(1)]Hello[/bold color(1)] 
+[link https://x.y]world[none][/link 
+https://x.y] 😃                       
+│[/none]
+[none]╰─────────────────────────────────
+─────╯[/none]
+[underline on #102030]styled[/underline 
+on #102030] [dim reverse]text[/dim 
+reverse]
+

@@ -1,0 +1,137 @@
++-------------+
+| 1   | one   |
+| 22  | two   |
+|     | lines |
+| 333 | three |
++-------------+
+[2;3m     ASCII     [0m
++-----+-------+
+| 1   | one   |
+| 22  | two   |
+|     | lines |
+| 333 | three |
++-----+-------+
+[2;3m    ASCII2     [0m
++-----+-------+
+| 1   | one   |
+| 22  | two   |
+|     | lines |
+| 333 | three |
++-----+-------+
+[2;3mASCII_DOUBLE_HE[0m
+[2;3m      AD       [0m
+┌─────┬───────┐
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+[2;3m    SQUARE     [0m
+┌─────┬───────┐
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+[2;3mSQUARE_DOUBLE_H[0m
+[2;3m      EAD      [0m
+      ╷        
+  1   │ one    
+  22  │ two    
+      │ lines  
+  333 │ three  
+      ╵        
+[2;3m    MINIMAL    [0m
+      ╷        
+  1   │ one    
+  22  │ two    
+      │ lines  
+  333 │ three  
+      ╵        
+[2;3mMINIMAL_HEAVY_H[0m
+[2;3m      EAD      [0m
+      ╷        
+  1   │ one    
+  22  │ two    
+      │ lines  
+  333 │ three  
+      ╵        
+[2;3mMINIMAL_DOUBLE_[0m
+[2;3m     HEAD      [0m
+               
+  1     one    
+  22    two    
+        lines  
+  333   three  
+               
+[2;3m    SIMPLE     [0m
+               
+  1     one    
+  22    two    
+        lines  
+  333   three  
+               
+[2;3m  SIMPLE_HEAD  [0m
+               
+  1     one    
+  22    two    
+        lines  
+  333   three  
+               
+[2;3m SIMPLE_HEAVY  [0m
+ ───────────── 
+  1     one    
+  22    two    
+        lines  
+  333   three  
+ ───────────── 
+[2;3m  HORIZONTALS  [0m
+╭─────┬───────╮
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+╰─────┴───────╯
+[2;3m    ROUNDED    [0m
+┏━━━━━┳━━━━━━━┓
+┃ 1   ┃ one   ┃
+┃ 22  ┃ two   ┃
+┃     ┃ lines ┃
+┃ 333 ┃ three ┃
+┗━━━━━┻━━━━━━━┛
+[2;3m     HEAVY     [0m
+┏━━━━━┯━━━━━━━┓
+┃ 1   │ one   ┃
+┃ 22  │ two   ┃
+┃     │ lines ┃
+┃ 333 │ three ┃
+┗━━━━━┷━━━━━━━┛
+[2;3m  HEAVY_EDGE   [0m
+┌─────┬───────┐
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+[2;3m  HEAVY_HEAD   [0m
+╔═════╦═══════╗
+║ 1   ║ one   ║
+║ 22  ║ two   ║
+║     ║ lines ║
+║ 333 ║ three ║
+╚═════╩═══════╝
+[2;3m    DOUBLE     [0m
+╔═════╤═══════╗
+║ 1   │ one   ║
+║ 22  │ two   ║
+║     │ lines ║
+║ 333 │ three ║
+╚═════╧═══════╝
+[2;3m  DOUBLE_EDGE  [0m
+               
+| 1   | one   |
+| 22  | two   |
+|     | lines |
+| 333 | three |
+               
+[2;3m   MARKDOWN    [0m

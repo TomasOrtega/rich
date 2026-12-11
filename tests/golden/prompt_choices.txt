@@ -1,0 +1,8 @@
+Pick a colour [1;35m[red/green/blue][0m: [31mPlease select one of the available options[0m
+Pick a colour [1;35m[red/green/blue][0m: [31mPlease select one of the available options[0m
+Pick a colour [1;35m[red/green/blue][0m: 'green'
+Pick [1;35m[red/Green][0m: 'Green'
+Pick [1;36m(a)[0m: [31mPlease select one of the available options[0m
+Pick [1;36m(a)[0m: [31mPlease select one of the available options[0m
+Pick [1;36m(a)[0m: 'a'
+Pick [1;35m[a/b][0m [1;36m(b)[0m: 'b'

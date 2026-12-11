@@ -1,0 +1,41 @@
+[1;31mHello[0m [3mWorld[0m [4munder[0m [9mstrike[0m [53mover[0m
+[34;47mcolors[0m [38;5;200m256[0m [38;2;255;136;0mtruecolor[0m [39;49mdefault[0m
+[2mdim[0m [2;31mdim red[0m [7mreverse[0m [7;32;40mrev2[0m [2;7mdr[0m
+[35m╭─[0m[35m───────────────────[0m[35m Title [0m[35m────────────────────[0m[35m─╮[0m
+[35m│[0m Panel [1mcontent[0m                                  [35m│[0m
+[35m╰────────────────────────────────────────────────╯[0m
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #800000; text-decoration-color: #800000; font-weight: bold}
+.r2 {font-style: italic}
+.r3 {text-decoration: underline}
+.r4 {text-decoration: line-through}
+.r5 {text-decoration: overline}
+.r6 {color: #000080; text-decoration-color: #000080; background-color: #c0c0c0}
+.r7 {color: #ff00d7; text-decoration-color: #ff00d7}
+.r8 {color: #ff8800; text-decoration-color: #ff8800}
+.r9 {color: #000000; text-decoration-color: #000000; background-color: #ffffff}
+.r10 {color: #7f7f7f; text-decoration-color: #7f7f7f}
+.r11 {color: #bf7f7f; text-decoration-color: #bf7f7f}
+.r13 {color: #000000; text-decoration-color: #000000; background-color: #008000}
+.r14 {color: #800080; text-decoration-color: #800080}
+.r15 {font-weight: bold}
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span class="r1">Hello</span> <span class="r2">World</span> <span class="r3">under</span> <span class="r4">strike</span> <span class="r5">over</span>
+<span class="r6">colors</span> <span class="r7">256</span> <span class="r8">truecolor</span> <span class="r9">default</span>
+<span class="r10">dim</span> <span class="r11">dim red</span> <span class="r12">reverse</span> <span class="r13">rev2</span> <span class="r10">dr</span>
+<span class="r14">╭──────────────────── Title ─────────────────────╮</span>
+<span class="r14">│</span> Panel <span class="r15">content</span>                                  <span class="r14">│</span>
+<span class="r14">╰────────────────────────────────────────────────╯</span>
+</code></pre>
+</body>
+</html>

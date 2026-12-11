@@ -1,0 +1,13 @@
+╭────────────────────────────╮
+│ This is a long line of     │
+│ text that should wrap      │
+│ inside the panel nicely    │
+╰────────────────────────────╯
+╭────────────────────────────╮
+│ This is a long line of     │
+│ text that should wrap      │
+│ inside the panel nicely    │
+╰────────────────────────────╯
+╭────────────────────────────╮
+│ No wrap text that is too … │
+╰────────────────────────────╯

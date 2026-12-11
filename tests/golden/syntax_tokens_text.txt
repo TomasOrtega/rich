@@ -1,0 +1,1 @@
+Token.Text 'Plain text is not highlighted.\n\tTabs and  spaces stay.\n'

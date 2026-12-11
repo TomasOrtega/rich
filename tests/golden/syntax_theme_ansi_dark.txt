@@ -1,0 +1,8 @@
+  [2m1 [0m[94mdef[0m[90m [0m[92mfib[0m(n: [96mint[0m) -> [96mint[0m:
+  [2m2 [0m[90m    [0m[33m"""Return the n-th Fibonacci number."""[0m
+  [2m3 [0m    [94mif[0m n < [94m2[0m:  [2m# base case[0m
+  [2m4 [0m        [94mreturn[0m n
+  [2m5 [0m    [94mreturn[0m fib(n - [94m1[0m) + fib(n - [94m2[0m)
+  [2m6 [0m
+  [2m7 [0m[96mprint[0m([fib(i) [94mfor[0m i [95min[0m [96mrange[0m([94m10[0m)], [33m'[0m[33mdone[0m[33m'[0m, [94m0x1F[0m, [94m3.5[0m)
+  [2m8 [0m

@@ -1,0 +1,23 @@
+{
+  "name": "rich",
+  "version": 15,
+  "pi": 3.14159,
+  "ok": true,
+  "no": false,
+  "nothing": null,
+  "list": [
+    1,
+    2,
+    {
+      "k": "v"
+    }
+  ],
+  "nested": {
+    "a": {
+      "b": {
+        "c": []
+      }
+    }
+  },
+  "empty": {}
+}

@@ -1,0 +1,5 @@
+fig       elderberry date      cherry     banana   apple 
+nectarine mango      lemon     kiwi       honeydew grape 
+tangerine strawberry raspberry quince     papaya   orange
+zucchini  yam        xigua     watermelon vanilla  ugli  
+elderberry         date     cherry      banana      apple   

@@ -1,0 +1,28 @@
+[1;31mHello[0m [3mWorld[0m [4munder[0m [9mstrike[0m [53mover[0m
+[34;47mcolors[0m [38;5;200m256[0m [38;2;255;136;0mtruecolor[0m [39;49mdefault[0m
+[2mdim[0m [2;31mdim red[0m [7mreverse[0m [7;32;40mrev2[0m [2;7mdr[0m
+[35m╭─[0m[35m───────────────────[0m[35m Title [0m[35m────────────────────[0m[35m─╮[0m
+[35m│[0m Panel [1mcontent[0m                                  [35m│[0m
+[35m╰────────────────────────────────────────────────╯[0m
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span style="color: #800000; text-decoration-color: #800000; font-weight: bold">Hello</span> <span style="font-style: italic">World</span> <span style="text-decoration: underline">under</span> <span style="text-decoration: line-through">strike</span> <span style="text-decoration: overline">over</span>
+<span style="color: #000080; text-decoration-color: #000080; background-color: #c0c0c0">colors</span> <span style="color: #ff00d7; text-decoration-color: #ff00d7">256</span> <span style="color: #ff8800; text-decoration-color: #ff8800">truecolor</span> <span style="color: #000000; text-decoration-color: #000000; background-color: #ffffff">default</span>
+<span style="color: #7f7f7f; text-decoration-color: #7f7f7f">dim</span> <span style="color: #bf7f7f; text-decoration-color: #bf7f7f">dim red</span> reverse <span style="color: #000000; text-decoration-color: #000000; background-color: #008000">rev2</span> <span style="color: #7f7f7f; text-decoration-color: #7f7f7f">dr</span>
+<span style="color: #800080; text-decoration-color: #800080">╭──────────────────── Title ─────────────────────╮</span>
+<span style="color: #800080; text-decoration-color: #800080">│</span> Panel <span style="font-weight: bold">content</span>                                  <span style="color: #800080; text-decoration-color: #800080">│</span>
+<span style="color: #800080; text-decoration-color: #800080">╰────────────────────────────────────────────────╯</span>
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<emoji 'vampire'>
+🧛️
+hi 👋 :not_an_emoji: ❤︎
+No emoji called 'not_an_emoji'
+No emoji called "it's"
+😄⭐

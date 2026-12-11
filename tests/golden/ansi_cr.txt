@@ -1,0 +1,10 @@
+def
+def
+progress [1m100%[0m
+progress [bold]100%[/bold]
+after cr
+after cr
+
+
+
+

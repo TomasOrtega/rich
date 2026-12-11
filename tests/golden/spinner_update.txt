@@ -1,0 +1,9 @@
+⠋ before
+⠦ before
+[35m⠧[0m after [3mupdate[0m
+[35m⠙[0m after [3mupdate[0m
+[35m⠹[0m after [3mupdate[0m
+[35m⠏[0m after [3mupdate[0m
+[35m⠸[0m [32mtext object[0m
+[35m⠧[0m [32mtext object[0m
+[35m⠙[0m [32mtext object[0m

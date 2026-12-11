@@ -1,0 +1,91 @@
+[3mTitle left justified with some words                        [0m
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mReleased    [0m[1m [0m┃[1m [0m[1mTitle                   [0m[1m [0m┃[1m [0m[1m    Box Office[0m[1m [0m┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│[36m [0m[36mDec 20, 2019[0m[36m [0m│[35m [0m[35mStar Wars: The Rise of  [0m[35m [0m│[32m [0m[32m  $952,110,690[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mSkywalker               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mMay 25, 2018[0m[36m [0m│[35m [0m[35mSolo: A Star Wars Story [0m[35m [0m│[32m [0m[32m  $393,151,347[0m[32m [0m│
+│[36m [0m[36mDec 15, 2017[0m[36m [0m│[35m [0m[35mStar Wars Ep. V111: The [0m[35m [0m│[32m [0m[32m$1,332,539,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mLast Jedi               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mDec 16, 2016[0m[36m [0m│[35m [0m[35mRogue One: A Star Wars  [0m[35m [0m│[32m [0m[32m$1,332,439,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mStory                   [0m[35m [0m│[32m                [0m│
+└──────────────┴──────────────────────────┴────────────────┘
+[2;3mCaption left justified, a long caption that will wrap around[0m
+[3m           Title center justified with some words           [0m
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mReleased    [0m[1m [0m┃[1m [0m[1mTitle                   [0m[1m [0m┃[1m [0m[1m    Box Office[0m[1m [0m┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│[36m [0m[36mDec 20, 2019[0m[36m [0m│[35m [0m[35mStar Wars: The Rise of  [0m[35m [0m│[32m [0m[32m  $952,110,690[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mSkywalker               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mMay 25, 2018[0m[36m [0m│[35m [0m[35mSolo: A Star Wars Story [0m[35m [0m│[32m [0m[32m  $393,151,347[0m[32m [0m│
+│[36m [0m[36mDec 15, 2017[0m[36m [0m│[35m [0m[35mStar Wars Ep. V111: The [0m[35m [0m│[32m [0m[32m$1,332,539,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mLast Jedi               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mDec 16, 2016[0m[36m [0m│[35m [0m[35mRogue One: A Star Wars  [0m[35m [0m│[32m [0m[32m$1,332,439,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mStory                   [0m[35m [0m│[32m                [0m│
+└──────────────┴──────────────────────────┴────────────────┘
+[2;3m  Caption center justified, a long caption that will wrap   [0m
+[2;3m                           around                           [0m
+[3m                       Title right justified with some words[0m
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mReleased    [0m[1m [0m┃[1m [0m[1mTitle                   [0m[1m [0m┃[1m [0m[1m    Box Office[0m[1m [0m┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│[36m [0m[36mDec 20, 2019[0m[36m [0m│[35m [0m[35mStar Wars: The Rise of  [0m[35m [0m│[32m [0m[32m  $952,110,690[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mSkywalker               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mMay 25, 2018[0m[36m [0m│[35m [0m[35mSolo: A Star Wars Story [0m[35m [0m│[32m [0m[32m  $393,151,347[0m[32m [0m│
+│[36m [0m[36mDec 15, 2017[0m[36m [0m│[35m [0m[35mStar Wars Ep. V111: The [0m[35m [0m│[32m [0m[32m$1,332,539,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mLast Jedi               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mDec 16, 2016[0m[36m [0m│[35m [0m[35mRogue One: A Star Wars  [0m[35m [0m│[32m [0m[32m$1,332,439,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mStory                   [0m[35m [0m│[32m                [0m│
+└──────────────┴──────────────────────────┴────────────────┘
+[2;3m      Caption right justified, a long caption that will wrap[0m
+[2;3m                                                      around[0m
+[3mTitle full justified with some words[0m
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mReleased    [0m[1m [0m┃[1m [0m[1mTitle                   [0m[1m [0m┃[1m [0m[1m    Box Office[0m[1m [0m┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│[36m [0m[36mDec 20, 2019[0m[36m [0m│[35m [0m[35mStar Wars: The Rise of  [0m[35m [0m│[32m [0m[32m  $952,110,690[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mSkywalker               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mMay 25, 2018[0m[36m [0m│[35m [0m[35mSolo: A Star Wars Story [0m[35m [0m│[32m [0m[32m  $393,151,347[0m[32m [0m│
+│[36m [0m[36mDec 15, 2017[0m[36m [0m│[35m [0m[35mStar Wars Ep. V111: The [0m[35m [0m│[32m [0m[32m$1,332,539,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mLast Jedi               [0m[35m [0m│[32m                [0m│
+│[36m [0m[36mDec 16, 2016[0m[36m [0m│[35m [0m[35mRogue One: A Star Wars  [0m[35m [0m│[32m [0m[32m$1,332,439,889[0m[32m [0m│
+│[36m              [0m│[35m [0m[35mStory                   [0m[35m [0m│[32m                [0m│
+└──────────────┴──────────────────────────┴────────────────┘
+[2;3mCaption full justified, a long caption that will wrap around[0m
+[31;47m [0m[1;31;47mStyled[0m[31;47m title  [0m
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+[3;34m      cap      [0m
+[32m  Text title   [0m
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+   Text caption
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+   no style    
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘

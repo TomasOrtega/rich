@@ -1,0 +1,2 @@
+[1mbefore error[0m
+caught

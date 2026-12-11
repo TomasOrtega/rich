@@ -1,0 +1,36 @@
+<tag attr="v" other='w'> & [1m<b>&amp;[0m
+plain <>&"' text
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {font-weight: bold}
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit">&lt;tag attr=&quot;v&quot; other=&#x27;w&#x27;&gt; &amp; <span class="r1">&lt;b&gt;&amp;amp;</span>
+plain &lt;&gt;&amp;&quot;&#x27; text
+</code></pre>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"></code></pre>
+</body>
+</html>

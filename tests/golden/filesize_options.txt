@@ -1,0 +1,33 @@
+0 bytes | 0 bytes | 0 bytes | 0 bytes
+1 byte | 1 byte | 1 byte | 1 byte
+2 bytes | 2 bytes | 2 bytes | 2 bytes
+999 bytes | 999 bytes | 999 bytes | 999 bytes
+1 kB | 1.00 kB | 1.000kB | 1.0_kB
+1 kB | 1.00 kB | 1.001kB | 1.0_kB
+1 kB | 1.05 kB | 1.050kB | 1.1_kB
+1 kB | 1.25 kB | 1.250kB | 1.2_kB
+1 kB | 1.35 kB | 1.350kB | 1.4_kB
+1 kB | 1.45 kB | 1.450kB | 1.4_kB
+1 kB | 1.50 kB | 1.499kB | 1.5_kB
+2 kB | 1.50 kB | 1.500kB | 1.5_kB
+2 kB | 1.55 kB | 1.550kB | 1.6_kB
+2 kB | 1.95 kB | 1.949kB | 1.9_kB
+2 kB | 1.95 kB | 1.950kB | 1.9_kB
+1,000 kB | 999.95 kB | 999.949kB | 999.9_kB
+1,000 kB | 999.95 kB | 999.950kB | 1,000.0_kB
+1,000 kB | 1,000.00 kB | 999.999kB | 1,000.0_kB
+1 MB | 1.00 MB | 1.000MB | 1.0_MB
+123 MB | 123.46 MB | 123.457MB | 123.5_MB
+1 GB | 1.00 GB | 1.000GB | 1.0_GB
+1,000 GB | 1,000.00 GB | 1,000.000GB | 1,000.0_GB
+1 PB | 1.00 PB | 1.000PB | 1.0_PB
+1 EB | 1.05 EB | 1.050EB | 1.1_EB
+1 ZB | 1.00 ZB | 1.000ZB | 1.0_ZB
+1 YB | 1.00 YB | 1.000YB | 1.0_YB
+1,000 YB | 1,000.00 YB | 1,000.000YB | 1,000.0_YB
+1,000,000 YB | 1,000,000.00 YB | 1,000,000.000YB | 1,000,000.0_YB
+18 EB | 18.45 EB | 18.447EB | 18.4_EB
+1,267,651 YB | 1,267,650.60 YB | 1,267,650.600YB | 1,267,650.6_YB
+-5 bytes | -5 bytes | -5 bytes | -5 bytes
+-1,000,000 bytes | -1,000,000 bytes | -1,000,000 bytes | -1,000,000 bytes
+8 TB | 7.78 TB | 7.778TB | 7.8_TB

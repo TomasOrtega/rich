@@ -1,0 +1,144 @@
+header=True footer=True edge=True lines=True
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+├─────┼───────┤
+│ 22  │ two   │
+│     │ lines │
+├─────┼───────┤
+│ 333 │ three │
+├─────┼───────┤
+│[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m│
+└─────┴───────┘
+header=True footer=True edge=True lines=False
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+├─────┼───────┤
+│[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m│
+└─────┴───────┘
+header=True footer=True edge=False lines=True
+[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m
+━━━━━╇━━━━━━━
+ 1   │ one   
+─────┼───────
+ 22  │ two   
+     │ lines 
+─────┼───────
+ 333 │ three 
+─────┼───────
+[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m
+header=True footer=True edge=False lines=False
+[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m
+━━━━━╇━━━━━━━
+ 1   │ one   
+ 22  │ two   
+     │ lines 
+ 333 │ three 
+─────┼───────
+[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m
+header=True footer=False edge=True lines=True
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+├─────┼───────┤
+│ 22  │ two   │
+│     │ lines │
+├─────┼───────┤
+│ 333 │ three │
+└─────┴───────┘
+header=True footer=False edge=True lines=False
+┏━━━━━┳━━━━━━━┓
+┃[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m┃
+┡━━━━━╇━━━━━━━┩
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+header=True footer=False edge=False lines=True
+[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m
+━━━━━╇━━━━━━━
+ 1   │ one   
+─────┼───────
+ 22  │ two   
+     │ lines 
+─────┼───────
+ 333 │ three 
+header=True footer=False edge=False lines=False
+[1m [0m[1mA  [0m[1m [0m┃[1m [0m[1mBee  [0m[1m [0m
+━━━━━╇━━━━━━━
+ 1   │ one   
+ 22  │ two   
+     │ lines 
+ 333 │ three 
+header=False footer=True edge=True lines=True
+┌─────┬───────┐
+│ 1   │ one   │
+├─────┼───────┤
+│ 22  │ two   │
+│     │ lines │
+├─────┼───────┤
+│ 333 │ three │
+├─────┼───────┤
+│[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m│
+└─────┴───────┘
+header=False footer=True edge=True lines=False
+┌─────┬───────┐
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+├─────┼───────┤
+│[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m│
+└─────┴───────┘
+header=False footer=True edge=False lines=True
+ 1   │ one   
+─────┼───────
+ 22  │ two   
+     │ lines 
+─────┼───────
+ 333 │ three 
+─────┼───────
+[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m
+header=False footer=True edge=False lines=False
+ 1   │ one   
+ 22  │ two   
+     │ lines 
+ 333 │ three 
+─────┼───────
+[1m [0m[1mfa [0m[1m [0m│[1m [0m[1mfb   [0m[1m [0m
+header=False footer=False edge=True lines=True
+┌─────┬───────┐
+│ 1   │ one   │
+├─────┼───────┤
+│ 22  │ two   │
+│     │ lines │
+├─────┼───────┤
+│ 333 │ three │
+└─────┴───────┘
+header=False footer=False edge=True lines=False
+┌─────┬───────┐
+│ 1   │ one   │
+│ 22  │ two   │
+│     │ lines │
+│ 333 │ three │
+└─────┴───────┘
+header=False footer=False edge=False lines=True
+ 1   │ one   
+─────┼───────
+ 22  │ two   
+     │ lines 
+─────┼───────
+ 333 │ three 
+header=False footer=False edge=False lines=False
+ 1   │ one   
+ 22  │ two   
+     │ lines 
+ 333 │ three 

@@ -1,0 +1,38 @@
+]8;id=11366771;https://example.com\a link]8;;\ and ]8;id=11366772;https://x.y/?a=1&b="2"\[1mbold link[0m]8;;\
+]8;id=11366774;http://x\link]8;;\ after
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r2 {font-weight: bold}
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><a class="r1" href="https://example.com">a link</a> and <a class="r2" href="https://x.y/?a=1&b="2"">bold link</a>
+<a class="r1" href="http://x">link</a><span class="r1"> after</span>
+</code></pre>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><a href="https://example.com">a link</a> and <span style="font-weight: bold"><a href="https://x.y/?a=1&b="2"">bold link</a></span>
+<a href="http://x">link</a> after
+</code></pre>
+</body>
+</html>

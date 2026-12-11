@@ -1,0 +1,9 @@
+[?25louter[2Kouter
+inner 2[2K[1A[2Kprint while nested
+outer
+inner 2[2K[1A[2Kouter 2
+inner 2[2K[1A[2Kinner 2
+outer 2
+inner 2[2K[1A[2Kouter 2[2Kouter 2
+transient inner[2K[1A[2Kouter 2[2Kouter 2
+[?25h

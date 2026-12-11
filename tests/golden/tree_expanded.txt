@@ -1,0 +1,8 @@
+Root
+├── collapsed
+├── open
+│   └── visible
+│       └── collapsed leaf parent
+└── last
+collapsed root
+collapsed root with kids

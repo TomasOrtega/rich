@@ -1,0 +1,14 @@
+root: Layout(name='root')
+left: Layout(name='left')
+right: Layout(name='right')
+deep: Layout(name='deep')
+missing: None
+"No layout with name 'missing'"
+No splitter called 'diagonal'
+Layout(name='x', size=3, minimum_size=2,
+ratio=3)
+[34m╭─[0m[34m─────────[0m[34m [0m[32m'deep'[0m[34m [0m[1;34m([0m[1;36m40[0m[34m x [0m[1;36m5[0m[1;34m)[0m[34m [0m[34m──────────[0m[34m─╮[0m
+[34m│[0m                                      [34m│[0m
+[34m│[0m         [1;35mLayout[0m[1m([0m[33mname[0m=[32m'deep'[0m[1m)[0m          [34m│[0m
+[34m│[0m                                      [34m│[0m
+[34m╰──────────────────────────────────────╯[0m

@@ -1,0 +1,5 @@
+Rule(<text 'ab' [Span(0, 1, Style(italic=True)), Span(1, 2, 'red')] 'bold'>, 
+'=')
+Rule('x', '─')
+Rule("it's", '─')
+'characters' argument must have a cell width of at least 1

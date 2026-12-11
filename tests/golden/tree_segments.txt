@@ -1,0 +1,12 @@
+Root
+├── Fruit
+│   ├── Apple
+│   ├── Banana
+│   └── Citrus
+│       ├── Oran
+│       │   ge
+│       └── Lemo
+│           n
+├── Vegetables
+│   └── Carrot
+└── Nuts

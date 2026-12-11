@@ -1,0 +1,6 @@
+[91morange[0m [44mblue[0m [91mbr[0m
+
+[color(9)]orange[/color(9)] [on 
+color(4)]blue[/on color(4)] 
+[color(9)]br[/color(9)]
+

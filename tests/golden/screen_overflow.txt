@@ -1,0 +1,7 @@
+line 0      
+line 1      
+line 2      a long line 
+that wraps  
+around the  中文字符的标
+签很宽中文  
+            

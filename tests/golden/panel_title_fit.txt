@@ -1,0 +1,12 @@
+╭─ A much longer title ─╮
+│ x                     │
+╰───────────────────────╯
+╭─────────╮
+│ content │
+╰─ A much─╯
+╭─ Exact ─╮
+│ y       │
+╰─────────╯
+╭─ This title is far too long to fit i─╮
+│ a                                    │
+╰──────────────────────────────────────╯

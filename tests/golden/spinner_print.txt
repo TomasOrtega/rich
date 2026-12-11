@@ -1,0 +1,7 @@
+⠋
+[31m⠋[0m [1mLoading[0m stuff
+[1m-[0m [34mText object[0m
+◜ fast
+🌍  wide emoji frames
+⠋ a long status text that will need to 
+wrap at this width

@@ -1,0 +1,35 @@
+[3m                           Benchmark table                           [0m
+╭────┬─────────┬──────────────────────────────────┬────────┬────────╮
+│[1;35m [0m[1;35mID[0m[1;35m [0m│[1;35m [0m[1;35mName   [0m[1;35m [0m│[1;35m [0m[1;35mDescription                     [0m[1;35m [0m│[1;35m [0m[1;35m Price[0m[1;35m [0m│[1;35m [0m[1;35mStatus[0m[1;35m [0m│
+├────┼─────────┼──────────────────────────────────┼────────┼────────┤
+│  0 │ Item 0  │ A [3mlonger[0m description for item 0  │   0.00 │ [31mfail[0m   │
+│  1 │ Item 1  │ A [3mlonger[0m description for item 1  │   3.50 │ [32mok[0m     │
+│  2 │ Item 2  │ A [3mlonger[0m description for item 2  │   7.00 │ [32mok[0m     │
+│  3 │ Item 3  │ A [3mlonger[0m description for item 3  │  10.50 │ [31mfail[0m   │
+│  4 │ Item 4  │ A [3mlonger[0m description for item 4  │  14.00 │ [32mok[0m     │
+│  5 │ Item 5  │ A [3mlonger[0m description for item 5  │  17.50 │ [32mok[0m     │
+│  6 │ Item 6  │ A [3mlonger[0m description for item 6  │  21.00 │ [31mfail[0m   │
+│  7 │ Item 7  │ A [3mlonger[0m description for item 7  │  24.50 │ [32mok[0m     │
+│  8 │ Item 8  │ A [3mlonger[0m description for item 8  │  28.00 │ [32mok[0m     │
+│  9 │ Item 9  │ A [3mlonger[0m description for item 9  │  31.50 │ [31mfail[0m   │
+│ 10 │ Item 10 │ A [3mlonger[0m description for item 10 │  35.00 │ [32mok[0m     │
+│ 11 │ Item 11 │ A [3mlonger[0m description for item 11 │  38.50 │ [32mok[0m     │
+│ 12 │ Item 12 │ A [3mlonger[0m description for item 12 │  42.00 │ [31mfail[0m   │
+│ 13 │ Item 13 │ A [3mlonger[0m description for item 13 │  45.50 │ [32mok[0m     │
+│ 14 │ Item 14 │ A [3mlonger[0m description for item 14 │  49.00 │ [32mok[0m     │
+│ 15 │ Item 15 │ A [3mlonger[0m description for item 15 │  52.50 │ [31mfail[0m   │
+│ 16 │ Item 16 │ A [3mlonger[0m description for item 16 │  56.00 │ [32mok[0m     │
+│ 17 │ Item 17 │ A [3mlonger[0m description for item 17 │  59.50 │ [32mok[0m     │
+│ 18 │ Item 18 │ A [3mlonger[0m description for item 18 │  63.00 │ [31mfail[0m   │
+│ 19 │ Item 19 │ A [3mlonger[0m description for item 19 │  66.50 │ [32mok[0m     │
+│ 20 │ Item 20 │ A [3mlonger[0m description for item 20 │  70.00 │ [32mok[0m     │
+│ 21 │ Item 21 │ A [3mlonger[0m description for item 21 │  73.50 │ [31mfail[0m   │
+│ 22 │ Item 22 │ A [3mlonger[0m description for item 22 │  77.00 │ [32mok[0m     │
+│ 23 │ Item 23 │ A [3mlonger[0m description for item 23 │  80.50 │ [32mok[0m     │
+│ 24 │ Item 24 │ A [3mlonger[0m description for item 24 │  84.00 │ [31mfail[0m   │
+│ 25 │ Item 25 │ A [3mlonger[0m description for item 25 │  87.50 │ [32mok[0m     │
+│ 26 │ Item 26 │ A [3mlonger[0m description for item 26 │  91.00 │ [32mok[0m     │
+│ 27 │ Item 27 │ A [3mlonger[0m description for item 27 │  94.50 │ [31mfail[0m   │
+│ 28 │ Item 28 │ A [3mlonger[0m description for item 28 │  98.00 │ [32mok[0m     │
+│ 29 │ Item 29 │ A [3mlonger[0m description for item 29 │ 101.50 │ [32mok[0m     │
+╰────┴─────────┴──────────────────────────────────┴────────┴────────╯

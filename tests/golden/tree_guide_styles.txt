@@ -1,0 +1,11 @@
+Styled
+[94m┣━━ [0mbold guides (heavy)
+[94m┃   [0m[94m┗━━ [0minherits heavy
+[94m┣━━ [0mdouble
+[94m┃   [0m[31m┣━━ [0mdouble child
+[94m┃   [0m[31m┗━━ [0mdouble child 2
+[94m┃   [0m[31m    [0m[31m┗━━ [0mdeeper
+[94m┗━━ [0mthin green
+[94m    [0m[32m┣━━ [0mthin child
+[94m    [0m[32m┗━━ [0mbold again
+[94m    [0m[32m    [0m[32m┗━━ [0mx

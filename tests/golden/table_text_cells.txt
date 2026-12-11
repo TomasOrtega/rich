@@ -1,0 +1,8 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mText                     [0m[1m [0m┃[1m [0m[1mMarkup                      [0m[1m [0m┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ plain [not markup]        │ [1;31mmarkup[0m                       │
+│           right justified │ [34;47mstyled                      [0m │
+│ [1mmulti[0m [3mstyled[0m              │ 😄 emoji                     │
+│ no wrap text that is long │ xxxxxxxxxxxxxxxxxxxxxxxxxxx… │
+└───────────────────────────┴──────────────────────────────┘

@@ -1,0 +1,9 @@
+<<PAGER>>
+[1;31mstyled[0m link stripped
+<<END>>
+<<PAGER>>
+]8;id=2015301;http://x\[3mlink kept[0m]8;;\
+<<END>>
+<<PAGER>>
+no styles
+<<END>>

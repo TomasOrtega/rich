@@ -51,7 +51,11 @@ nice lake build Rich.Panel     # build only your own modules
 | `Emoji` | `Emoji.get?`, `Emoji.replace` | |
 | `_ratio.ratio_resolve/reduce/distribute`, `_loop.loop_last/first/first_last`, `_pick.pick_bool` | `ratioResolve` (with `Edge`), `ratioReduce`, `ratioDistribute`, `loopLast`, `loopFirst`, `loopFirstLast`, `pickBool` | `Rich.Util` |
 | str helpers | `slice s a b` (char offsets), `sliceL`, `rstrip`, `strip`, `splitWhitespace`, `splitLines`, `strRepeat`, `isPySpace`, `pyRound`, `hexPad` | `Rich.Util` |
-| `Highlighter`, `ReprHighlighter`, `NullHighlighter` | `Rich.Highlighter` | regex engine: `Rich.Regex` |
+| `Highlighter`, `ReprHighlighter`, `JSONHighlighter`, `ISO8601Highlighter`, `NullHighlighter`, `RegexHighlighter` | `Rich.Highlighter` (`h.applyStr s`, `h.apply t`, `RegexHighlighter.new "prefix." [patterns]`, `Text.highlightRegex`) | |
+| `re` | `Rich.Regex` (`Regex.compile! pat`, `compile pat {ignoreCase := true, multiline := true, dotAll := true, verbose := true}` → `Except`, `r.search s pos`, `r.match_ s pos`, `r.fullmatch s`, `r.finditer s`, `r.findall`, `r.split`, `r.sub s (fun m => …)`, `Regex.escape`; `…Chars` variants take `Array Char` (fastest, use `Regex.toChars` once); `Match` has char offsets `start`/`stop`, `m.group i : Option (Nat × Nat)`, `m.groupStr cs i`, `r.groupIndex? "name"`) | CPython-exact semantics incl. lookarounds, `\b`, Unicode `\w`; compile patterns once (`Thunk` or top-level `def`) |
+| `repr(float)`, `format(x, '.2f')`, `'g'`, `'e'`, `'{:,}'` | `Rich.PyFloat.pyRepr` (= `Float.pyRepr`), `PyFloat.formatF x 2 (grouping := true)`, `formatG x 6`, `formatE x 4`, `groupThousands "1234567"` | exact CPython rounding |
+| `repr(str)`, `str.isprintable`, `repr(bool)` | `Rich.PyRepr.pyStrRepr`, `PyRepr.isPrintable`, `pyBoolRepr` | CPython 3.14 exact |
+| `Padding`, `PaddingDimensions` | `Rich.Padding` (`Padding.new r 1`, `Padding.new r ((1, 2) : Nat × Nat)`, `Padding.indent r 4`), `PaddingDimensions` (coerces from `Nat`, pairs, 4-tuples) | |
 
 ### Writing a renderable
 
@@ -88,6 +92,23 @@ end Panel
   `prio := .dedicated` for long-running refresh threads) and `IO.Ref`.
 * Python-only features (Jupyter, Windows legacy console, introspecting Python objects) have no
   Lean equivalent. Provide the closest sensible analog and document it in the module docstring.
+
+### Console methods defined outside the core
+
+Python `Console` methods that belong to a feature module (`console.rule`, `console.status`,
+`console.print_json`, `console.export_html`, `console.log`, `console.screen`, `console.pager` …)
+are defined in that feature's module inside `namespace Rich.Console`, so `c.rule "Title"`
+works once the module is imported:
+
+```lean
+namespace Rich.Console
+def rule (c : Console) (title : TextType := .str "") (characters := "─") ... : IO Unit :=
+  c.print (Rule.mk ...)
+end Rich.Console
+```
+
+Context managers (`with console.status(...)`, `with Live(...)`) become `withXxx` functions
+that take an `IO α` action and clean up with `try … finally`, plus explicit `start`/`stop`.
 
 ### Lean v4.33 pitfalls
 

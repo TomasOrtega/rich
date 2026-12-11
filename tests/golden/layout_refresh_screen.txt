@@ -1,0 +1,7 @@
+left           right          
+                              
+                              
+                              
+                              
+                              
+[?1049h[H[1;16H[1mupdated[0m content[2;16Hhere           [3;16H               [4;16H               [5;16H               [6;16H               [?1049l

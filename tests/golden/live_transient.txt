@@ -1,0 +1,5 @@
+[?25ltransient
+content[2K[1A[2Kabove
+transient
+content[2K[1A[2Kone line[2Kone line
+[?25h[1A[2K

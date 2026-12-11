@@ -1,0 +1,8 @@
+  1 def fib(n: int) -> int:                                 
+❱ 2     """Return the n-th Fibonacci number."""             
+  3     if n < 2:  # base case                              
+  4         return n                                        
+  5     return fib(n - 1) + fib(n - 2)                      
+  6                                                         
+  7 print([fib(i) for i in range(10)], 'done', 0x1F, 3.5)   
+  8                                                         

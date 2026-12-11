@@ -1,0 +1,7 @@
+[3m                         Fruits                          [0m
+apple  banana   cherry     date      elderberry fig      
+grape  honeydew kiwi       lemon     mango      nectarine
+orange papaya   quince     raspberry strawberry tangerine
+ugli   vanilla  watermelon xigua     yam        zucchini 
+[1;31m                        Styled title                        [0m
+apple          banana            cherry            date     

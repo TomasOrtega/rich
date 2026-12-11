@@ -1,0 +1,16 @@
+line1 [1mbold[0m
+[1mstill bold[0m
+plain
+
+line1 [bold]bold[/bold]
+[bold]still bold[/bold]
+plain
+
+
+[4munder[0m
+
+[4mline[0m
+
+[underline]under[/underline]
+
+[underline]line[/underline]

@@ -1,0 +1,11 @@
+Age: [31mPlease enter a valid integer number[0m
+Age: [31mPlease enter a valid integer number[0m
+Age: [31mPlease enter a valid integer number[0m
+Age: 42
+Age [1;36m(5)[0m: 5
+N [1;35m[1/2/3][0m: [31mPlease select one of the available options[0m
+N [1;35m[1/2/3][0m: 2
+N: 1000
+N: [31mPlease enter a valid integer number[0m
+N: -7
+N: 123456789012345678901234567890

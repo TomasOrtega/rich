@@ -1,0 +1,22 @@
+[1m[[0m
+  [32m"plain"[0m,
+  [32m"café"[0m,
+  [32m"😀 emoji"[0m,
+  [32m"tab\tnl\n"[0m,
+  [32m"quote\" back\\ slash/"[0m,
+  [32m"\b\f\r"[0m,
+  [32m"\u0000\u001f"[0m,
+  [32m"中文"[0m,
+  [32m"ÿĀ"[0m
+[1m][0m
+[1m[[0m
+  [32m"plain"[0m,
+  [32m"caf\u00e9"[0m,
+  [32m"\ud83d\ude00 emoji"[0m,
+  [32m"tab\tnl\n"[0m,
+  [32m"quote\" back\\ slash/"[0m,
+  [32m"\b\f\r"[0m,
+  [32m"\u0000\u001f\u007f"[0m,
+  [32m"\u4e2d\u6587"[0m,
+  [32m"\u00ff\u0100"[0m
+[1m][0m

@@ -1,0 +1,16 @@
+[1mfoo[0m
+[bold]foo[/bold]
+[1mbar[0m
+[bold]bar[/bold]
+[1;32mcontinued[0m plain
+[bold color(2)]continued[/bold color(2)]
+plain
+[3mitalic[0m
+[italic]italic[/italic]
+[3mstill italic[0m]8;id=6703029;http://z\[3mlink[0m]8;;\
+[italic]still italic[italic link 
+http://z][/italic]link[/italic link 
+http://z]
+]8;id=6703030;http://z\[3mnext line[0m]8;;\
+[italic link http://z]next line[/italic 
+link http://z]

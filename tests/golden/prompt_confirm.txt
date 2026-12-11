@@ -1,0 +1,9 @@
+Continue? [1;35m[y/n][0m: [31mPlease enter Y or N[0m
+Continue? [1;35m[y/n][0m: True
+Continue? [1;35m[y/n][0m [1;36m(y)[0m: True
+Continue? [1;35m[y/n][0m [1;36m(n)[0m: False
+Continue? [1;35m[y/n][0m [1;36m(n)[0m: False
+Continue?: [31mPlease enter Y or N[0m
+Continue?: False
+Seguir? [1;35m[s/n][0m [1;36m(s)[0m: [31mPlease enter Y or N[0m
+Seguir? [1;35m[s/n][0m [1;36m(s)[0m: True

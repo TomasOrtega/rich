@@ -1,0 +1,5 @@
+[1mbold[0m normal [31mred[0m [1;3;4mmulti[0m
+[bold]bold[/bold] normal [color(1)]red[/color(1)] [bold 
+italic underline]multi[/bold italic underline]
+no escapes at all
+no escapes at all

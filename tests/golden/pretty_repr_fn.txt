@@ -1,0 +1,90 @@
+{
+    'name': 'rich',
+    'version': (15, 0, 0),
+    'tags': ['terminal', 'ansi', 'color'],
+    'flags': {'debug': False, 'verbose': True, 'level': None},
+    'matrix': [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+    'point': Point(x=1, y=2),
+    'pair': Pair(first='a', second=[1, 2]),
+    'empty': [[], (), {}, set(), frozenset()]
+}
+{
+    'name': 'rich',
+    'version': (15, 0, 0),
+    'tags': [
+        'terminal',
+        'ansi',
+        'color'
+    ],
+    'flags': {
+        'debug': False,
+        'verbose': True,
+        'level': None
+    },
+    'matrix': [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+    ],
+    'point': Point(x=1, y=2),
+    'pair': Pair(
+        first='a',
+        second=[1, 2]
+    ),
+    'empty': [
+        [],
+        (),
+        {},
+        set(),
+        frozenset()
+    ]
+}
+{
+  'name': 'rich',
+  'version': (15, 0, 0),
+  'tags': [
+    'terminal',
+    'ansi',
+    'color'
+  ],
+  'flags': {
+    'debug': False,
+    'verbose': True,
+    'level': None
+  },
+  'matrix': [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ],
+  'point': Point(x=1, y=2),
+  'pair': Pair(
+    first='a',
+    second=[1, 2]
+  ),
+  'empty': [
+    [],
+    (),
+    {},
+    set(),
+    frozenset()
+  ]
+}
+{'na'+2: 'ri'+2, ... +7}
+[
+    1,
+    2,
+    3
+]
+{
+    'k': 'v'
+}
+[
+    1,
+    [
+        2
+    ]
+]
+Bird('gull', eats=['fish'], fly=False)
+<Egg 3 colour='red'>
+<BareAngular >

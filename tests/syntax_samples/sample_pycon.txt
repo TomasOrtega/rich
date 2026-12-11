@@ -1,0 +1,13 @@
+>>> import math
+>>> def f(x):
+...     return math.sqrt(x)
+...
+>>> f(16)
+4.0
+>>> f(-1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "<stdin>", line 2, in f
+ValueError: math domain error
+>>> print("done")
+done

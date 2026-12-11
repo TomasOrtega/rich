@@ -1,0 +1,3 @@
+[?25lcall 2[2Kprinted
+call 2[2Kcall 3[2Kcall 4
+[?25h

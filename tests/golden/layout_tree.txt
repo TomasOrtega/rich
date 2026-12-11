@@ -1,0 +1,9 @@
+[34m⬍[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'root'[0m[1m)[0m
+[34m├── [0m[34m⬍[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'header'[0m, [33msize[0m=[1;36m3[0m[1m)[0m
+[34m├── [0m[31m⬌[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'main'[0m[1m)[0m
+[34m│   [0m[31m├── [0m[34m⬍[0m [1;2;35mLayout[0m[1;2m([0m[2;33mname[0m[2m=[0m[2;32m'side'[0m[1;2m)[0m
+[34m│   [0m[31m└── [0m[34m⬍[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'body'[0m, [33mminimum_size[0m=[1;36m4[0m, [33mratio[0m=[1;36m2[0m[1m)[0m
+[34m│   [0m[31m    [0m[34m├── [0m[34m⬍[0m [1;35mLayout[0m[1m([0m[1m)[0m
+[34m│   [0m[31m    [0m[34m└── [0m[34m⬍[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'deep'[0m[1m)[0m
+[34m└── [0m[34m⬍[0m [1;35mLayout[0m[1m([0m[33mname[0m=[32m'footer'[0m, [33msize[0m=[1;36m10[0m[1m)[0m
+[34m⬍[0m [1;35mLayout[0m[1m([0m[1m)[0m

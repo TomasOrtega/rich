@@ -1,0 +1,3 @@
+[1mtext[0m export
+text export
+[1mtext[0m export

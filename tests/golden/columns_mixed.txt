@@ -1,0 +1,20 @@
+[1mmarkup[0m         [32mtext object[0m ╭───┬───╮ [44m        [0m plain string
+                           │[1m [0m[1ma[0m[1m [0m│[1m [0m[1mb[0m[1m [0m│ [44m [0m[44mpadded[0m[44m [0m             
+                           ├───┼───┤ [44m        [0m             
+                           │ 1 │ 2 │                      
+                           ╰───┴───╯                      
+名前 漢字 wide 😀😀                                       
+[1mmarkup[0m       [32mtext object   [0m ╭───┬───╮ [44m        [0m
+                            │[1m [0m[1ma[0m[1m [0m│[1m [0m[1mb[0m[1m [0m│ [44m [0m[44mpadded[0m[44m [0m
+                            ├───┼───┤ [44m        [0m
+                            │ 1 │ 2 │         
+                            ╰───┴───╯         
+plain string 名前 漢字 wide 😀😀              
+  [1mmarkup[0m    ╭───┬───╮ plain string 名前 漢字 wide 😀😀
+            │[1m [0m[1ma[0m[1m [0m│[1m [0m[1mb[0m[1m [0m│                                 
+            ├───┼───┤                                 
+            │ 1 │ 2 │                                 
+            ╰───┴───╯                                 
+[32mtext object[0m [44m        [0m                                  
+            [44m [0m[44mpadded[0m[44m [0m                                  
+            [44m        [0m                                  

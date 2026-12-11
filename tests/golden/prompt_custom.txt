@@ -1,0 +1,4 @@
+Even > [31mNot a number[0m
+Even > [31mNumber must be [0m[1;31meven[0m
+Even > 4
+Even [1;36m(2)[0m > 2

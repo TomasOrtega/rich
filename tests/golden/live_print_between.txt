@@ -1,0 +1,15 @@
+[?25lline1
+line2[2K[1A[2Kprinted 1
+line1
+line2[2K[1A[2Ka
+b
+c[2K[1A[2K[1A[2Kprinted [1m2[0m
+a
+b
+c[2K[1A[2K[1A[2Kprinted before refresh: old content 
+redrawn
+a
+b
+c[2K[1A[2K[1A[2Kshort[2Ktext object and string
+short[2Kshort
+[?25h

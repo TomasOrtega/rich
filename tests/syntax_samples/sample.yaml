@@ -1,0 +1,27 @@
+%YAML 1.2
+---
+# Application config
+name: rich-demo
+version: 1.0
+enabled: true
+servers:
+  - host: example.com
+    port: 8080
+    tags: [web, "primary", 'eu']
+  - host: backup.example.com
+    port: 8081
+anchors:
+  base: &base
+    retries: 3
+  derived:
+    <<: *base
+    timeout: !!int 30
+description: |
+  Multi-line text
+  keeps newlines.
+folded: >-
+  Folded text
+  becomes one line.
+empty: ~
+mapping: {a: 1, b: two}
+...

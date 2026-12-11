@@ -1,0 +1,16 @@
+Fruit
+├── Apple
+├── Banana
+└── Citrus
+    ├── Orange
+    └── Lemon
+Vegetables
+└── Carrot
+Nuts
+single
+└── child
+a
+[31m┣━━ [0ma1
+[31m┗━━ [0ma2
+b
+[31m┗━━ [0mb1

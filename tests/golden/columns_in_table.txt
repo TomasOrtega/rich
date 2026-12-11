@@ -1,0 +1,12 @@
+╭────────┬─────────────────────────────────────────────────╮
+│[1m [0m[1mname  [0m[1m [0m│[1m [0m[1mcolumns                                        [0m[1m [0m│
+├────────┼─────────────────────────────────────────────────┤
+│ fruits │ apple banana    cherry   date elderberry        │
+│        │ fig   grape     honeydew kiwi lemon             │
+│        │ mango nectarine                                 │
+│ short  │ x                               y               │
+╰────────┴─────────────────────────────────────────────────╯
+apple      banana             kiwi  nectarine quince        
+cherry     date               lemon orange    raspberry     
+elderberry fig                mango papaya                  
+grape      honeydew                                         

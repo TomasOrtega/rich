@@ -1,0 +1,228 @@
+[1;31;44m1:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]1:[bold color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(4)]Y
+[1;31;44m2:[0m[1;2;31;44mX[0mY
+[bold color(1) on color(4)]2:[bold dim color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold dim color(1) on
+color(4)]Y
+[1;31;44m3:[0m[1;3;31;44mX[0mY
+[bold color(1) on color(4)]3:[bold italic color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold italic color(1)
+on color(4)]Y
+[1;31;44m4:[0m[1;4;31;44mX[0mY
+[bold color(1) on color(4)]4:[bold underline color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold underline 
+color(1) on color(4)]Y
+[1;31;44m5:[0m[1;5;31;44mX[0mY
+[bold color(1) on color(4)]5:[bold blink color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold blink color(1) 
+on color(4)]Y
+[1;31;44m6:[0m[1;6;31;44mX[0mY
+[bold color(1) on color(4)]6:[bold blink2 color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold blink2 color(1)
+on color(4)]Y
+[1;31;44m7:[0m[1;7;31;44mX[0mY
+[bold color(1) on color(4)]7:[bold reverse color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold reverse 
+color(1) on color(4)]Y
+[1;31;44m8:[0m[1;8;31;44mX[0mY
+[bold color(1) on color(4)]8:[bold conceal color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold conceal 
+color(1) on color(4)]Y
+[1;31;44m9:[0m[1;9;31;44mX[0mY
+[bold color(1) on color(4)]9:[bold strike color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold strike color(1)
+on color(4)]Y
+[1;31;44m21:[0m[1;21;31;44mX[0mY
+[bold color(1) on color(4)]21:[bold underline2 color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold underline2 
+color(1) on color(4)]Y
+[1;31;44m22:[0m[31;44mX[0mY
+[bold color(1) on color(4)]22:[not bold not dim color(1) on 
+color(4)][/bold color(1) on color(4)]X[/not bold not dim 
+color(1) on color(4)]Y
+[1;31;44m23:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]23:[bold not italic color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not italic 
+color(1) on color(4)]Y
+[1;31;44m24:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]24:[bold not underline color(1) 
+on color(4)][/bold color(1) on color(4)]X[/bold not 
+underline color(1) on color(4)]Y
+[1;31;44m25:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]25:[bold not blink color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not blink 
+color(1) on color(4)]Y
+[1;31;44m26:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]26:[bold not blink2 color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not blink2 
+color(1) on color(4)]Y
+[1;31;44m27:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]27:[bold not reverse color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not reverse 
+color(1) on color(4)]Y
+[1;31;44m28:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]28:[bold not conceal color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not conceal 
+color(1) on color(4)]Y
+[1;31;44m29:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]29:[bold not strike color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold not strike 
+color(1) on color(4)]Y
+[1;31;44m30:[0m[1;30;44mX[0mY
+[bold color(1) on color(4)]30:[bold color(0) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(0) on 
+color(4)]Y
+[1;31;44m31:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]31:[bold color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(4)]Y
+[1;31;44m32:[0m[1;32;44mX[0mY
+[bold color(1) on color(4)]32:[bold color(2) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(2) on 
+color(4)]Y
+[1;31;44m33:[0m[1;33;44mX[0mY
+[bold color(1) on color(4)]33:[bold color(3) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(3) on 
+color(4)]Y
+[1;31;44m34:[0m[1;34;44mX[0mY
+[bold color(1) on color(4)]34:[bold color(4) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(4) on 
+color(4)]Y
+[1;31;44m35:[0m[1;35;44mX[0mY
+[bold color(1) on color(4)]35:[bold color(5) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(5) on 
+color(4)]Y
+[1;31;44m36:[0m[1;36;44mX[0mY
+[bold color(1) on color(4)]36:[bold color(6) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(6) on 
+color(4)]Y
+[1;31;44m37:[0m[1;37;44mX[0mY
+[bold color(1) on color(4)]37:[bold color(7) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(7) on 
+color(4)]Y
+[1;31;44m39:[0m[1;39;44mX[0mY
+[bold color(1) on color(4)]39:[bold default on 
+color(4)][/bold color(1) on color(4)]X[/bold default on 
+color(4)]Y
+[1;31;44m40:[0m[1;31;40mX[0mY
+[bold color(1) on color(4)]40:[bold color(1) on 
+color(0)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(0)]Y
+[1;31;44m41:[0m[1;31;41mX[0mY
+[bold color(1) on color(4)]41:[bold color(1) on 
+color(1)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(1)]Y
+[1;31;44m42:[0m[1;31;42mX[0mY
+[bold color(1) on color(4)]42:[bold color(1) on 
+color(2)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(2)]Y
+[1;31;44m43:[0m[1;31;43mX[0mY
+[bold color(1) on color(4)]43:[bold color(1) on 
+color(3)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(3)]Y
+[1;31;44m44:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]44:[bold color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(4)]Y
+[1;31;44m45:[0m[1;31;45mX[0mY
+[bold color(1) on color(4)]45:[bold color(1) on 
+color(5)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(5)]Y
+[1;31;44m46:[0m[1;31;46mX[0mY
+[bold color(1) on color(4)]46:[bold color(1) on 
+color(6)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(6)]Y
+[1;31;44m47:[0m[1;31;47mX[0mY
+[bold color(1) on color(4)]47:[bold color(1) on 
+color(7)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(7)]Y
+[1;31;44m49:[0m[1;31;49mX[0mY
+[bold color(1) on color(4)]49:[bold color(1) on 
+default][/bold color(1) on color(4)]X[/bold color(1) on 
+default]Y
+[1;31;44m51:[0m[1;51;31;44mX[0mY
+[bold color(1) on color(4)]51:[bold frame color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold frame color(1) 
+on color(4)]Y
+[1;31;44m52:[0m[1;52;31;44mX[0mY
+[bold color(1) on color(4)]52:[bold encircle color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold encircle 
+color(1) on color(4)]Y
+[1;31;44m53:[0m[1;53;31;44mX[0mY
+[bold color(1) on color(4)]53:[bold overline color(1) on 
+color(4)][/bold color(1) on color(4)]X[/bold overline 
+color(1) on color(4)]Y
+[1;31;44m54:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]54:[bold not frame not encircle 
+color(1) on color(4)][/bold color(1) on color(4)]X[/bold not
+frame not encircle color(1) on color(4)]Y
+[1;31;44m55:[0m[1;31;44mX[0mY
+[bold color(1) on color(4)]55:[bold not overline color(1) on
+color(4)][/bold color(1) on color(4)]X[/bold not overline 
+color(1) on color(4)]Y
+[1;31;44m90:[0m[1;90;44mX[0mY
+[bold color(1) on color(4)]90:[bold color(8) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(8) on 
+color(4)]Y
+[1;31;44m91:[0m[1;91;44mX[0mY
+[bold color(1) on color(4)]91:[bold color(9) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(9) on 
+color(4)]Y
+[1;31;44m92:[0m[1;92;44mX[0mY
+[bold color(1) on color(4)]92:[bold color(10) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(10) on 
+color(4)]Y
+[1;31;44m93:[0m[1;93;44mX[0mY
+[bold color(1) on color(4)]93:[bold color(11) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(11) on 
+color(4)]Y
+[1;31;44m94:[0m[1;94;44mX[0mY
+[bold color(1) on color(4)]94:[bold color(12) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(12) on 
+color(4)]Y
+[1;31;44m95:[0m[1;95;44mX[0mY
+[bold color(1) on color(4)]95:[bold color(13) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(13) on 
+color(4)]Y
+[1;31;44m96:[0m[1;96;44mX[0mY
+[bold color(1) on color(4)]96:[bold color(14) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(14) on 
+color(4)]Y
+[1;31;44m97:[0m[1;97;44mX[0mY
+[bold color(1) on color(4)]97:[bold color(15) on 
+color(4)][/bold color(1) on color(4)]X[/bold color(15) on 
+color(4)]Y
+[1;31;44m100:[0m[1;31;100mX[0mY
+[bold color(1) on color(4)]100:[bold color(1) on 
+color(8)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(8)]Y
+[1;31;44m101:[0m[1;31;101mX[0mY
+[bold color(1) on color(4)]101:[bold color(1) on 
+color(9)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(9)]Y
+[1;31;44m102:[0m[1;31;102mX[0mY
+[bold color(1) on color(4)]102:[bold color(1) on 
+color(10)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(10)]Y
+[1;31;44m103:[0m[1;31;103mX[0mY
+[bold color(1) on color(4)]103:[bold color(1) on 
+color(11)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(11)]Y
+[1;31;44m104:[0m[1;31;104mX[0mY
+[bold color(1) on color(4)]104:[bold color(1) on 
+color(12)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(12)]Y
+[1;31;44m105:[0m[1;31;105mX[0mY
+[bold color(1) on color(4)]105:[bold color(1) on 
+color(13)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(13)]Y
+[1;31;44m106:[0m[1;31;106mX[0mY
+[bold color(1) on color(4)]106:[bold color(1) on 
+color(14)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(14)]Y
+[1;31;44m107:[0m[1;31;107mX[0mY
+[bold color(1) on color(4)]107:[bold color(1) on 
+color(15)][/bold color(1) on color(4)]X[/bold color(1) on 
+color(15)]Y

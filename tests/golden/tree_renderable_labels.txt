@@ -1,0 +1,8 @@
+[42m  [0m[42mpadded root[0m[42m                         [0m[42m  [0m
+├── inner tree
+│   └── inner child
+├── group line 1
+│   group line 2
+├──                                right
+├── 
+└── after empty

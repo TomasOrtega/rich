@@ -1,0 +1,12 @@
+diff --git a/rich/syntax.py b/rich/syntax.py
+index 1234567..89abcde 100644
+--- a/rich/syntax.py
++++ b/rich/syntax.py
+@@ -10,7 +10,8 @@ class Syntax:
+     def __init__(self):
+-        self.code = code
++        self.code = code.strip()
++        self.extra = True
+     context line
+\ No newline at end of file
+Only in b: newfile.txt

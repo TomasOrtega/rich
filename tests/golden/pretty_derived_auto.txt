@@ -1,0 +1,10 @@
+[1;35mAutoBird[0m[1m([0m[32m'gull'[0m, [1m[[0m[32m'fish'[0m[1m][0m[1m)[0m
+[1;35mAutoBird[0m[1m([0m
+    [32m'gull'[0m,
+    [1m[[0m[32m'fish'[0m, [32m'chips'[0m, [32m'ice cream'[0m[1m][0m,
+    [33mfly[0m=[3;91mFalse[0m,
+    [33mwings[0m=[1;36m2[0m
+[1m)[0m
+[1m[[0m[1m<[0m[1;95mAutoEgg[0m[39m [0m[1;36m3[0m[39m>, <AutoEgg [0m[1;36m4[0m[39m [0m[33mcolour[0m[39m=[0m[32m'blue'[0m[1m>[0m[1m][0m
+AutoBird('gull', ['fish'], wings=2)
+<AutoEgg 4 colour='blue'>

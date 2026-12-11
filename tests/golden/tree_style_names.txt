@@ -1,0 +1,3 @@
+[31mroot[0m
+[34m└── [0m[31mchild[0m
+[34m    [0m[34m└── [0m[32mgrandchild[0m

@@ -1,0 +1,13 @@
+[38;5;196mA[0m[38;5;196;48;5;21mB[0m[38;2;10;20;30;48;5;21mC[0m[38;2;10;20;30;48;2;1;2;3mD[0m[39;49mE[0m
+[color(196)]A[color(196) on color(21)][/color(196)]B[#0a141e
+on color(21)][/color(196) on color(21)]C[#0a141e on 
+#010203][/#0a141e on color(21)]D[default on 
+default][/#0a141e on #010203]E[/default on default]
+[33mlow[0m[94mbright[0m[94;48;5;100mbg[0m
+[color(3)]low[color(12)][/color(3)]bright[color(12) on 
+color(100)][/color(12)]bg[/color(12) on color(100)]
+[90mgrey[0m[97mwhite[0m[97;100mbgrey[0m[97;107mbwhite[0m
+[color(8)]grey[color(15)][/color(8)]white[color(15) on 
+color(8)][/color(15)]bgrey[color(15) on 
+color(15)][/color(15) on color(8)]bwhite[/color(15) on 
+color(15)]

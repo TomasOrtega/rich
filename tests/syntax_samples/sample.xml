@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE note SYSTEM "Note.dtd">
+<!-- Catalog -->
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <book id="bk101" available='yes'>
+    <author>Gambardella, Matthew</author>
+    <title>XML Developer&apos;s Guide</title>
+    <price currency="USD">44.95</price>
+    <description><![CDATA[An in-depth look at <xml> & friends.]]></description>
+    <empty/>
+  </book>
+</catalog>

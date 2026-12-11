@@ -1,0 +1,12 @@
+[?25la fairly long line 
+of text that wraps 
+at twenty[2K[1A[2K[1A[2K中文字符的标签很宽中
+文字符的标签很宽[2K[1A[2Kxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxx
+中文字符的标签很宽中
+文字符的标签很宽[2K[1A[2K[44m                    [0m
+[44m  [0m[44mpadded[0m[44m          [0m[44m  [0m
+[44m                    [0m[2K[1A[2K[1A[2K[44m                    [0m
+[44m  [0m[44mpadded[0m[44m          [0m[44m  [0m
+[44m                    [0m
+[?25h

@@ -1,0 +1,15 @@
+@import url("theme.css");
+@media screen and (max-width: 600px) {
+  .nav ul li a:hover { color: #ff8800; background: rgba(0, 0, 0, 0.5); }
+}
+:root { --main-color: hsl(210, 50%, 40%); }
+/* Comment */
+body > .container #main::before {
+  content: "\201C";
+  margin: 0 auto 1.5em -2px;
+  font: italic bold 12px/30px Georgia, serif;
+  transition: opacity .3s ease-in-out;
+  width: calc(100% - var(--gap));
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+input[type="text"]:not(.wide) { border: 1px solid red !important; }

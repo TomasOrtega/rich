@@ -1,0 +1,24 @@
+[1mone[0m
+[1mtwo[0m
+[1mthree[0m[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1mx[0m[2K[1A[2K1
+line 0
+line 1
+line 2
+line 3
+line 45
+line 0
+line 1
+line 2
+line 3
+[1;31m             ...              [0m5
+line 0
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 910
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[3;31mstyled[0m

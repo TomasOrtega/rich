@@ -1,0 +1,14 @@
+[?25l[32m█▁▁▁▁▁▁▁▁▁▁▁[0m
+[32m▁▁▁▁▁▁▁▁[0m a 
+status 
+message that
+wraps[2K[1A[2K[1A[2K[1A[2K[1A[2K[32m████…[0m group…
+      text  
+      that  
+      wraps 
+      too   [2K[1A[2K[1A[2K[1A[2K[1A[2K[32m████…[0m group…
+      text  
+      that  
+      wraps 
+      too   
+[?25h[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K

@@ -1,0 +1,30 @@
+A
+A
+B
+B
+C
+C
+[1mD[0m
+[bold]D[/bold]
+[38;5;255mE[0m
+[color(255)]E[/color(255)]
+[1mF[0m
+[bold]F[/bold]
+G
+G
+[1mH[0mI
+[bold]H[/bold]I
+[38;2;255;20;30mJ[0m
+[#ff141e]J[/#ff141e]
+K
+K
+[1;42mL[0m
+[bold on color(2)]L[/bold on color(2)]
+[4;38;2;1;2;3mM[0m
+[underline #010203]M[/underline #010203]
+[31mN[0m
+[color(1)]N[/color(1)]
+trailing esc 
+trailing esc 
+[31mO[0m
+[color(1)]O[/color(1)]

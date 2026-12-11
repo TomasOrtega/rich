@@ -1,0 +1,305 @@
+#0 width=37
+hello                         
+bb                            
+two                           
+lines                         
+longerword end. two           
+lines                         
+longerword                    
+supercalifragilistic 中文     
+bb x                          
+bb                            
+bb 日本語テキスト             
+end. end.                     
+a word                        
+a hello                       
+[1mb[0m ccc                         
+word                          
+supercalifragilistic ccc hello
+longerword a                  
+hello                         
+#1 width=27
+         中文 two          
+         lines             
+ longerword 日本語テキスト 
+        bb [1mb[0m hello         
+           two             
+           lines           
+        中文 x end.        
+             [1mb[0m             
+             x             
+            a x            
+          x 中文           
+       two                 
+       lines bb end.       
+         two               
+         lines two         
+         lines             
+  日本語テキスト hello x   
+            bb             
+             [1mb[0m             
+        two                
+        lines 中文         
+             a             
+         ccc bb a          
+   supercalifragilistic    
+                           
+          x two            
+          lines            
+           two             
+           lines           
+   supercalifragilistic    
+           two             
+          lines x          
+          end. [1mb[0m           
+        two                
+        lines bb bb        
+   supercalifragilistic    
+#2 width=32
+[3m        longerword         [0m
+supercalifragilistic end.  
+hello word                 
+x end. supercalifragilistic
+a [1mb[0m a                      
+#3 width=30
+[3m        longerword        [0m
+  [1mb[0m 中文  hello a    hello
+word x a        a  日本語…
+hello        two  ccc     
+中文 ccc    lines longerw…
+                  [1mb[0m       
+bb       bb ccc   日本語 …
+日本語 … ccc      hello   
+word         中文     end.
+ccc                       
+#4 width=48
+   a [1mb[0m    longerword日本語テ …                  
+          supercali…a                           
+#5 width=57
+[1mb[0m            x bb two    中文        hello end.
+             lines       longerword  [1mb[0m         
+                         longerword            
+ccc a         [1mb[0m          日本語テ …  supercali…
+                         supercali…            
+             hello x     x [1mb[0m         ccc 中文  
+                         longerword  supercali…
+#6 width=62
+x end.       x 中文       end. bb      longerword   supercali…
+                          supercalif…  日本語テキ…  longerword
+                                                    end.      
+two          longerword   bb           [1mb[0m hello      hello ccc 
+lines        two                                    日本語テ …
+             lines a                                          
+hello        supercalif…               日本語テキ…  two       
+             word                      end. a       lines     
+supercalif…  word [1mb[0m two   word [1mb[0m 中文  supercalif…  a end.    
+bb           lines                                            
+word          中文        x word       supercalif…  bb        
+                                       日本語テキ…            
+                                                    a x hello 
+#7 width=27
+[1mb[0m end.                     
+[1mb[0m two                      
+lines                      
+word                       
+[1mb[0m x two                    
+lines                      
+end. longerword a          
+x                          
+日本語テキスト end.        
+hello                      
+中文 日本語テキスト        
+日本語テキスト longerword a
+[1mb[0m                          
+#8 width=69
+hello                                                                
+#9 width=72
+[3m               [0m[1;3mb[0m[3m longerword                [0m
+                                word x word
+                supercalifragilistic x word
+                       hello 日本語テキスト
+             end. 中文 supercalifragilistic
+                supercalifragilistic word a
+                                   a [1mb[0m end.
+                                       中文
+                         a a 日本語テキスト
+                                      x two
+                                      lines
+                       supercalifragilistic
+                                        x x
+                          bb 日本語テキスト
+                          longerword x 中文
+                      word hello longerword
+supercalifragilistic supercalifragilistic x
+                                       end.
+                              bb hello end.
+                                  end. word
+                                       word
+                                        ccc
+                                 longerword
+                             中文 中文 word
+             日本語テキスト longerword end.
+#10 width=33
+end.                   
+end. two               
+lines x                
+longerword end.        
+ccc word hello         
+                       
+ longerword a          
+end. word              
+x a x                  
+supercalifragilistic   
+  [1mb[0m                    
+x                      
+[1mb[0m                      
+日本語テキスト two     
+lines                  
+hello                  
+x hello end.           
+supercalifragilistic  x
+a a                    
+#11 width=57
+end.                        日本語テキスト        
+日本語テキスト x            two                   
+                            lines                 
+hello                       bb                    
+two                         中文 two              
+lines                       lines a               
+x x                         supercalifragilistic [1mb[0m
+bb                          日本語テキスト two    
+                            lines longerword      
+a                           word bb               
+中文 [1mb[0m two                  中文 two              
+lines                       lines end.            
+hello supercalifragilistic  ccc                   
+[1mb[0m two                                             
+lines                                             
+#12 width=57
+bb                      hello longerword two
+                        lines               
+日本語テキスト hello x   longerword [1mb[0m       
+#13 width=77
+[3m                            supercalifragilistic [0m[1;3mb[0m[3m                           [0m
+               hello ccc                                 中文                
+                                                                             
+                   bb                        supercalifragilistic word bb    
+                                                                             
+              x hello ccc                              ccc end.              
+                                                                             
+                 word a                           supercalifragilistic       
+                                                                             
+              a end. hello                                word               
+                                                                             
+               longerword                              x bb 中文             
+                                                                             
+              two                                                            
+              lines x word                                                   
+                                                                             
+                word ccc                         日本語テキスト [1mb[0m two        
+                                                 lines                       
+                                                                             
+                   [1mb[0m                                    bb two               
+                                                        lines x              
+                                                                             
+               hello ccc                             longerword a            
+                                                                             
+                  word                                                       
+                                                                             
+    [1mb[0m 日本語テキスト 日本語テキスト            bb a supercalifragilistic     
+                                                                             
+               x ccc 中文                                                    
+#14 width=35
+                           ccc
+                         a a a
+          supercalifragilistic
+                          word
+                          x a 
+          日本語テキスト hello
+                      end. two
+                      lines   
+                     x end. bb
+                          end.
+                            bb
+             bb ccc longerword
+                         hello
+          word longerword end.
+                           ccc
+          supercalifragilistic
+日本語テキスト 日本語テキスト 
+                      two     
+                      lines bb
+                       ccc x [1mb[0m
+        supercalifragilistic a
+                       bb  ccc
+             word longerword x
+                          end.
+            bb longerword word
+                       bb end.
+                          end.
+                             [1mb[0m
+        日本語テキスト [1mb[0m hello
+                        a end.
+#15 width=54
+bb 中文                                               
+                                                      
+two                                                   
+lines x hello                                         
+                                                      
+中文 supercalifragilistic hello                       
+#16 width=42
+ end.      [1mb[0m     two    x a            
+                 lines  日本語…        
+longer…  end.     a                    
+a                                      
+#17 width=38
+中文                      
+longerword                
+日本語テキスト two        
+lines supercalifragilistic
+word ccc bb               
+longerword                
+a word                    
+bb word                   
+bb [1mb[0m                      
+[1mb[0m                         
+bb                        
+word bb two               
+lines                     
+hello word                
+bb a longerword           
+longerword                
+x two                     
+lines 中文                
+hello                     
+ word end.                
+supercalifragilistic 中文 
+word                      
+ccc supercalifragilistic  
+ longerword               
+[1mb[0m end.                    
+bb bb                     
+hello a                   
+word supercalifragilistic 
+#18 width=64
+hello        bb         bb end. longerword                
+                                                          
+中文        中文        hello                             
+                                                          
+  a         hello end.  longerword supercalifragilistic bb
+                                                          
+longerword  end. hello                                    
+#19 width=58
+                                 [1mb[0m          
+     longerword a            word two       
+                             lines 中文     
+          [1mb[0m a                 two           
+                              lines [1mb[0m       
+         two            中文 longerword ccc 
+         lines                              
+         two                     a          
+         lines                              
+       two                 longerword two   
+       lines  a            lines            
+supercalifragilistic bb          a          
+                        中文 longerword word

@@ -1,0 +1,17 @@
+Ratio: [31mPlease enter a number[0m
+Ratio: 1000.0
+Ratio [1;36m(1.5)[0m: 1.5
+F: 0.5
+F: 5.0
+F: -inf
+F: nan
+F: 10.25
+F: 0.1
+F: 0.0
+F: inf
+F: inf
+F: 1e+50
+F: [31mPlease enter a number[0m
+F: [31mPlease enter a number[0m
+F: [31mPlease enter a number[0m
+F: 7.0

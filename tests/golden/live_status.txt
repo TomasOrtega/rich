@@ -1,0 +1,3 @@
+[?25l[32m⠋[0m Working...[2K[32m⠙[0m Working...[2K[32m⠹[0m Still working [1mhard[0m[2Klog line
+[32m⠸[0m Still working [1mhard[0m[2K[31m◜[0m Still working [1mhard[0m[2K[31m◝[0m Still working [1mhard[0m[2K[31m◡[0m Still working [1mhard[0m[2K[31m◡[0m Still working [1mhard[0m[2K[31m◟[0m Still working [1mhard[0m
+[?25h[1A[2K

@@ -1,0 +1,12 @@
+[1m[[0m[1m<[0m[1;95mcustom[0m[1m>[0m, multi
+b[1m][0m
+[1;31mred bold[0m plain [38;5;45mfg[0m[38;5;45;48;2;10;20;30m bg[0m
+[2;3m<class '__main__.Custom'>.__repr__ [0m
+[2;3mreturned empty string[0m
+[1m[[0m
+    [1m<[0m[1;95mrepr-error[0m[39m [0m[32m'Exceeds the limit [0m[32m([0m[32m4300[0m
+[32mdigits[0m[32m)[0m[32m for integer string conversion; [0m
+[32muse sys.set_int_max_str_digits[0m[32m([0m[32m)[0m[32m to [0m
+[32mincrease the limit'[0m[1m>[0m,
+    [1;36m7[0m
+[1m][0m

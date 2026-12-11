@@ -1,4 +1,11 @@
 import Rich
+import Rich.Table
+import Rich.Columns
+import Rich.Tree
+import Rich.Panel
+import Rich.Export
+import Rich.Json
+import Rich.Syntax
 
 /-!
 # Benchmarks (Lean side)
@@ -34,6 +41,31 @@ def highlightLines : Array String := (List.range 100).toArray.map fun i =>
   "{" ++ s!"'id': {i}, 'name': 'item-{i}', 'price': {quarterRepr i}, 'tags': ['a', 'b'], " ++
   s!"'ok': True, 'url': 'https://example.com/{i}', 'none': None" ++ "}"
 
+def makeTable : Table := Id.run do
+  let mut t := Table.new (title := "Benchmark table") (box := Box.ROUNDED) (headerStyle := "bold magenta")
+  for name in ["ID", "Name", "Description", "Price", "Status"] do
+    t := t.addColumn name (justify := if name == "ID" || name == "Price" then .right else .left)
+  for i in [0:30] do
+    t := t.addRow [toString i, s!"Item {i}", s!"A [italic]longer[/italic] description for item {i}",
+      PyFloat.formatF (i.toFloat * 3.5) 2, if i % 3 != 0 then "[green]ok[/green]" else "[red]fail[/red]"]
+  return t
+
+def makeTree : Tree := Id.run do
+  let mut tree := Tree.new "[bold]root"
+  for i in [0:4] do
+    tree := tree.add s!"branch {i}" (build := fun a => Id.run do
+      let mut a := a
+      for j in [0:3] do
+        a := a.add s!"[green]leaf {i}.{j}" (build := fun b => Id.run do
+          let mut b := b
+          for k in [0:2] do
+            b := b.add s!"[dim]item {i}.{j}.{k}"
+          return b)
+      return a)
+  return tree
+
+def columnItems : List String := (List.range 60).map fun i => s!"item number {i}"
+
 structure Data where
   paragraph : String
   samplePy : String
@@ -55,7 +87,30 @@ def workloads : Array Workload := #[
       return none },
   { name := "highlight", run := fun _ c => do
       for l in highlightLines do c.print l (markup := some false)
-      return none }
+      return none },
+  { name := "table", run := fun _ c => do
+      c.print makeTable
+      return none },
+  { name := "tree", run := fun _ c => do
+      c.print makeTree
+      return none },
+  { name := "panel", run := fun d c => do
+      let para := String.ofList (d.paragraph.toList.take 600)
+      c.print (Panel.new (Panel.new (Panel.new para (title := some (.str "inner")))
+        (title := some (.str "middle")) (subtitle := some (.str "sub"))) (title := some (.str "outer")))
+      return none },
+  { name := "columns", run := fun _ c => do
+      c.print (Columns.new columnItems)
+      return none },
+  { name := "syntax", run := fun d c => do
+      c.print (Syntax.new d.samplePy "python" (lineNumbers := true) (theme := "monokai"))
+      return none },
+  { name := "pretty_json", run := fun d c => do
+      c.print (JSON.new! d.sampleJson)
+      return none },
+  { name := "export_html", record := true, run := fun _ c => do
+      c.print makeTable
+      return some (← c.exportHtml) }
 ]
 
 def mkConsole (record : Bool) : IO (Console × IO.Ref IO.FS.Stream.Buffer) :=

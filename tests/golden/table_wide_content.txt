@@ -1,0 +1,44 @@
+┏━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mid[0m[1m [0m│[1m [0m[1mtext                              [0m[1m [0m│[1m [0m[1mmore                              [0m[1m [0m┃
+┠────┼────────────────────────────────────┼────────────────────────────────────┨
+┃ 0  │ Lorem ipsum dolor sit amet,        │                                    ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna aliqua.     │                                    ┃
+┠────┼────────────────────────────────────┼────────────────────────────────────┨
+┃ 1  │ Lorem ipsum dolor sit amet,        │ word word word word                ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna             │                                    ┃
+┃    │ aliqua.Lorem ipsum dolor sit amet, │                                    ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna aliqua.     │                                    ┃
+┠────┼────────────────────────────────────┼────────────────────────────────────┨
+┃ 2  │ Lorem ipsum dolor sit amet,        │ word word word word word word word ┃
+┃    │ consectetur adipiscing elit, sed   │ word                               ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna             │                                    ┃
+┃    │ aliqua.Lorem ipsum dolor sit amet, │                                    ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna             │                                    ┃
+┃    │ aliqua.Lorem ipsum dolor sit amet, │                                    ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna aliqua.     │                                    ┃
+┠────┼────────────────────────────────────┼────────────────────────────────────┨
+┃ 3  │ Lorem ipsum dolor sit amet,        │ word word word word word word word ┃
+┃    │ consectetur adipiscing elit, sed   │ word word word word word           ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna aliqua.     │                                    ┃
+┠────┼────────────────────────────────────┼────────────────────────────────────┨
+┃ 4  │ Lorem ipsum dolor sit amet,        │ word word word word word word word ┃
+┃    │ consectetur adipiscing elit, sed   │ word word word word word word word ┃
+┃    │ do eiusmod tempor incididunt ut    │ word word                          ┃
+┃    │ labore et dolore magna             │                                    ┃
+┃    │ aliqua.Lorem ipsum dolor sit amet, │                                    ┃
+┃    │ consectetur adipiscing elit, sed   │                                    ┃
+┃    │ do eiusmod tempor incididunt ut    │                                    ┃
+┃    │ labore et dolore magna aliqua.     │                                    ┃
+┗━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛

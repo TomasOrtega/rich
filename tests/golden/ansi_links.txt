@@ -1,0 +1,11 @@
+]8;id=14401627;https://example.com\link]8;;\ after
+[link https://example.com]link[none][/link 
+https://example.com] after[/none]
+]8;id=14401629;https://a.b/c?d=e;f\[1mbold link[0m]8;;\ done
+[bold link https://a.b/c?d=e;f]bold link[/bold link 
+https://a.b/c?d=e;f] done
+x y
+x y
+]8;id=14401632;http://x\a]8;;\]8;id=14401633;http://x\[32mb[0m]8;;\[32mc[0md
+[link http://x]a[color(2) link http://x][/link 
+http://x]b[color(2)][/color(2) link http://x]c[/color(2)]d

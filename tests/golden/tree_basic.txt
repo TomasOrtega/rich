@@ -1,0 +1,14 @@
+Root
+├── Fruit
+│   ├── Apple
+│   ├── Banana
+│   └── Citrus
+│       ├── Orange
+│       └── Lemon
+├── Vegetables
+│   └── Carrot
+└── Nuts
+Lonely root
+One child
+└── only
+    └── grandchild

@@ -1,0 +1,8 @@
+x = [[94m1[0m, [94m2[0m]
+[96mprint[0m(x)
+
+'x = [1, 2]\nprint(x)\n'
+def fib(n: int) -> int:
+[90m    [0m[33m"""Return the n-th Fibonacci number."""[0m
+    [94mif[0m n < [94m2[0m:  [2m# base case[0m
+

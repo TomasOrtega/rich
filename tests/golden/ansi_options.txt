@@ -1,0 +1,25 @@
+[1;31mred[0m[1m text[0m
+[1msecond line[0m
+[bold][color(1)]red[/color(1)] 
+text[bold]
+[/bold]second line[/bold]
+[31mred[0m text
+second line
+[color(1)]red[/color(1)] text
+second line
+[31;44mred[0m[44m text[0m
+[44msecond line[0m
+[on blue][color(1)]red[/color(1)] 
+text[on blue]
+[/on blue]second line[/on blue]
+a long line that will not wrap at all in
+this width
+a long line that will not wrap at all in
+this width
+ends without newline
+ends without newline
+|
+        Tab[1mbed  [0m[1mx[0m
+        Tab[bold]bed    x[/bold]
+        Tab     default
+        Tab     default

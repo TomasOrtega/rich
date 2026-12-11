@@ -1,0 +1,40 @@
+                  Root                  
+           ├──     Fruit                
+           │   ├──   Apple              
+           │   ├──   Banana             
+           │   └──   Citrus             
+           │       ├── Orange           
+           │       └── Lemon            
+           ├──   Vegetables             
+           │   └──   Carrot             
+           └──      Nuts                
+                                    Root
+                      ├──          Fruit
+                      │   ├──      Apple
+                      │   ├──     Banana
+                      │   └──     Citrus
+                      │       ├── Orange
+                      │       └──  Lemon
+                      ├──     Vegetables
+                      │   └──     Carrot
+                      └──           Nuts
+Root                                    
+├── Fruit                               
+│   ├── Apple                           
+│   ├── Banana                          
+│   └── Citrus                          
+│       ├── Orange                      
+│       └── Lemon                       
+├── Vegetables                          
+│   └── Carrot                          
+└── Nuts                                
+Root                                    
+├── Fruit                               
+│   ├── Apple                           
+│   ├── Banana                          
+│   └── Citrus                          
+│       ├── Orange                      
+│       └── Lemon                       
+├── Vegetables                          
+│   └── Carrot                          
+└── Nuts                                

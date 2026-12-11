@@ -1,0 +1,10 @@
+apple  elderberry kiwi      orange    strawberry watermelon
+banana fig        lemon     papaya    tangerine  xigua     
+cherry grape      mango     quince    ugli       yam       
+date   honeydew   nectarine raspberry vanilla    zucchini  
+apple banana cherry date elderberry fig grape
+apple banana cherry date elderberry
+watermelon strawberry orange    kiwi      elderberry apple 
+xigua      tangerine  papaya    lemon     fig        banana
+yam        ugli       quince    mango     grape      cherry
+zucchini   vanilla    raspberry nectarine honeydew   date  

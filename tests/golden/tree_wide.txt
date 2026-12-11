@@ -1,0 +1,22 @@
+A root label that is 
+long enough to wrap 
+around
+├── A child label which 
+│   also wraps over 
+│   several lines
+│   ├── Grandchild with 
+│   │   more words that 
+│   │   wrap
+│   │   └── Great 
+│   │       grandchild 
+│   │       deep in the 
+│   │       tree
+│   └── 中文字符的标签很
+│       宽
+├── multi
+│   line
+│   label
+│   └── child
+│       of multi
+└── last child with 
+    wrapping text here

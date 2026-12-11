@@ -1,0 +1,10 @@
+⠋ a long    
+  text      
+  inside a  
+  group that
+  will wrap 
+▐|\_… wrap  
+      me    
+      please
+⠋ plain text
+wraps here

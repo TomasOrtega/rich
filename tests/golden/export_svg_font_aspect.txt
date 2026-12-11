@@ -1,0 +1,130 @@
+[1mAspect[0m ratio test
+[92m──────────── [0mrule[92m ────────────[0m
+<svg class="rich-terminal" viewBox="0 0 318 98.8" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-4045376310-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-4045376310-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-4045376310-r1 { fill: #c5c8c6;font-weight: bold }
+.terminal-4045376310-r2 { fill: #c5c8c6 }
+.terminal-4045376310-r3 { fill: #00823d }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-4045376310-clip-terminal">
+      <rect x="0" y="0" width="299.0" height="47.8" />
+    </clipPath>
+    <clipPath id="terminal-4045376310-line-0">
+    <rect x="0" y="1.5" width="300" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="316" height="96.8" rx="8"/><text class="terminal-4045376310-title" fill="#c5c8c6" text-anchor="middle" x="158" y="27">Rich</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-4045376310-clip-terminal)">
+    
+    <g class="terminal-4045376310-matrix">
+    <text class="terminal-4045376310-r1" x="0" y="20" textLength="60" clip-path="url(#terminal-4045376310-line-0)">Aspect</text><text class="terminal-4045376310-r2" x="60" y="20" textLength="110" clip-path="url(#terminal-4045376310-line-0)">&#160;ratio&#160;test</text><text class="terminal-4045376310-r2" x="300" y="20" textLength="10" clip-path="url(#terminal-4045376310-line-0)">
+</text><text class="terminal-4045376310-r3" x="0" y="44.4" textLength="130" clip-path="url(#terminal-4045376310-line-1)">────────────&#160;</text><text class="terminal-4045376310-r2" x="130" y="44.4" textLength="40" clip-path="url(#terminal-4045376310-line-1)">rule</text><text class="terminal-4045376310-r3" x="170" y="44.4" textLength="130" clip-path="url(#terminal-4045376310-line-1)">&#160;────────────</text><text class="terminal-4045376310-r2" x="300" y="44.4" textLength="10" clip-path="url(#terminal-4045376310-line-1)">
+</text>
+    </g>
+    </g>
+</svg>
+<svg class="rich-terminal" viewBox="0 0 456 98.8" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .u-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .u-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .u-r1 { fill: #c5c8c6;font-weight: bold }
+.u-r2 { fill: #c5c8c6 }
+.u-r3 { fill: #00823d }
+    </style>
+
+    <defs>
+    <clipPath id="u-clip-terminal">
+      <rect x="0" y="0" width="437.0" height="47.8" />
+    </clipPath>
+    <clipPath id="u-line-0">
+    <rect x="0" y="1.5" width="438" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="454" height="96.8" rx="8"/><text class="u-title" fill="#c5c8c6" text-anchor="middle" x="227" y="27">Rich</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#u-clip-terminal)">
+    
+    <g class="u-matrix">
+    <text class="u-r1" x="0" y="20" textLength="87.6" clip-path="url(#u-line-0)">Aspect</text><text class="u-r2" x="87.6" y="20" textLength="160.6" clip-path="url(#u-line-0)">&#160;ratio&#160;test</text><text class="u-r2" x="438" y="20" textLength="14.6" clip-path="url(#u-line-0)">
+</text><text class="u-r3" x="0" y="44.4" textLength="189.8" clip-path="url(#u-line-1)">────────────&#160;</text><text class="u-r2" x="189.8" y="44.4" textLength="58.4" clip-path="url(#u-line-1)">rule</text><text class="u-r3" x="248.2" y="44.4" textLength="189.8" clip-path="url(#u-line-1)">&#160;────────────</text><text class="u-r2" x="438" y="44.4" textLength="14.6" clip-path="url(#u-line-1)">
+</text>
+    </g>
+    </g>
+</svg>
