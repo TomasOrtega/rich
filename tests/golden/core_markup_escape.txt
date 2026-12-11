@@ -1,0 +1,5 @@
+escaped [bold] not a tag
+double \[1mbold after backslash[0m
+unknown  tag and [1, 2, 3] list
+unclosed [1mtag runs to end[0m
+]8;id=3827686;https://example.com\a link]8;;\ after

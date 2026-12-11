@@ -1,0 +1,12 @@
+one
+[1mtwo[0m
+[3mthree[0m
+[4;32mstyled group[0m
+constraine
+d to ten 
+cells wide
+a
+b
+
+
+after newlines

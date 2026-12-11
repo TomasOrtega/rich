@@ -1,0 +1,7 @@
+[1;31mHello[0m[1m [0m[1;44mWorld[0m
+plain [32mstyled[0m [3mtext[0m
+the [1;33mquick[0m brown [1;33mfox[0m jumps over the [1;33mlazy[0m dog
+tabs    and     more    tabs
+[31mred[0m then [34mblue[0m[4m appended[0m
+right
+[7mcenter[0m

@@ -1,0 +1,17 @@
+[1m{[0m[32m'id'[0m: [1;36m1[0m, [32m'name'[0m: [32m'item-1'[0m, [32m'price'[0m: [1;36m1.25[0m, [32m'tags'[0m: [1m[[0m[32m'a'[0m, 
+[32m'b'[0m[1m][0m, [32m'ok'[0m: [3;92mTrue[0m, [32m'none'[0m: [3;35mNone[0m[1m}[0m
+Numbers: [1;36m0[0m [1;36m-1[0m [1;36m3.14[0m [1;36m1e10[0m [1;36m2.5e-3[0m [1;36m0xdeadBEEF[0m [1;36m1+2j[0m [1;36m-3.5e2-4j[0m and
+12abc
+URL [4;94mhttps://example.com/path?[0m[4;94mq[0m[4;94m=[0m[4;94m1[0m[4;94m&[0m[4;94mr[0m[4;94m=[0m[4;94m2[0m[4;94m#frag[0m and 
+[4;94mfile:///tmp/x.txt[0m [4;94mws://host:80/[0m
+Paths: [35m/usr/local/bin/[0m[95mpython3[0m [35m/home/user/[0m and .[35m/relative/[0m[95mnot[0m
+IPs [1;92m192.168.0.1[0m ::[1;36m1[0m [1;92mfe80::1ff:fe23:4567:890a[0m 
+[1;92m2001:db8::8a2e:370:7334[0m
+MAC [1;92m00:1A:2B:3C:4D:5E[0m [1;92m00-1A-2B-3C-4D-5E[0m [1;92m0123.4567.89ab[0m EUI64
+[1;92m00:1A:2B:3C:4D:5E:6F:70[0m
+UUID [93m123e4567-e89b-12d3-a456-426614174000[0m
+[1m<[0m[1;95mFoo[0m[39m [0m[33mbar[0m[39m=[0m[1;36m1[0m[39m [0m[33mbaz[0m[39m=[0m[32m"qux"[0m[1m>[0m [1;35mcall[0m[1m([0mfoo, [1;35mbar.baz[0m[1m([0m[1;36m1[0m[1m)[0m[1m)[0m [33m...[0m Ellipsis
+Strings: [32m'single'[0m [32m"double"[0m [32mb'bytes'[0m [32m'''triple'''[0m 
+[32m"""triple2"""[0m [32m'esc\'aped'[0m
+attrs: [33mx[0m=[1;36m1[0m [33my[0m=[32m"two"[0m [33mz[0m=[35mthree[0m
+unicode: café 中文 😀 [32m'naïve'[0m [1;36m42[0m

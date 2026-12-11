@@ -1,0 +1,40 @@
+import Lake
+open Lake DSL System
+
+package rich where
+  version := v!"0.1.0"
+  description := "Rich text and beautiful formatting in the terminal, for Lean 4 (a port of Python's rich)"
+  keywords := #["terminal", "ansi", "color", "formatting", "cli", "table", "progress", "markdown", "syntax-highlighting"]
+  license := "MIT"
+
+/-- Native helpers (terminal size). -/
+target rich_ffi.o pkg : FilePath := do
+  let oFile := pkg.buildDir / "c" / "rich_ffi.o"
+  let srcJob ← inputTextFile <| pkg.dir / "c" / "rich_ffi.c"
+  let weakArgs := #["-I", (← getLeanIncludeDir).toString]
+  buildO oFile srcJob weakArgs #["-fPIC", "-O2"] "cc" getLeanTrace
+
+@[default_target]
+lean_lib Rich where
+  moreLinkObjs := #[rich_ffi.o]
+
+lean_exe «rich-demo» where
+  root := `examples.Demo
+
+/-- Parity tests against Python rich (golden files in tests/golden). -/
+lean_lib RichTests where
+  srcDir := "."
+  roots := #[`tests.Harness]
+  globs := #[.one `tests.Harness, .submodules `tests.Parity]
+
+@[test_driver]
+lean_exe «rich-tests» where
+  root := `tests.Main
+
+/-- Benchmarks against Python rich: see bench/. -/
+lean_exe «rich-bench» where
+  root := `bench.Bench
+
+/-- Startup-time probe for the benchmarks. -/
+lean_exe «rich-hello» where
+  root := `bench.Hello

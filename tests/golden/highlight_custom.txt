@@ -1,0 +1,3 @@
+Send funds to [1;35mmoney@example.org[0m or [1;35madmin@x.co.uk[0m
+[1;31mhello[0m world, [1;31mhello[0m there
+foo [4mbar[0m [4mbaz[0m

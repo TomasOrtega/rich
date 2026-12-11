@@ -1,0 +1,10 @@
+left                          
+[44m            [0m[44mcenter[0m[44m            [0m
+                         right
+          multi               
+          line text           
+           pad off
+                              
+              v               
+                              
+          justified           

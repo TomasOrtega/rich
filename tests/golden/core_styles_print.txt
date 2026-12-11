@@ -1,0 +1,8 @@
+[1;31;47mstyled whole[0m
+one | two | three END
+width limited width limited 
+width limited width limited 
+width limited 
+
+xy
+bold italic #123456 on color(200)

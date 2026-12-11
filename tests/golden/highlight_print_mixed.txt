@@ -1,0 +1,4 @@
+[1mMarkup[0m with [1;36m123[0m and [32m'str'[0m and [3;35mNone[0m [1;36m456[0m [3;92mTrue[0m [3;35mNone[0m 
+[1;36m1.5[0m
+highlight off 123
+[4;31mhttps://example.com[0m trailing [1;36m7[0m

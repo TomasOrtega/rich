@@ -1,0 +1,6 @@
+Hello, [1;35mWorld[0m!
+[3;32mitalic green[0m and [1;37;44m bold on blue [0m
+[38;2;255;136;0mtruecolor[0m [38;5;39m256[0m [38;2;10;20;30mrgb[0m [91;48;5;237mnamed[0m
+[1mbold [0m[1;3mboth[0m[1m bold[0m plain
+[1mb[0m [3mi[0m [4mu[0m [9ms[0m [2md[0m [7mr[0m [53mo[0m [21muu[0m [5mbl[0m [6mb2[0m [8mc[0m [51mf[0m [52me[0m
+nb [1mx[0m

@@ -1,0 +1,7 @@
+[31;47m            [0m
+[31;47m            [0m
+[31;47m  [0m[31;47mHi there[0m[31;47m  [0m
+[31;47m            [0m
+[31;47m            [0m
+      Indented text that wraps
+      around the narrow width 

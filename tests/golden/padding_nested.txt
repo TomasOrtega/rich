@@ -1,0 +1,12 @@
+                        
+ [41m                      [0m 
+ [41m  [0m[1;41mNested [not [0m[41m      [0m[41m  [0m 
+ [41m  [0m[1;41mmarkup][0m[41m           [0m[41m  [0m 
+ [41m                      [0m 
+                        
+   xxxxxxxxxxxxxxxxxx   
+   xxxxxxxxxxxxxxxxxx   
+   xxxx                 
+[42m                        [0m
+[42m [0m[42m                      [0m[42m [0m
+[42m                        [0m
