@@ -1,26 +1,33 @@
 """Core parity cases: markup, styles, colors, text wrapping/justification, containers, console.print."""
+
 from harness import case, main
-from rich.text import Text
-from rich.style import Style
 from rich.align import Align
 from rich.console import Group, NewLine
-from rich.styled import Styled
 from rich.constrain import Constrain
 from rich.containers import Renderables
+from rich.style import Style
+from rich.styled import Styled
+from rich.text import Text
 from rich.theme import Theme
 
-LOREM = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor "
-         "incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud "
-         "exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.")
+LOREM = (
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor "
+    "incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud "
+    "exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+)
 
 
 @case("core_markup_basic")
 def _(c):
     c.print("Hello, [bold magenta]World[/bold magenta]!")
     c.print("[italic green]italic green[/] and [bold white on blue] bold on blue [/]")
-    c.print("[#ff8800]truecolor[/] [color(39)]256[/] [rgb(10,20,30)]rgb[/] [bright_red on grey23]named[/]")
+    c.print(
+        "[#ff8800]truecolor[/] [color(39)]256[/] [rgb(10,20,30)]rgb[/] [bright_red on grey23]named[/]"
+    )
     c.print("[bold]bold [italic]both[/italic] bold[/bold] plain")
-    c.print("[b]b[/b] [i]i[/i] [u]u[/u] [s]s[/s] [d]d[/d] [r]r[/r] [o]o[/o] [uu]uu[/uu] [blink]bl[/] [blink2]b2[/] [conceal]c[/] [frame]f[/] [encircle]e[/]")
+    c.print(
+        "[b]b[/b] [i]i[/i] [u]u[/u] [s]s[/s] [d]d[/d] [r]r[/r] [o]o[/o] [uu]uu[/uu] [blink]bl[/] [blink2]b2[/] [conceal]c[/] [frame]f[/] [encircle]e[/]"
+    )
     c.print("[not bold]nb[/] [bold not italic]x[/]")
 
 
@@ -119,12 +126,16 @@ def _(c):
 
 @case("core_color_256", color_system="256")
 def _(c):
-    c.print("[#ff8800]orange[/] [#123456]dark[/] [#808080]gray[/] [rgb(255,0,0)]red[/] [color(200)]n[/] [red]std[/]")
+    c.print(
+        "[#ff8800]orange[/] [#123456]dark[/] [#808080]gray[/] [rgb(255,0,0)]red[/] [color(200)]n[/] [red]std[/]"
+    )
 
 
 @case("core_color_standard", color_system="standard")
 def _(c):
-    c.print("[#ff8800]orange[/] [#123456]dark[/] [#808080]gray[/] [color(200)]n[/] [bright_cyan]bc[/]")
+    c.print(
+        "[#ff8800]orange[/] [#123456]dark[/] [#808080]gray[/] [color(200)]n[/] [bright_cyan]bc[/]"
+    )
 
 
 @case("core_color_windows", color_system="windows")

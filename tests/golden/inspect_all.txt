@@ -17,7 +17,7 @@
 [34m│[0m                  [3;33mdims[0m = [1;36m2[0m                                                                                  [34m│[0m
 [34m│[0m               [2;3;33m__doc__[0m = [32m'A point in 2D space.\n\nPoints can be added and scaled.\n\n    Indented third [0m    [34m│[0m
 [34m│[0m                         [32mparagraph        with a tab.\n'[0m                                                    [34m│[0m
-[34m│[0m       [2;3;33m__firstlineno__[0m = [1;36m17[0m                                                                                 [34m│[0m
+[34m│[0m       [2;3;33m__firstlineno__[0m = [1;36m18[0m                                                                                 [34m│[0m
 [34m│[0m                 [3;33mlabel[0m = [32m'pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp'[0m           [34m│[0m
 [34m│[0m            [2;3;33m__module__[0m = [32m'__main__'[0m                                                                         [34m│[0m
 [34m│[0m               [3;33m_origin[0m = [1m([0m[1;36m0[0m, [1;36m0[0m[1m)[0m                                                                             [34m│[0m

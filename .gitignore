@@ -2,3 +2,7 @@
 __pycache__/
 /bench/results/*.out
 /tests/markdown/cases.jsonl
+/.venv
+/docs/_build
+/docbuild/.lake
+/docs/_static/screens

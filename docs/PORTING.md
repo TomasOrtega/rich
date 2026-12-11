@@ -5,26 +5,20 @@ This package is a faithful port of [Python rich](https://github.com/Textualize/r
 for the same inputs and console settings. Parity tests check this against Python
 rich (see *Testing* below).
 
-## Environment (Princeton Della, shared nodes)
+## Environment
 
 ```bash
-export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.33.0-rc2/bin:$PATH
-export LEAN_NUM_THREADS=1      # always single-threaded on shared nodes
-cd /scratch/gpfs/CSES/to1717/rich
-nice lake build Rich.Panel     # build only your own modules
+lake build Rich.Panel          # build one module
+uv sync                        # the Python reference: rich 15.0.0, Pygments, markdown-it-py
 ```
 
-* Python reference: `/scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python` (3.14, rich 15.0.0,
-  pygments, markdown-it-py). Sources:
-  `/scratch/gpfs/CSES/to1717/.venvs/rich-bench/lib/python3.14/site-packages/rich/`.
-* Run builds and tests with `nice` and single-threaded. Keep each run short. Don't run
-  `lake build` with no target, and don't build other agents' modules.
-* **Do not edit** core modules, `lakefile.lean`, `Rich.lean`, or anything outside the files you
-  are assigned. Several agents work at the same time, and Lake has no build lock, so changing
-  a shared module causes concurrent rebuild races. If you need a core change, work around it in
-  your module and describe it in your final report.
+* The Python reference sources are in `.venv/lib/python3.14/site-packages/rich/`.
+* Lake has no build lock, so don't run two builds in the same checkout at the same time.
+* Keep shared-cluster etiquette in mind on login nodes: build single-threaded
+  (`LEAN_NUM_THREADS=1`, `nice`) and send full builds and benchmarks to the batch system
+  (`sbatch scripts/slurm_all.sh`).
 
-## Core API (already written)
+## Core API
 
 | Python | Lean | Notes |
 |---|---|---|
@@ -137,7 +131,7 @@ Parity tests compare Lean output with golden files produced by Python rich:
    if __name__ == "__main__":
        main()
    ```
-   Generate with: `cd tests/gen && /scratch/gpfs/CSES/to1717/.venvs/rich-bench/bin/python <area>.py`.
+   Generate with: `cd tests/gen && uv run python <area>.py`.
    The goldens are `tests/golden/<name>.txt`. Prefix case names with your area.
    The harness console uses `color_system="truecolor"`, `force_terminal=True`,
    `highlight=False` (default), `_environ={}`, a fixed `get_datetime`

@@ -78,8 +78,13 @@ def _(c):
 
 @case("spinner_measure", width=40)
 def _(c):
-    for s in (Spinner("dots"), Spinner("dots", text="hello world"), Spinner("pong", text="x"),
-              Spinner("dots", text=Group("group text", "more")), Spinner("material")):
+    for s in (
+        Spinner("dots"),
+        Spinner("dots", text="hello world"),
+        Spinner("pong", text="x"),
+        Spinner("dots", text=Group("group text", "more")),
+        Spinner("material"),
+    ):
         m = Measurement.get(c, c.options, s)
         c.print(f"{m.minimum} {m.maximum}")
     m = Measurement.get(c, c.options.update_width(8), Spinner("dots", text="hello world"))

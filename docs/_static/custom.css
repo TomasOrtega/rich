@@ -1,0 +1,11 @@
+/* Terminal screenshots (SVG inlined from _static/screens): full width. */
+.rst-content svg.rich-terminal {
+  width: 100%;
+  max-width: 900px;
+  margin: 0.5em 0 1.5em;
+}
+
+.rst-content code,
+.rst-content pre {
+  font-family: "Fira Code", monospace;
+}

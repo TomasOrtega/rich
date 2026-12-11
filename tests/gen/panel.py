@@ -35,14 +35,23 @@ def _(c):
     c.print(Panel("Body", title="Right", title_align="right"))
     c.print(Panel("Body", subtitle="Sub"))
     c.print(Panel("Body", subtitle="Sub left", subtitle_align="left"))
-    c.print(Panel("Body", subtitle="Sub right", subtitle_align="right", title="T", title_align="left"))
+    c.print(
+        Panel("Body", subtitle="Sub right", subtitle_align="right", title="T", title_align="left")
+    )
 
 
 @case("panel_title_styles", width=40)
 def _(c):
     c.print(Panel("Body", title="[bold red]Markup[/] title", border_style="green"))
-    c.print(Panel("Body", title=Text("Text title", style="italic blue"), subtitle=Text("sub", style="on red"),
-                  border_style="yellow", style="on black"))
+    c.print(
+        Panel(
+            "Body",
+            title=Text("Text title", style="italic blue"),
+            subtitle=Text("sub", style="on red"),
+            border_style="yellow",
+            style="on black",
+        )
+    )
     c.print(Panel("Body", title="tab\there\nnewline"))
     c.print(Panel("Body", title="[]"))
     c.print(Panel("Body", title=Text("")))
@@ -58,10 +67,27 @@ def _(c):
 
 @case("panel_boxes", width=30)
 def _(c):
-    for b in [box.ASCII, box.ASCII2, box.ASCII_DOUBLE_HEAD, box.SQUARE, box.SQUARE_DOUBLE_HEAD,
-              box.MINIMAL, box.MINIMAL_HEAVY_HEAD, box.MINIMAL_DOUBLE_HEAD, box.SIMPLE, box.SIMPLE_HEAD,
-              box.SIMPLE_HEAVY, box.HORIZONTALS, box.ROUNDED, box.HEAVY, box.HEAVY_EDGE, box.HEAVY_HEAD,
-              box.DOUBLE, box.DOUBLE_EDGE, box.MARKDOWN]:
+    for b in [
+        box.ASCII,
+        box.ASCII2,
+        box.ASCII_DOUBLE_HEAD,
+        box.SQUARE,
+        box.SQUARE_DOUBLE_HEAD,
+        box.MINIMAL,
+        box.MINIMAL_HEAVY_HEAD,
+        box.MINIMAL_DOUBLE_HEAD,
+        box.SIMPLE,
+        box.SIMPLE_HEAD,
+        box.SIMPLE_HEAVY,
+        box.HORIZONTALS,
+        box.ROUNDED,
+        box.HEAVY,
+        box.HEAVY_EDGE,
+        box.HEAVY_HEAD,
+        box.DOUBLE,
+        box.DOUBLE_EDGE,
+        box.MARKDOWN,
+    ]:
         c.print(Panel("box", box=b, title="t", subtitle="s"))
 
 
@@ -69,7 +95,9 @@ def _(c):
 def _(c):
     c.print(Panel("Styled panel", style="white on blue"))
     c.print(Panel("Border only", border_style="bold red"))
-    c.print(Panel("[green]Both[/green]", style="italic", border_style="cyan on black", title="Title"))
+    c.print(
+        Panel("[green]Both[/green]", style="italic", border_style="cyan on black", title="Title")
+    )
     c.print(Panel(Text("Text\nlines", justify="right"), style="reverse"))
 
 
@@ -209,7 +237,11 @@ def _(c):
 def _(c):
     c.print(Panel("This is a long line of text that should wrap inside the panel nicely"))
     c.print(Panel.fit("This is a long line of text that should wrap inside the panel nicely"))
-    c.print(Panel(Text("No wrap text that is too long for the panel", no_wrap=True, overflow="ellipsis")))
+    c.print(
+        Panel(
+            Text("No wrap text that is too long for the panel", no_wrap=True, overflow="ellipsis")
+        )
+    )
 
 
 @case("panel_misc", width=40)
@@ -217,7 +249,9 @@ def _(c):
     c.print(Panel("pad and height", padding=1, height=6, title="T", subtitle="S"))
     c.print(Panel("fit with width", expand=False, width=30))
     c.print(Panel.fit("fit wide title", width=12, title="A title wider than width"))
-    c.print(Panel(Text("end", end=""), title=Text("styled title", style="reverse"), title_align="right"))
+    c.print(
+        Panel(Text("end", end=""), title=Text("styled title", style="reverse"), title_align="right")
+    )
     c.print(Panel("x" * 50, width=25, height=3))
     c.print(Panel("[bold]bold[/] markup", style="none", border_style="none"))
     c.print(Panel("narrow print"), width=12)

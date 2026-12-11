@@ -6,7 +6,6 @@ from rich.live import Live
 from rich.live_render import LiveRender
 from rich.padding import Padding
 from rich.progress_bar import ProgressBar
-from rich.spinner import Spinner
 from rich.status import Status
 from rich.text import Text
 from rich.tree import Tree
@@ -79,7 +78,9 @@ def _(c):
 
 @case("live_wide", width=20)
 def _(c):
-    with Live("a fairly long line of text that wraps at twenty", console=c, auto_refresh=False) as live:
+    with Live(
+        "a fairly long line of text that wraps at twenty", console=c, auto_refresh=False
+    ) as live:
         live.update("中文字符的标签很宽中文字符的标签很宽", refresh=True)
         c.print("x" * 30)
         live.update(Padding("padded", (1, 2), style="on blue"), refresh=True)
@@ -122,7 +123,7 @@ def _(c):
 
 @case("live_redirect", width=40)
 def _(c):
-    with Live("live display", console=c, auto_refresh=False) as live:
+    with Live("live display", console=c, auto_refresh=False):
         print("from print")
         print("\x1b[1;31mansi bold red\x1b[0m plain \x1b[4munder\x1b[24mline")
         print("\x1b[38;5;208mcolor 208\x1b[0m \x1b[48;2;10;20;30mtruecolor bg\x1b[0m")
@@ -193,7 +194,9 @@ def _(c):
 @case("live_status_console", width=30)
 def _(c):
     ticking(c, start=5.0, step=0.37)
-    status = c.status("[magenta]Loading[/]", spinner="bouncingBall", spinner_style="bold blue", speed=1.5)
+    status = c.status(
+        "[magenta]Loading[/]", spinner="bouncingBall", spinner_style="bold blue", speed=1.5
+    )
     status._live.auto_refresh = False
     status.start()
     for _ in range(4):

@@ -1,0 +1,15 @@
+# Builds the API reference with doc-gen4, kept out of the main package so that users of
+# `rich` don't download doc-gen4: `cd docbuild && lake build Rich:docs`.
+name = "docbuild"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "rich"
+path = "../"
+
+[[require]]
+name = "doc-gen4"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "v4.33.0-rc2"

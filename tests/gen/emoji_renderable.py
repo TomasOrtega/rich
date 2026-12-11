@@ -1,4 +1,5 @@
 """Parity cases for rich.emoji.Emoji (Lean: tests/Parity/EmojiRenderable.lean)."""
+
 from harness import case, main
 from rich.emoji import Emoji, NoEmoji
 from rich.style import Style
