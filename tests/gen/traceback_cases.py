@@ -629,7 +629,9 @@ def _(c):
 
 @case("traceback_suppress", width=100)
 def _(c):
-    helpers = os.path.abspath(S + "lib/helpers.py")
+    # A suppressed frame shows its path but no code. /etc/hosts is an absolute path that
+    # exists everywhere, so the output doesn't depend on where the repo is checked out.
+    helpers = "/etc/hosts"
     trace = Trace(
         [
             Stack(
@@ -643,8 +645,8 @@ def _(c):
         ]
     )
     with c.capture() as cap:
-        c.print(tb(trace, suppress=[S + "lib"], show_locals=True))
-    c.file.write(cap.get().replace(ROOT, "<ROOT>"))
+        c.print(tb(trace, suppress=["/etc"], show_locals=True))
+    c.file.write(cap.get())
 
 
 @case("traceback_standard_colors", width=100, color_system="standard")
