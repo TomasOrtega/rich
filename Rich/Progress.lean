@@ -398,7 +398,9 @@ instance : LengthHint (List α) := ⟨fun l => some l.length⟩
 instance : LengthHint (Subarray α) := ⟨fun s => some s.size⟩
 instance : LengthHint Std.Legacy.Range := ⟨fun r => some r.size⟩
 
-/-- The background thread advancing a tracked task when auto refresh is on (rich `_TrackThread`). -/
+/-- The background thread advancing a tracked task when auto refresh is on (rich `_TrackThread`).
+The final update advances only the remaining steps, preserving initial completion and any
+other advances to the task rather than copying upstream's absolute-count overwrite. -/
 structure TrackThread where
   done : IO.Ref Bool
   completed : IO.Ref Nat
@@ -428,7 +430,8 @@ def start (p : Progress) (taskId : TaskID) (updatePeriod : Float) : IO TrackThre
       if last != c then
         p.advance taskId (.int ((c : Int) - last))
         last := c
-    p.update taskId (completed := some (.int (← completed.get))) (refresh := true)
+    let c ← completed.get
+    p.update taskId (advance := some (.int ((c : Int) - last))) (refresh := true)
   return { done, completed, thread }
 
 /-- Stop the thread and wait for its final update. -/
@@ -793,7 +796,8 @@ def readLine (r : Reader) : IO String := do
   | none => throw (IO.userError "UnicodeDecodeError: 'utf-8' codec can't decode the line")
 
 /-- Read lines until their total size reaches `hint` (all lines with `none`) (rich
-`_Reader.readlines`). -/
+`_Reader.readlines`). String results require valid UTF-8 even in binary mode; invalid data
+raises a decoding error. Use `readBytes` or `readLineBytes` for arbitrary binary data. -/
 def readLines (r : Reader) (hint : Option Nat := none) : IO (Array String) := do
   r.checkOpen
   let mut lines : Array String := #[]
@@ -812,7 +816,13 @@ def readLines (r : Reader) (hint : Option Nat := none) : IO (Array String) := do
     let line ← r.lineBytes
     if line.isEmpty then break
     bytes := bytes + line.size
-    lines := lines.push (String.fromUTF8? line |>.getD "")
+    let text ← match String.fromUTF8? line with
+      | some s => pure s
+      | none =>
+        -- The failed line and any valid prefix have already been consumed.
+        r.advance bytes
+        throw (IO.userError "UnicodeDecodeError: 'utf-8' codec can't decode the line")
+    lines := lines.push text
     total := total + line.size
     if let some h := hint then
       if h > 0 && total ≥ h then break
