@@ -207,6 +207,13 @@ def takeBuffer (c : Console) : IO (Array Segment) := do
     let b := threadBuffer s tid
     (b.buffer, setThreadBuffer s tid { b with buffer := #[] })
 
+/-- Render segments to the console's file and flush it. -/
+private def writeOut (c : Console) (buffer : Array Segment) : IO Unit := do
+  let text := c.renderBuffer buffer
+  if !text.isEmpty then
+    c.file.putStr text
+  c.file.flush
+
 /-- Write this thread's buffered segments if not inside a buffer context (rich `_check_buffer`). -/
 def checkBuffer (c : Console) : IO Unit := do
   let tid ← IO.getTID
@@ -219,11 +226,7 @@ def checkBuffer (c : Console) : IO Unit := do
         { setThreadBuffer s tid { b with buffer := #[] } with
           recordBuffer := if c.record then s.recordBuffer ++ b.buffer else s.recordBuffer })
     else (none, s)
-  if let some buffer := taken then
-    let text := c.renderBuffer buffer
-    if !text.isEmpty then
-      c.file.putStr text
-    c.file.flush
+  if let some buffer := taken then c.writeOut buffer
 
 def enterBuffer (c : Console) : IO Unit := do
   let tid ← IO.getTID
@@ -243,12 +246,26 @@ def withBuffer (c : Console) (act : IO α) : IO α := do
   c.enterBuffer
   try act finally c.exitBuffer
 
-/-- Append segments to the output buffer and flush if not buffering. -/
+/-- Append segments to this thread's output buffer and flush if not buffering. -/
 def writeSegments (c : Console) (segs : Array Segment) : IO Unit := do
+  -- Only a thread adds or removes its own entry, so an empty table means this thread is not
+  -- buffering: the usual unbuffered print then needs no thread id (a system call) and no
+  -- table update.
+  let (buffered, out) ← c.state.modifyGet fun s =>
+    if !s.threadBuffers.isEmpty then ((true, none), s)
+    else if s.quiet then ((false, none), s)
+    else ((false, some segs),
+      if c.record then { s with recordBuffer := s.recordBuffer ++ segs } else s)
+  if let some segs := out then c.writeOut segs
+  if !buffered then return
   let tid ← IO.getTID
+  -- `HashMap.modify` keeps the entry unshared, so `++` appends in place and a long capture
+  -- stays linear (a `getD` copy would duplicate the whole buffer on every write).
   c.state.modify fun s =>
-    let b := threadBuffer s tid
-    setThreadBuffer s tid { b with buffer := b.buffer ++ segs }
+    { s with threadBuffers :=
+      if s.threadBuffers.contains tid then
+        s.threadBuffers.modify tid fun b => { b with buffer := b.buffer ++ segs }
+      else s.threadBuffers.insert tid { buffer := segs } }
   c.checkBuffer
 
 /-- Gather print arguments into renderables (rich `_collect_renderables`). -/
