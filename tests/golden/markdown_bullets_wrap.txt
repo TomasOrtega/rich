@@ -1,0 +1,5 @@
+
+[1m • [0ma bullet item that is
+[1m   [0mlong enough to wrap  
+[1m   [0m[1m • [0mnested item that  
+[1m   [0m[1m   [0malso wraps around 

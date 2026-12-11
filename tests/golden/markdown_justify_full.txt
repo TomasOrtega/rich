@@ -1,0 +1,11 @@
+Lorem ipsum dolor sit amet,  consectetur
+adipiscing elit, sed do  eiusmod  tempor
+incididunt ut  labore  et  dolore  magna
+aliqua. Ut enim ad  minim  veniam,  quis
+nostrud.
+
+[35m▌ [0m[35mLorem[0m[35m   [0m[35mipsum[0m[35m   [0m[35mdolor[0m[35m   [0m[35msit[0m[35m    [0m[35mamet,[0m
+[35m▌ [0m[35mconsectetur[0m[35m [0m[35madipiscing[0m[35m [0m[35melit,[0m[35m [0m[35msed[0m[35m  [0m[35mdo[0m
+[35m▌ [0m[35meiusmod[0m[35m [0m[35mtempor[0m[35m [0m[35mincididunt[0m[35m [0m[35mut[0m[35m  [0m[35mlabore[0m
+[35m▌ [0m[35met[0m[35m [0m[35mdolore[0m[35m [0m[35mmagna[0m[35m [0m[35maliqua.[0m[35m [0m[35mUt[0m[35m  [0m[35menim[0m[35m  [0m[35mad[0m
+[35m▌ [0m[35mminim veniam, quis nostrud.[0m[35m         [0m

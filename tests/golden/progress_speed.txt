@@ -1,0 +1,16 @@
+ints   None [31m?[0m [36m-:--:--[0m [35m  1%[0m
+floats None [31m?[0m [36m-:--:--[0m [35m  1%[0m
+update None [31m?[0m [36m-:--:--[0m [35m  0%[0m
+finish None [31m?[0m [36m-:--:--[0m [35m 33%[0m
+ints   6.0  [31m6 bytes/s [0m [36m0:00:15[0m [35m 10%[0m
+floats 0.6  [31m0 bytes/s [0m [36m0:00:15[0m [35m 10%[0m
+update 42.0 [31m42 bytes/s[0m [36m0:00:23[0m [35m  6%[0m
+finish 4.0  [31m4 bytes/s [0m [36m0:00:00[0m [35m100%[0m
+ints   11.0  [31m11 bytes/s [0m [36m0:00:07[0m [35m 28%[0m
+floats 1.1   [31m1 byte/s   [0m [36m0:00:07[0m [35m 28%[0m
+update 158.0 [31m158 bytes/s[0m [36m0:00:05[0m [35m 34%[0m
+finish 4.0   [31m4 bytes/s  [0m [36m0:00:00[0m [35m100%[0m
+ints   None               [31m?          [0m [36m-:--:--[0m [35m 18%[0m
+floats 1.3000000000000003 [31m1 byte/s   [0m [36m0:00:05[0m [35m 36%[0m
+update 224.0              [31m224 bytes/s[0m [36m0:00:03[0m [35m 51%[0m
+finish 4.0                [31m4 bytes/s  [0m [36m0:00:00[0m [35m100%[0m

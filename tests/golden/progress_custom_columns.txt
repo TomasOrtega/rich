@@ -1,0 +1,8 @@
+[32mfixed[0m  [3mmarkup str[0m [33mt=1000.00[0m [1m0[0m [36m-:--:--[0m zero        
+[32mfixed[0m  [3mmarkup str[0m [33mt=1000.00[0m [1m1[0m [36m-:--:--[0m moving      
+[32mfixed[0m  [3mmarkup str[0m [33mt=1000.00[0m [1m0[0m [36m-:--:--[0m zero        
+[32mfixed[0m  [3mmarkup str[0m [33mt=1000.40[0m [1m2[0m [36m-:--:--[0m moving      
+[32mfixed[0m  [3mmarkup str[0m [33mt=1001.10[0m [1m0[0m [36m0:00:00[0m zero        
+[32mfixed[0m  [3mmarkup str[0m [33mt=1001.10[0m [1m2[0m [36m-:--:--[0m moving      
+[32mfixed[0m  [3mmarkup str[0m [33mt=1001.10[0m [1m0[0m [36m0:00:00[0m zero        
+[32mfixed[0m  [3mmarkup str[0m [33mt=1001.50[0m [1m2[0m [36m-:--:--[0m moving      

@@ -1,0 +1,14 @@
+[32m⠋[0m [31m-[0m [32m◜   [0m ⠋ running 
+    [32mdone[0m   finished
+[32m⠙[0m [31m\[0m [32m◠   [0m ⠙ running 
+    [32mdone[0m   finished
+[32m⠸[0m [31m/[0m [32m◝   [0m ⠸ running 
+    [32mdone[0m   finished
+[32m⠼[0m [31m\[0m [32m◞   [0m ⠼ running 
+    [32mdone[0m   finished
+[32m⠦[0m [31m/[0m [32m◟   [0m ⠦ running 
+    [32mdone[0m   finished
+[32m⠸[0m [34m⣾[0m [32m◡   [0m ⠸ running 
+    [32mdone[0m   finished
+[32m⠦[0m [34m⣽[0m [32m◠   [0m ⠦ running 
+    [32mdone[0m   finished

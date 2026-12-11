@@ -1,0 +1,13 @@
+Lorem ipsum dolor sit amet,   
+consectetur adipiscing elit,  
+sed do eiusmod tempor         
+incididunt ut labore et dolore
+magna aliqua. Ut enim ad minim
+veniam, quis nostrud.         
+
+[3mLorem ipsum dolor sit amet, [0m  
+[3mconsectetur adipiscing elit, [0m 
+[3msed do eiusmod tempor [0m        
+[3mincididunt ut labore et dolore[0m
+[3mmagna aliqua. Ut enim ad minim[0m
+[3mveniam, quis nostrud.[0m         

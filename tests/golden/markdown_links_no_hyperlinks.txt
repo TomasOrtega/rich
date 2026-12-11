@@ -1,0 +1,3 @@
+Visit [94mExample[0m ([4;34mhttps://example.com[0m) or [94mhttps://auto.link/path[0m                   
+([4;34mhttps://auto.link/path[0m) or [94mbold link[0m ([4;34mhttp://b.com[0m). Empty  ([4;34mhttp://x[0m) and [94my[0m   
+(). Mail [94mfoo@bar.com[0m ([4;34mmailto:foo@bar.com[0m).                                      

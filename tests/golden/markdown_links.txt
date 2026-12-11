@@ -1,0 +1,2 @@
+Visit ]8;id=16131069;https://example.com\[4;34mExample[0m]8;;\ or ]8;id=16131070;https://auto.link/path\[4;34mhttps://auto.link/path[0m]8;;\ or ]8;id=16131071;http://b.com\[1;4;34mbold link[0m]8;;\. Empty  and [4;34my[0m. Mail        
+]8;id=16131072;mailto:foo@bar.com\[4;34mfoo@bar.com[0m]8;;\.                                                                    

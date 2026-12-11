@@ -1,0 +1,2 @@
+                                   [1;4mfirst line[0m                                   
+                               [1;4msecond line[0m[1;4m [0m[1;4mthird[0m                                

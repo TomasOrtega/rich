@@ -1,0 +1,7 @@
+   [1;4mA long[0m   
+  [1;4mheading[0m   
+ [1;4mlevel one[0m  
+
+[4;35mA long [0m     
+[4;35mheading [0m    
+[4;35mlevel two[0m   

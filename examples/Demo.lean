@@ -1,4 +1,5 @@
-import Rich.Terminal
+import Rich.Demo
 
-def main : IO Unit := do
-  IO.println s!"terminal size: {← Rich.Terminal.size? 1}"
+/-! `lake exe rich-demo`: the feature tour from `python -m rich`. -/
+
+def main : IO Unit := Rich.Demo.main

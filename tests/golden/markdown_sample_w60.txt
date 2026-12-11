@@ -1,0 +1,134 @@
+                      [1;4mSample Document[0m                       
+
+Non ex amet anim sed deserunt mollit mollit in minim veniam 
+occaecat.                                                   
+
+[4;35mFeatures[0m                                                    
+
+[1m • [0m[1mFeature 0[0m: Occaecat aliqua enim fugiat fugiat in minim   
+[1m   [0mirure. with [1;36;40mcode 0[0m and [3memphasis[0m                          
+[1m • [0m[1mFeature 1[0m: Est est aliqua irure incididunt commodo sunt  
+[1m   [0msint. with [1;36;40mcode 1[0m and [3memphasis[0m                           
+[1m • [0m[1mFeature 2[0m: Magna amet duis nulla reprehenderit ut minim  
+[1m   [0mcommodo. with [1;36;40mcode 2[0m and [3memphasis[0m                        
+[1m • [0m[1mFeature 3[0m: Minim anim ad aliquip magna consectetur       
+[1m   [0moccaecat consequat. with [1;36;40mcode 3[0m and [3memphasis[0m             
+[1m • [0m[1mFeature 4[0m: In in aute elit sunt et dolore quis. with [1;36;40mcode[0m
+[1m   [0m[1;36;40m4[0m and [3memphasis[0m                                           
+[1m • [0m[1mFeature 5[0m: Sed officia ipsum exercitation dolor cillum   
+[1m   [0mdolor ut. with [1;36;40mcode 5[0m and [3memphasis[0m                       
+[1m • [0m[1mFeature 6[0m: Cillum do ad consequat veniam laboris anim    
+[1m   [0mcommodo. with [1;36;40mcode 6[0m and [3memphasis[0m                        
+[1m • [0m[1mFeature 7[0m: Anim amet qui occaecat laborum enim dolore    
+[1m   [0mnulla. with [1;36;40mcode 7[0m and [3memphasis[0m                          
+
+[4;35mUsage[0m                                                       
+
+[48;2;39;40;34m                                                            [0m
+[48;2;39;40;34m [0m[38;2;255;70;137;48;2;39;40;34mfrom[0m[38;2;248;248;242;48;2;39;40;34m [0m[38;2;248;248;242;48;2;39;40;34mrich[0m[38;2;248;248;242;48;2;39;40;34m [0m[38;2;255;70;137;48;2;39;40;34mimport[0m[38;2;248;248;242;48;2;39;40;34m [0m[38;2;166;226;46;48;2;39;40;34mprint[0m[48;2;39;40;34m                                    [0m[48;2;39;40;34m [0m
+[48;2;39;40;34m [0m[38;2;166;226;46;48;2;39;40;34mprint[0m[38;2;248;248;242;48;2;39;40;34m([0m[38;2;230;219;116;48;2;39;40;34m"[0m[38;2;230;219;116;48;2;39;40;34m[bold]hello[/bold][0m[38;2;230;219;116;48;2;39;40;34m"[0m[38;2;248;248;242;48;2;39;40;34m)[0m[48;2;39;40;34m                               [0m[48;2;39;40;34m [0m
+[48;2;39;40;34m                                                            [0m
+
+[1;35mSection 0[0m                                                   
+
+Ea anim in labore veniam commodo consectetur esse anim      
+proident ipsum fugiat in minim officia irure labore eiusmod 
+ex ea. Fugiat est fugiat est sed deserunt duis voluptate    
+voluptate amet do duis est culpa.                           
+
+[35m▌ [0m[35mEt nulla eiusmod anim commodo occaecat commodo nulla [0m[35m   [0m
+[35m▌ [0m[35mcupidatat exercitation.[0m[35m                                 [0m
+
+[36m 1 [0mQui culpa ad sed pariatur.                               
+[36m 2 [0mAute irure duis voluptate reprehenderit qui.             
+[36m 3 [0mNisi dolor quis amet.                                    
+
+[1;35mSection 1[0m                                                   
+
+Id quis occaecat culpa fugiat ullamco deserunt dolor        
+reprehenderit voluptate amet ad labore voluptate proident   
+incididunt veniam est est consequat. Nulla cupidatat nostrud
+in ea sit ipsum nisi proident consectetur culpa aliqua      
+laboris id.                                                 
+
+[35m▌ [0m[35mMinim do ea fugiat occaecat esse et nulla non ipsum.[0m[35m    [0m
+
+[36m 1 [0mOfficia sint veniam in quis.                             
+[36m 2 [0mUllamco tempor amet velit ipsum ut.                      
+[36m 3 [0mCupidatat incididunt culpa reprehenderit.                
+
+[1;35mSection 2[0m                                                   
+
+Voluptate aute excepteur do commodo sed fugiat anim dolore  
+esse sint sit est anim reprehenderit aliquip quis           
+reprehenderit excepteur quis. Aliqua exercitation ullamco   
+cupidatat quis labore aliqua lorem mollit ad in magna elit  
+duis.                                                       
+
+[35m▌ [0m[35mReprehenderit dolor officia ut duis irure in quis duis [0m[35m [0m
+[35m▌ [0m[35mtempor.[0m[35m                                                 [0m
+
+[36m 1 [0mAd aliqua quis culpa id.                                 
+[36m 2 [0mMagna pariatur nulla esse tempor aliquip.                
+[36m 3 [0mAnim eiusmod deserunt lorem.                             
+
+[1;35mSection 3[0m                                                   
+
+Laborum duis nulla ullamco et incididunt nisi magna culpa   
+officia excepteur tempor veniam est sint in sunt qui ullamco
+consequat. Ea occaecat reprehenderit in ex sunt ex commodo  
+nisi excepteur excepteur proident sint quis.                
+
+[35m▌ [0m[35mVoluptate adipiscing pariatur fugiat consequat qui [0m[35m     [0m
+[35m▌ [0m[35mexercitation culpa in sed.[0m[35m                              [0m
+
+[36m 1 [0mAdipiscing non ex ea adipiscing.                         
+[36m 2 [0mDuis aute sed proident cupidatat dolore.                 
+[36m 3 [0mEt nulla amet minim.                                     
+
+[1;35mSection 4[0m                                                   
+
+Exercitation laborum aliqua pariatur consequat veniam       
+exercitation aute qui incididunt reprehenderit ex fugiat id 
+fugiat id aliquip ad est nisi. Anim consequat adipiscing    
+duis proident aliquip consectetur amet incididunt tempor    
+reprehenderit mollit minim tempor.                          
+
+[35m▌ [0m[35mNostrud magna nulla id incididunt dolore ipsum eiusmod [0m[35m [0m
+[35m▌ [0m[35mcillum ad.[0m[35m                                              [0m
+
+[36m 1 [0mReprehenderit adipiscing dolor sit proident.             
+[36m 2 [0mFugiat dolore laboris ad minim enim.                     
+[36m 3 [0mIn id laboris pariatur.                                  
+
+[1;35mSection 5[0m                                                   
+
+Irure mollit fugiat eiusmod nostrud exercitation lorem      
+aliqua reprehenderit reprehenderit anim aliqua anim culpa   
+pariatur ad id qui voluptate et. Do culpa anim qui          
+incididunt voluptate nisi reprehenderit nisi ullamco commodo
+qui minim consequat.                                        
+
+[35m▌ [0m[35mMagna proident deserunt laboris exercitation dolore [0m[35m    [0m
+[35m▌ [0m[35mfugiat irure ea ad.[0m[35m                                     [0m
+
+[36m 1 [0mEt culpa aliqua eiusmod eiusmod.                         
+[36m 2 [0mMollit ullamco eiusmod dolor labore irure.               
+[36m 3 [0mLaborum duis anim veniam.                                
+
+[36m                                        [0m
+[36m [0m[36mName[0m[1m [0m[1m [0m[36m [0m[36mValue[0m[1m [0m[36m [0m[36mNotes[0m[1m                   [0m[36m [0m
+[36m ────────────────────────────────────── [0m
+[36m [0mitem0 [36m [0m    0 [36m [0mVelit duis ut.          [36m [0m
+[36m [0mitem1 [36m [0m    7 [36m [0mLaboris anim nisi.      [36m [0m
+[36m [0mitem2 [36m [0m   14 [36m [0mIpsum aute exercitation.[36m [0m
+[36m [0mitem3 [36m [0m   21 [36m [0mCupidatat amet pariatur.[36m [0m
+[36m [0mitem4 [36m [0m   28 [36m [0mDeserunt pariatur amet. [36m [0m
+[36m [0mitem5 [36m [0m   35 [36m [0mAmet sunt et.           [36m [0m
+[36m [0mitem6 [36m [0m   42 [36m [0mSunt esse nostrud.      [36m [0m
+[36m [0mitem7 [36m [0m   49 [36m [0mPariatur deserunt ea.   [36m [0m
+[36m                                        [0m
+
+[2m------------------------------------------------------------[0m
+
+]8;id=16131056;https://example.com\[4;34mA link[0m]8;;\ and the end.                                         

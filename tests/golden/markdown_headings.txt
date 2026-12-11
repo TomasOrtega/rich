@@ -1,0 +1,17 @@
+                                       [1;4mH1[0m                                       
+
+[4;35mH2[0m                                                                              
+
+[1;35mH3[0m                                                                              
+
+[3;35mH4[0m                                                                              
+
+[3mH5[0m                                                                              
+
+[2mH6[0m                                                                              
+
+                                    [1;4mSetext 1[0m                                    
+
+[4;35mSetext 2[0m                                                                        
+
+                                 [1;4mClosed heading[0m                                 

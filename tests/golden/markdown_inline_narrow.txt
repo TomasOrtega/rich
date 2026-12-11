@@ -1,0 +1,5 @@
+Some [1mbold text [0m 
+[1mthat wraps[0m and  
+[3memphasis that [0m  
+[3malso wraps[0m plus 
+[1;36;40minline code[0m.    

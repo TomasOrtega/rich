@@ -1,0 +1,18 @@
+                [1;4m你好世界[0m                
+
+こんにちは、世界！ This is a mix of 中文
+and English text that should wrap nicely
+at narrow widths.                       
+
+[1m • [0m🎉 Party                             
+[1m • [0m🐍 Python                            
+[1m • [0m👍🏽 Thumbs                            
+
+[35m▌ [0m[35mEmoji quote 😀 with wide chars [0m[35m     [0m
+[35m▌ [0m[35m漢字漢字漢字漢字漢字漢字漢字漢字[0m[35m    [0m
+
+[36m            [0m
+[36m [0m[36m名前[0m[1m [0m[36m [0m[36m値[0m[1m  [0m[36m [0m
+[36m ────────── [0m
+[36m [0m✓    [36m [0m日本[36m [0m
+[36m            [0m

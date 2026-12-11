@@ -1,0 +1,4 @@
+                                                                                
+ [94mimport[0m[90m [0m[4;96mos[0m                                                                      
+ [96mprint[0m(os.getcwd())                                                             
+                                                                                

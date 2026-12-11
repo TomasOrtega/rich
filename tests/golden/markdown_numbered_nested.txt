@@ -1,0 +1,7 @@
+
+[36m 1 [0mfirst                                                                        
+[36m   [0m[1m • [0mbullet                                                                    
+[36m   [0m[1m • [0mbullet                                                                    
+[36m 2 [0msecond                                                                       
+[36m   [0m[36m 1 [0msub one                                                                   
+[36m   [0m[36m 2 [0msub two                                                                   

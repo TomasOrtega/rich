@@ -6,6 +6,8 @@ import Rich.Panel
 import Rich.Export
 import Rich.Json
 import Rich.Syntax
+import Rich.Progress
+import Rich.Markdown
 
 /-!
 # Benchmarks (Lean side)
@@ -105,8 +107,19 @@ def workloads : Array Workload := #[
   { name := "syntax", run := fun d c => do
       c.print (Syntax.new d.samplePy "python" (lineNumbers := true) (theme := "monokai"))
       return none },
+  { name := "markdown", run := fun d c => do
+      c.print (Markdown.new d.sampleMd)
+      return none },
   { name := "pretty_json", run := fun d c => do
       c.print (JSON.new! d.sampleJson)
+      return none },
+  { name := "progress", run := fun _ c => do
+      let p ← Progress.new #[SpinnerColumn.new, TextColumn.new "[progress.description]{task.description}",
+          BarColumn.new, TaskProgressColumn.new, TimeRemainingColumn.new]
+        (console := some c) (autoRefresh := false) (getTime := some (pure 1000.0))
+      for i in [0:5] do
+        let _ ← p.addTask s!"task {i}" (total := some 100) (completed := .int (i * 20 + 7))
+      c.print (← p.getRenderable)
       return none },
   { name := "export_html", record := true, run := fun _ c => do
       c.print makeTable

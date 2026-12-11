@@ -1,0 +1,19 @@
+
+[36m 3 [0mthree                                                                        
+[36m 4 [0mfour                                                                         
+
+text                                                                            
+
+[36m 0 [0mzero                                                                         
+[36m 1 [0mone                                                                          
+
+text                                                                            
+
+[36m  7 [0ma                                                                           
+[36m  8 [0mb                                                                           
+[36m  9 [0mc                                                                           
+
+text                                                                            
+
+[36m  98 [0mx                                                                          
+[36m  99 [0my                                                                          

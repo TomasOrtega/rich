@@ -1,0 +1,11 @@
+🌆 ]8;id=16131054;https://example.com/image.png\Alt text]8;;\                                                                     
+
+🌆 ]8;id=16131056;https://example.com/path/to/pic.jpg/\pic.jpg]8;;\ Text before  after                                                   
+
+🌆 ]8;id=16131063;https://example.com\[4;34mlogo[0m]8;;\                                                                         
+
+🌆 no src                                                                       
+
+🌆                                                                              
+
+🌆 ]8;id=16131066;icon.svg\[1;4micon[0m]8;;\                                     [1;4mHeading[0m                             
