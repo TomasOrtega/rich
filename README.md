@@ -1,7 +1,7 @@
 # rich for Lean 4
 
 [![CI](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml/badge.svg)](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml)
-[![Docs](https://github.com/TomasOrtega/rich/actions/workflows/docs.yml/badge.svg)](https://tomasortega.github.io/rich/)
+[![Docs](https://github.com/TomasOrtega/rich/actions/workflows/docs.yml/badge.svg)](https://tomasortega.net/rich/)
 [![Lean v4.33.0-rc2](https://img.shields.io/badge/Lean-v4.33.0--rc2-0f4c81)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Output identical to rich 15.0.0](https://img.shields.io/badge/output-identical%20to%20rich%2015.0.0-brightgreen)](docs/fidelity.md)
@@ -42,7 +42,7 @@ Then try `lake exe rich-demo`.
 
 ## Documentation
 
-The documentation is at **[tomasortega.github.io/rich](https://tomasortega.github.io/rich/)**,
+The documentation is at **[tomasortega.net/rich](https://tomasortega.net/rich/)**,
 with a gallery of examples and the API reference. Its sources are in `docs/`:
 
 * [Guide](docs/guide.md): install, API conventions, a tour and the main APIs.
