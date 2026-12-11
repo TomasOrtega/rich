@@ -37,7 +37,8 @@ always stops it.
   recursive mutex plays the role of rich's `RLock`.
 * **Nested lives**: rich keeps a per-console stack of `Live` objects; the core console only has
   a counter (`Console.setLive`), so this module keeps the stack in a global registry keyed by
-  the console's state reference (and still updates the core counter).
+  the console's state reference (and still updates the core counter). Nesting is recomputed
+  on every start, so a display previously used as a child can later be reused as the root.
 * **Render hook**: the core hook receives rendered segments rather than renderables, so the
   live display is rendered with the console's default options rather than the options of the
   `print` call that triggered it (only differs for prints with `width`, `justify`, … set).
@@ -304,9 +305,9 @@ is shown below the outer one. -/
 def start (l : Live) (refresh := false) : IO Unit := l.withLock do
   if ← l.startedRef.get then return
   l.startedRef.set true
-  if !(← l.setLive) then
-    l.nestedRef.set true
-    return
+  let isRoot ← l.setLive
+  l.nestedRef.set (!isRoot)
+  if !isRoot then return
   if l.screen then l.altScreenRef.set (← l.console.setAltScreen true)
   let _ ← l.console.showCursor false
   enableRedirectIO l

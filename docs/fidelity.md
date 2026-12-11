@@ -52,6 +52,9 @@ documented in the module docstrings:
   value, and `console.log` takes the file name and line number as arguments.
 * **Threads:** live displays refresh from a dedicated task, but stdout redirection only covers
   the current thread.
+* **Upstream bug fixes:** a live display previously used as a nested child can be restarted as
+  the root display. Automatic progress tracking preserves its initial completed count and
+  other advances to the task, including its final update.
 * **Syntax highlighting:** 496 of Pygments' 602 lexers and all 50 styles are ported. The other
   106 lexers (Ruby and reST, for example) fall back to plain text.
 * **Dates:** `strftime`'s `%s` treats a datetime without a time zone as UTC.
