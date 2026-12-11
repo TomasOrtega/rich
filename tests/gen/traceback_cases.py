@@ -288,14 +288,18 @@ def _(c):
 
 @case("traceback_suppress", width=100)
 def _(c):
-    helpers = os.path.abspath(S + "lib/helpers.py")
+    # Normalize fixture paths before layout; post-render replacement leaves
+    # checkout-dependent padding and can no longer undo wrapped filenames.
+    helper_dir = S + "lib"
+    helpers = helper_dir + "/helpers.py"
     trace = Trace([Stack("AttributeError", "'int' object has no attribute 'missing'", frames=[
         main_frame(locals={"x": 1}),
         Frame(helpers, 2, "helper", locals={"x": 1}),
     ])])
-    with c.capture() as cap:
-        c.print(tb(trace, suppress=[S + "lib"], show_locals=True))
-    c.file.write(cap.get().replace(ROOT, "<ROOT>"))
+    rendered = tb(trace, suppress=[helper_dir], show_locals=True)
+    assert rendered.suppress == [os.path.abspath(helper_dir)]
+    rendered.suppress = [helper_dir]
+    c.print(rendered)
 
 
 @case("traceback_standard_colors", width=100, color_system="standard")

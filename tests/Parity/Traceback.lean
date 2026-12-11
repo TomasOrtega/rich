@@ -151,13 +151,17 @@ def cases : Array Case := #[
       c.print (← Traceback.new (tr [stk "ExceptionGroup" "outer (2 sub-exceptions)" (isGroup := true)
         (exceptions := #[inner, one "ValueError" ""]), stk "RuntimeError" "before"])) },
   { name := "traceback_suppress", width := 100, run := fun c => do
-      let root := (← IO.currentDir).toString
-      let helpers ← Traceback.abspath (S ++ "lib/helpers.py")
+      -- Keep displayed paths relative: replacing an absolute prefix after rendering
+      -- leaves padding (or wrapping) dependent on the checkout path's length.
+      let helperDir := S ++ "lib"
+      let helpers := helperDir ++ "/helpers.py"
       let trace := one "AttributeError" "'int' object has no attribute 'missing'" #[
         mainFrame (some #[("x", i 1)]), frame helpers 2 "helper" (some #[("x", i 1)])]
-      let tb ← Traceback.new trace (suppress := [S ++ "lib"]) (showLocals := true)
-      let out ← c.capture (c.print tb)
-      c.file.putStr (out.replace root "<ROOT>") },
+      let tb ← Traceback.new trace (suppress := [helperDir]) (showLocals := true)
+      -- Check constructor normalization separately, then match the relative fixture paths.
+      unless tb.suppress == #[← Traceback.abspath helperDir] do
+        throw (IO.userError "Traceback.new did not normalize the suppression path")
+      c.print ({ tb with suppress := #[helperDir] } : Traceback) },
   { name := "traceback_wrap_main", width := 100, run := fun c => do
       let code ← Traceback.wrapMain (do throw (IO.userError "boom")) (console := some c)
       c.print s!"exit code {code}"

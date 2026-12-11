@@ -13,6 +13,6 @@
 [31m│[0m [34m│[0m [3;33mx[0m[31m =[0m [1;36m1[0m    [34m│[0m                                                                                     [31m│[0m
 [31m│[0m [34m╰──────────╯[0m                                                                                     [31m│[0m
 [31m│[0m                                                                                                  [31m│[0m
-[31m│[0m [2m<ROOT>/tests/traceback_samples/lib/[0m[1mhelpers.py[0m:2 in helper                [31m│[0m
+[31m│[0m [2mtests/traceback_samples/lib/[0m[1mhelpers.py[0m:2 in helper                                               [31m│[0m
 [31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
 [1;91mAttributeError: [0m[32m'int'[0m object has no attribute [32m'missing'[0m
