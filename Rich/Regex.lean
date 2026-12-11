@@ -461,7 +461,7 @@ inductive Node where
   | rep (n : Node) (min max : Nat) (greedy possessive : Bool)
   | assert (k : AssertKind)
   | look (behind neg : Bool) (width : Nat) (n : Node)
-  | backref (g : Nat) (ic : Bool)
+  | backref (g : Nat) (ic ascii : Bool)
   | cond (g : Nat) (yes no : Node)
   | atomic (n : Node)
   deriving Inhabited
@@ -485,7 +485,7 @@ partial def Node.width (gw : Array (Nat × Nat)) : Node → Nat × Nat
       let (a, b) := n.width gw
       (a * mn, if mx == infRep && b != 0 then bigWidth else min bigWidth (b * mx))
   | .assert _ | .look .. => (0, 0)
-  | .backref g _ => gw.getD g (0, 0)
+  | .backref g _ _ => gw.getD g (0, 0)
   | .cond _ y n =>
       let (a, b) := y.width gw
       let (c, d) := n.width gw
@@ -703,7 +703,7 @@ private def parseEscape (fl : Flags) : P Node := do
         if g < s.ngroups + 1 then
           if !s.closed[g]! then perr "cannot refer to an open group"
           checkLookbehindGroup g
-          return .backref g fl.ignoreCase
+          return .backref g fl.ignoreCase fl.ascii
         perr s!"invalid group reference {g}"
       else if isAsciiLetter c then perr s!"bad escape \\{c}"
       else return mkLit fl c.val
@@ -719,6 +719,7 @@ private def applyFlag (fl : Flags) (c : Char) (on : Bool) : Flags :=
   | 's' => { fl with dotAll := on }
   | 'x' => { fl with verbose := on }
   | 'a' => { fl with ascii := on }
+  | 'u' => if on then { fl with ascii := false } else fl
   | _ => fl
 
 /-- Parse inline flags after `(?`; `c` is the first flag character (or `-`).
@@ -864,7 +865,7 @@ partial def parseSeq (fl0 : Flags) (nested : Nat) (first : Bool) : P Node := do
             let some (_, gid) := s.names.find? (·.1 == nm) | perr s!"unknown group name '{nm}'"
             if !s.closed[gid]! then perr "cannot refer to an open group"
             checkLookbehindGroup gid
-            items := items.push (.backref gid fl.ignoreCase)
+            items := items.push (.backref gid fl.ignoreCase fl.ascii)
             continue
           else
             perr "unknown extension ?P"
@@ -977,7 +978,7 @@ inductive Inst where
   | jmp (x : Nat)
   | save (slot : Nat)
   | assert (k : AssertKind)
-  | backref (g : Nat) (ic : Bool)
+  | backref (g : Nat) (ic ascii : Bool)
   /-- Look-around whose body is a single character matcher. -/
   | lookOne (m : Matcher) (behind neg : Bool)
   | look (sub : Nat) (behind neg : Bool) (width : Nat)
@@ -1124,7 +1125,7 @@ partial def gen : Node → C Unit
     | none => pure ()
     let pc ← emit (.look 0 behind neg w)
     modify fun s => { s with pending := s.pending.push (pc, n) }
-  | .backref g ic => do let _ ← emit (.backref g ic)
+  | .backref g ic ascii => do let _ ← emit (.backref g ic ascii)
   | .cond g y n => do
     let c ← emit .fail
     gen y
@@ -1288,11 +1289,13 @@ private partial def lazyFwd (m : Matcher) (s : Array Char) (n : Nat) (c : Char) 
     else none
   else none
 
-private partial def refEq (s : Array Char) (ic : Bool) (a b len i : Nat) : Bool :=
+private partial def refEq (s : Array Char) (ic ascii : Bool) (a b len i : Nat) : Bool :=
   if i < len then
     let x := s[a + i]!
     let y := s[b + i]!
-    (x == y || (ic && lowerU x.val == lowerU y.val)) && refEq s ic a b len (i + 1)
+    (x == y || (ic && (if ascii then asciiLower x.val == asciiLower y.val
+                      else lowerU x.val == lowerU y.val))) &&
+      refEq s ic ascii a b len (i + 1)
   else true
 
 private partial def pushDiffs (old new : Array Nat) (i : Nat) (stk : Array Frame) : Array Frame :=
@@ -1375,13 +1378,13 @@ partial def exec (env : Env) (pc pos : Nat) (caps regs : Array Nat) (stk : Array
     | .assert k =>
       if checkAssert k env.s env.n pos then exec env (pc + 1) pos caps regs stk false
       else exec env pc pos caps regs stk true
-    | .backref g ic =>
+    | .backref g ic ascii =>
       let a := caps[2 * g]!
       let b := caps[2 * g + 1]!
       if a == 0 || b == 0 || b < a then exec env pc pos caps regs stk true
       else
         let len := b - a
-        if pos + len ≤ env.n && refEq env.s ic (a - 1) pos len 0 then
+        if pos + len ≤ env.n && refEq env.s ic ascii (a - 1) pos len 0 then
           exec env (pc + 1) (pos + len) caps regs stk false
         else exec env pc pos caps regs stk true
     | .lookOne m behind neg =>

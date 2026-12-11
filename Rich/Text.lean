@@ -1,6 +1,7 @@
 import Std.Data.HashMap
 import Rich.Segment
 import Rich.Measure
+import Rich.Regex
 
 /-!
 # Text
@@ -299,26 +300,12 @@ def extendStyle (t : Text) (spaces : Nat) : Text :=
              plain := t.plain ++ pad, length := t.length + spaces }
 
 /-- Highlight occurrences of words (rich `highlight_words`); earlier words win at a position. -/
-def highlightWords (t : Text) (words : List String) (style : StyleLike) (caseSensitive := true) : (Text × Nat) := Id.run do
-  let words := words.filter (!·.isEmpty)
-  if words.isEmpty then return (t, 0)
-  let norm (c : Char) := if caseSensitive then c else c.toLower
-  let cs := (t.plain.toList.map norm).toArray
-  let ws := words.toArray.map fun w => (w.toList.map norm).toArray
-  let mut spans := t.spans
-  let mut count := 0
-  let mut i := 0
-  while i < cs.size do
-    let mut matched := false
-    for w in ws do
-      if i + w.size ≤ cs.size && (List.range w.size).all (fun k => cs[i+k]! == w[k]!) then
-        spans := spans.push ⟨i, i + w.size, style⟩
-        count := count + 1
-        i := i + w.size
-        matched := true
-        break
-    if !matched then i := i + 1
-  return ({ t with spans }, count)
+def highlightWords (t : Text) (words : List String) (style : StyleLike) (caseSensitive := true) : (Text × Nat) :=
+  let pattern := "|".intercalate (words.map Regex.escape)
+  let regex := Regex.compile! pattern { ignoreCase := !caseSensitive }
+  let wordMatches := regex.finditer t.plain
+  let spans := wordMatches.foldl (fun spans m => spans.push ⟨m.start, m.stop, style⟩) t.spans
+  ({ t with spans }, wordMatches.size)
 
 /-- Remove trailing whitespace. -/
 def rstrip (t : Text) : Text := t.setPlain (Rich.rstrip t.plain)
