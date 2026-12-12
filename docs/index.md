@@ -2,7 +2,7 @@
 
 Rich text and beautiful formatting in the terminal, for Lean 4. This is a port of Python's
 [rich](https://github.com/Textualize/rich): the same features and the same API, with output
-checked byte for byte against Python rich 15.0.0, running 2.2× to 8× faster.
+checked byte for byte against Python rich 15.0.0, running 2.7× to 8.6× faster.
 The source code and issue tracker are on
 [GitHub](https://github.com/TomasOrtega/rich).
 
@@ -12,10 +12,10 @@ The source code and issue tracker are on
 
 ## Install
 
-Add the package to your `lakefile.lean` (Lean `v4.33.0-rc2`):
+Add the package to your `lakefile.lean` (Lean `v4.36.0`):
 
 ```lean
-require rich from git "https://github.com/TomasOrtega/rich" @ "main"
+require rich from git "https://github.com/TomasOrtega/rich" @ "v0.1.0"
 ```
 
 Then print something:

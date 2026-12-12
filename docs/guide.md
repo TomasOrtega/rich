@@ -2,12 +2,12 @@
 
 ## Install
 
-Requires Lean `v4.33.0-rc2` (see `lean-toolchain`). Add the package to your Lake file.
+Requires Lean `v4.36.0` (see `lean-toolchain`). Add the package to your Lake file.
 
 With `lakefile.lean`:
 
 ```lean
-require rich from git "https://github.com/TomasOrtega/rich" @ "main"
+require rich from git "https://github.com/TomasOrtega/rich" @ "v0.1.0"
 ```
 
 With `lakefile.toml`:
@@ -16,7 +16,7 @@ With `lakefile.toml`:
 [[require]]
 name = "rich"
 git = "https://github.com/TomasOrtega/rich"
-rev = "main"
+rev = "v0.1.0"
 ```
 
 Then `import Rich`. Two programs show the package at work: `lake exe rich-demo` prints the

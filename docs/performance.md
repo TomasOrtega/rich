@@ -25,28 +25,28 @@ in-memory console (100 columns, truecolor, forced terminal), so terminal I/O is 
 on one dedicated core. Each workload repeats until a sample takes at least 0.2 s, and the
 table shows the median over 7 samples.
 
-Results from one core of a Della CPU node (Slurm job 19429912), comparing Lean 4.33.0-rc2 with
-CPython 3.14.6 and rich 15.0.0:
+Results from one core of a Della CPU node (Slurm job 19451529, AMD EPYC 9654), comparing
+Lean 4.36.0 with CPython 3.14.8 and rich 15.0.0:
 
 | workload | Python rich | Lean rich | speedup |
 |---|---:|---:|---:|
-| markup | 28.510 ms | 11.390 ms | 2.5× |
-| wrap_justify | 2.789 ms | 822.0 µs | 3.4× |
-| highlight | 37.016 ms | 11.450 ms | 3.2× |
-| table | 15.429 ms | 1.934 ms | 8.0× |
-| panel | 886.4 µs | 403.0 µs | 2.2× |
-| tree | 3.533 ms | 508.0 µs | 7.0× |
-| columns | 6.697 ms | 1.829 ms | 3.7× |
-| syntax | 20.990 ms | 5.312 ms | 4.0× |
-| markdown | 10.499 ms | 2.238 ms | 4.7× |
-| pretty_json | 9.719 ms | 3.501 ms | 2.8× |
-| progress | 2.264 ms | 353.0 µs | 6.4× |
-| export_html | 16.191 ms | 2.040 ms | 7.9× |
+| markup | 17.091 ms | 5.963 ms | 2.9× |
+| wrap_justify | 2.063 ms | 465.0 µs | 4.4× |
+| highlight | 23.363 ms | 6.212 ms | 3.8× |
+| table | 9.313 ms | 1.091 ms | 8.5× |
+| panel | 605.2 µs | 225.0 µs | 2.7× |
+| tree | 2.016 ms | 277.0 µs | 7.3× |
+| columns | 4.232 ms | 1.039 ms | 4.1× |
+| syntax | 15.536 ms | 2.981 ms | 5.2× |
+| markdown | 7.033 ms | 1.292 ms | 5.4× |
+| pretty_json | 7.575 ms | 1.927 ms | 3.9× |
+| progress | 1.440 ms | 197.0 µs | 7.3× |
+| export_html | 9.957 ms | 1.162 ms | 8.6× |
 
 | startup + one print | Python rich | Lean rich |
 |---|---:|---:|
-| wall time (best of 10) | 0.07 s | 0.01 s |
-| peak RSS | 16 MiB | 14 MiB |
+| wall time (best of 10) | 0.04 s | 0.01 s |
+| peak RSS | 17 MiB | 13 MiB |
 
 The raw numbers are in `bench/results/`. To rerun, submit `sbatch scripts/slurm_all.sh`
 (build, all tests, then the benchmarks) or `sbatch bench/run_slurm.sh` (benchmarks only).
@@ -67,7 +67,7 @@ references and updates an array or string in place when nothing else holds it, s
 a line of segments appends to one array instead of copying it.
 
 This accounts for most of the gap. It shows most where rich's work is bookkeeping rather than
-regex matching: tables, trees, progress displays and HTML export are 6× to 8× faster.
+regex matching: tables, trees, progress displays and HTML export are 7× to 9× faster.
 
 ### Startup
 
@@ -140,8 +140,8 @@ behind it took about a quarter of the time. That came from two sources:
   `tests/unit/FastFloatTest.lean` checks both paths against the exact algorithms on random
   short decimals, their neighbouring doubles, powers of ten and random bit patterns.
 
-Together with the span-event change, these took `pretty_json` from 6.6 ms to 3.5 ms (from
-1.3× to 2.8× faster than Python).
+Together with the span-event change, these took `pretty_json` from 6.6 ms to 3.5 ms when
+they were made (from 1.3× to 2.8× faster than Python on that machine).
 
 ### Fast paths for plain text
 
@@ -157,7 +157,7 @@ Together with the span-event change, these took `pretty_json` from 6.6 ms to 3.5
 
 ## Where the gap is smallest
 
-The smallest gains are on `panel` (2.2×) and `markup` (2.5×). In the Lean profile of `markup`,
+The smallest gains are on `panel` (2.7×) and `markup` (2.9×). In the Lean profile of `markup`,
 the top entry is the regex VM, at 17%: `Console.print` runs the repr highlighter on every
 string by default. In `panel`, the top entries are the single-cell check in `cellLen` (13%)
 and line splitting (7%), both on short strings. Those are the places to look for further

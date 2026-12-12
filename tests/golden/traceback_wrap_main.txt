@@ -1,6 +1,6 @@
 [1;91mIO.Error.userError: [0mboom
 exit code 1
-[1;91mIO.Error.noFileOrDirectory: [0mno such file or directory [1m([0merror code: [1;36m4294967294[0m[1m)[0m
+[1;91mIO.Error.noFileOrDirectory: [0mno such file or directory [1m([0merror code: [1;36m2[0m[1m)[0m
   file: tests/traceback_samples/missing.txt
 exit code 1
 exit code 3

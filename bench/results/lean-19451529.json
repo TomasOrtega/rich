@@ -1,0 +1,17 @@
+{
+  "impl": "lean",
+  "results": {
+    "markup": 0.005963,
+    "wrap_justify": 0.000465,
+    "highlight": 0.006212,
+    "table": 0.001091,
+    "tree": 0.000277,
+    "panel": 0.000225,
+    "columns": 0.001039,
+    "syntax": 0.002981,
+    "markdown": 0.001292,
+    "pretty_json": 0.001927,
+    "progress": 0.000197,
+    "export_html": 0.001162
+  }
+}

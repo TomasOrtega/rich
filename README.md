@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml/badge.svg)](https://github.com/TomasOrtega/rich/actions/workflows/ci.yml)
 [![Docs](https://github.com/TomasOrtega/rich/actions/workflows/docs.yml/badge.svg)](https://tomasortega.net/rich/)
-[![Lean v4.33.0-rc2](https://img.shields.io/badge/Lean-v4.33.0--rc2-0f4c81)](lean-toolchain)
+[![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-0f4c81)](lean-toolchain)
 
 Rich text and beautiful formatting in the terminal, for Lean 4. A port of Python's
 [rich](https://github.com/Textualize/rich) that writes the same bytes and runs several times
@@ -21,7 +21,7 @@ def main : IO Unit :=
   highlighting, Markdown, pretty printing, JSON, progress bars, live displays, logging,
   tracebacks, prompts and HTML/SVG export.
 * **Identical output:** 679 parity tests compare every byte with Python rich 15.0.0.
-* **Fast:** 2.2× to 8× faster than Python rich across 12 workloads, and about 10 ms to start
+* **Fast:** 2.7× to 8.6× faster than Python rich across 12 workloads, and about 10 ms to start
   and print, against 70 ms.
 * **Pure Lean:** no Python and no dependencies. Ports of Python's `re`, 496 Pygments lexers
   and markdown-it-py are included, and the only C code reads the terminal size.
@@ -30,7 +30,7 @@ def main : IO Unit :=
 
 ```lean
 -- lakefile.lean
-require rich from git "https://github.com/TomasOrtega/rich" @ "main"
+require rich from git "https://github.com/TomasOrtega/rich" @ "v0.1.0"
 ```
 
 Then try `lake exe rich-demo`.

@@ -13,4 +13,4 @@ path = "../"
 [[require]]
 name = "doc-gen4"
 git = "https://github.com/leanprover/doc-gen4"
-rev = "v4.33.0-rc2"
+rev = "v4.36.0"

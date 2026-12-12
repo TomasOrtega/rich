@@ -671,7 +671,7 @@ def _(c):
                 [
                     Stack(
                         "IO.Error.noFileOrDirectory",
-                        "no such file or directory (error code: 4294967294)\n"
+                        "no such file or directory (error code: 2)\n"
                         "  file: tests/traceback_samples/missing.txt",
                     )
                 ]

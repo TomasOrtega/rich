@@ -107,7 +107,7 @@ receives each printed renderable already rendered with the print's options and r
 groups to output; the print's `style` is applied per group afterwards. (`Renderable` contains
 `Console`, so a hook over renderables would make the types circular.)
 
-### Lean v4.33 pitfalls
+### Lean pitfalls
 
 * `meta`, `show`, `end`, `from`, `at`, `fun`, `open` are keywords. Use `metaData`, `visible`,
   `end_`, etc.
