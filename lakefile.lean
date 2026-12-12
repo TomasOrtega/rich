@@ -6,6 +6,7 @@ package rich where
   description := "Rich text and beautiful formatting in the terminal, for Lean 4 (a port of Python's rich)"
   keywords := #["terminal", "ansi", "color", "formatting", "cli", "table", "progress", "markdown", "syntax-highlighting"]
   license := "MIT"
+  licenseFiles := #["LICENSE", "THIRD_PARTY_NOTICES"]
 
 /-- Native helpers (terminal size). -/
 target rich_ffi.o pkg : FilePath := do

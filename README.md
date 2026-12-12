@@ -49,4 +49,5 @@ with a gallery of examples and the API reference. Its sources are in `docs/`:
 ## License
 
 MIT; see [LICENSE](LICENSE). A derivative of rich by Will McGugan, with code and data derived
-from Pygments, markdown-it-py, mdurl and wcwidth.
+from Pygments, markdown-it-py, mdurl and wcwidth; their licenses are in
+[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
